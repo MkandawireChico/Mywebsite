@@ -277,7 +277,7 @@
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: 0 },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-        pagebreak: { mode: ['css'], avoid: ['.cv-project-entry'] }
+        pagebreak: { mode: ['css'], before: '.cv-page-sheet:not(:first-child)', avoid: ['.cv-project-entry'] }
       };
       html2pdf().set(options).from(element).save();
     }
