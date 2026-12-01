@@ -481,4 +481,5 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
  .cv-master .cv-competency-grid{gap:4px 14px}
  .cv-master .cv-skill-grid p,.cv-master .cv-skill-grid b{font-size:7.7pt;line-height:1.32}
  .cv-master .cv-page-sheet>footer{font-size:6.5pt}
+ .cv-master .cv-page-sheet>footer{display:none!important}
 }
