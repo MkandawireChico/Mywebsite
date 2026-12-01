@@ -428,53 +428,56 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
 @media(max-width:600px){.cv-toolbar{align-items:flex-start;gap:12px;flex-wrap:wrap}.cv-toolbar-actions{flex-wrap:wrap}}
 
 
-/* Four-section master CV layout */
+
+/* Four-section master CV layout — natural pagination */
 .cv-master{max-width:900px;padding:0 58px 38px}
-.cv-master .cv-page-sheet{padding:44px 0 24px}
+.cv-master .cv-page-sheet{padding:30px 0 18px}
 .cv-master .cv-page-sheet+.cv-page-sheet{border-top:1px solid #e3e9e2}
-.cv-master .cv-page-heading{padding:0 0 14px;border-bottom:2px solid #8dbd66;margin-bottom:8px}
+.cv-master .cv-page-heading{padding:0 0 12px;border-bottom:2px solid #8dbd66;margin-bottom:6px}
 .cv-master .cv-page-heading small{font:9px var(--mono);letter-spacing:.14em;color:#62845e}
 .cv-master .cv-page-heading h2{font:800 25px/1.2 var(--font-head);letter-spacing:-.04em;color:#172923;text-transform:none;margin:8px 0}
 .cv-master .cv-page-heading p{font-size:10px;color:#65736b;margin:0}
-.cv-master section{padding:12px 0}
-.cv-master section h2{margin-bottom:8px}
-.cv-master p,.cv-master li,.cv-master b{font-size:9.5px;line-height:1.55}
-.cv-master h3{font-size:11px;margin:10px 0 3px}
+.cv-master section{padding:10px 0}
+.cv-master section h2{margin-bottom:7px}
+.cv-master p,.cv-master li,.cv-master b{font-size:9.5px;line-height:1.5}
+.cv-master h3{font-size:11px;margin:8px 0 3px}
 .cv-master ul{margin:4px 0 5px;padding-left:17px}
 .cv-master li{margin:1px 0}
-.cv-master .cv-competency-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.cv-master .cv-competency-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px}
 .cv-master .cv-competency-grid p{margin:0}
 .cv-master .cv-competency-grid b{color:#294b35}
-.cv-master .cv-project-entry{padding:9px 0;border-bottom:1px solid #e8ede8}
+.cv-master .cv-project-entry{padding:7px 0;border-bottom:1px solid #e8ede8}
 .cv-master .cv-project-entry h3{margin:0 0 4px;font-size:12px}
 .cv-master .cv-project-entry p{margin:3px 0}
-.cv-master .cv-project-tools{font-size:8.5px;color:#607067}
-.cv-master .cv-project-links{font-size:8.5px;color:#607067}
-.cv-master .cv-page-sheet>footer{border-top:1px solid #e5ebe5;margin-top:10px}
+.cv-master .cv-project-tools,.cv-master .cv-project-links{font-size:8.5px;color:#607067}
+.cv-master .cv-page-sheet>footer{border-top:1px solid #e5ebe5;margin-top:9px}
 .cv-master .cv-skill-grid{row-gap:6px;column-gap:18px}
-.cv-master .cv-skill-grid p{font-size:9px;line-height:1.5}
+.cv-master .cv-skill-grid p{font-size:9px;line-height:1.45}
 .cv-master .cv-skill-grid b{font-size:9px}
 @media(max-width:760px){
  .cv-master{padding:0 22px 25px}
- .cv-master .cv-page-sheet{padding:30px 0 18px}
+ .cv-master .cv-page-sheet{padding:24px 0 14px}
  .cv-master .cv-competency-grid{grid-template-columns:1fr}
  .cv-master .cv-page-heading h2{font-size:22px}
 }
 @media print{
  @page{size:A4;margin:10mm}
+ html,body{background:#fff!important}
+ .cv-toolbar{display:none!important}
  .cv-master{max-width:none;margin:0;padding:0;box-shadow:none;border-top:3px solid #8dbd66}
- .cv-master .cv-page-sheet{padding:8mm 0 5mm;break-after:page;page-break-after:always}
- .cv-master .cv-page-sheet:last-child{break-after:auto;page-break-after:auto}
+ .cv-master .cv-page-sheet,
+ .cv-master .cv-page-sheet:last-child{padding:0;margin:0;border:0;break-after:auto;page-break-after:auto;break-before:auto;page-break-before:auto}
  .cv-master .cv-page-sheet+.cv-page-sheet{border-top:0}
- .cv-master .cv-page-heading{margin-bottom:5px;padding-bottom:8px}
- .cv-master .cv-page-heading h2{font-size:19pt}
- .cv-master section{padding:7px 0}
- .cv-master p,.cv-master li,.cv-master b{font-size:8.2pt;line-height:1.42}
- .cv-master h3{font-size:9pt;margin:7px 0 2px}
- .cv-master .cv-project-entry{padding:6px 0}
- .cv-master .cv-project-entry h3{font-size:9.5pt}
+ .cv-master .cv-page-heading{margin:0 0 5px;padding:0 0 6px;break-after:avoid;page-break-after:avoid}
+ .cv-master .cv-page-heading h2{font-size:17pt}
+ .cv-master section{padding:6px 0;break-inside:auto;page-break-inside:auto}
+ .cv-master section h2{break-after:avoid;page-break-after:avoid}
+ .cv-master p,.cv-master li,.cv-master b{font-size:8.2pt;line-height:1.38}
+ .cv-master h3{font-size:8.8pt;margin:6px 0 2px}
+ .cv-master .cv-project-entry{padding:5px 0;break-inside:avoid;page-break-inside:avoid}
+ .cv-master .cv-project-entry h3{font-size:9.2pt;break-after:avoid;page-break-after:avoid}
  .cv-master .cv-project-tools,.cv-master .cv-project-links{font-size:7.5pt}
- .cv-master .cv-competency-grid{gap:5px 14px}
- .cv-master .cv-skill-grid p,.cv-master .cv-skill-grid b{font-size:7.8pt;line-height:1.35}
+ .cv-master .cv-competency-grid{gap:4px 14px}
+ .cv-master .cv-skill-grid p,.cv-master .cv-skill-grid b{font-size:7.7pt;line-height:1.32}
  .cv-master .cv-page-sheet>footer{font-size:6.5pt}
 }
