@@ -467,7 +467,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
  .cv-master{max-width:none;margin:0;padding:0;box-shadow:none;border-top:3px solid #8dbd66}
  .cv-master .cv-page-sheet,
  .cv-master .cv-page-sheet:last-child{padding:0;margin:0;border:0;break-after:auto;page-break-after:auto;break-before:auto;page-break-before:auto}
- .cv-master .cv-page-sheet+.cv-page-sheet{border-top:0}
+ .cv-master .cv-page-sheet+.cv-page-sheet{border-top:0;break-before:page;page-break-before:always}
  .cv-master .cv-page-heading{margin:0 0 5px;padding:0 0 6px;break-after:avoid;page-break-after:avoid}
  .cv-master .cv-page-heading h2{font-size:17pt}
  .cv-master section{padding:6px 0;break-inside:auto;page-break-inside:auto}
