@@ -451,6 +451,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
 .cv-master .cv-project-entry p{margin:3px 0}
 .cv-master .cv-project-tools,.cv-master .cv-project-links{font-size:8.5px;color:#607067}
 .cv-master .cv-page-sheet>footer{border-top:1px solid #e5ebe5;margin-top:9px}
+.cv-master .cv-page-sheet>footer{display:none}
 .cv-master .cv-skill-grid{row-gap:6px;column-gap:18px}
 .cv-master .cv-skill-grid p{font-size:9px;line-height:1.45}
 .cv-master .cv-skill-grid b{font-size:9px}
