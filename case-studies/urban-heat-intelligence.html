@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Urban Heat Intelligence is an open-source decision-support project for equitable, locally feasible urban heat adaptation in Blantyre, Malawi. Explore its geospatial workflow, evidence controls and intervention-planning design.">
+<link rel="canonical" href="https://mkandawirechico.github.io/Mywebsite/case-studies/urban-heat-intelligence.html">
+<meta property="og:url" content="https://mkandawirechico.github.io/Mywebsite/case-studies/urban-heat-intelligence.html">
+<meta property="og:title" content="Urban Heat Intelligence — Chico Mkandawire">
+<meta property="og:description" content="An equity-aware decision-support platform for urban heat adaptation in Blantyre, Malawi.">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<title>Urban Heat Intelligence — Chico Mkandawire</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="case-page">
+<nav class="case-nav"><a href="../index.html">← Chico Mkandawire</a><span>PROJECT CASE STUDY</span><a href="https://github.com/MkandawireChico/urban-heat-intelligence" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+<header class="case-hero">
+<div class="case-wrap">
+<p class="case-kicker">CLIMATE ADAPTATION · GEOSPATIAL DATA · DECISION SUPPORT</p>
+<h1>Urban Heat Intelligence</h1>
+<p class="case-subtitle">An Equity-Aware Decision Support Platform for Urban Heat Adaptation in Blantyre, Malawi.</p>
+<div class="case-links"><span class="case-outline">Active development</span><span class="case-outline">Open-source project</span><span class="case-outline">Geospatial validation in progress</span></div>
+</div>
+</header>
+<main class="case-wrap case-main">
+<section class="case-intro">
+<p class="case-kicker">THE PLANNING QUESTION</p>
+<h2>How should Blantyre decide where heat adaptation is most needed, which actions are feasible, and how limited budgets should be shared fairly?</h2>
+<p>Urban heat maps help show patterns on the ground. Planning teams also need to understand who lives in affected areas, what local evidence supports a decision, which interventions are practical to deliver and maintain, and how the benefits and costs are distributed. Urban Heat Intelligence is being developed to connect those questions in one transparent workflow.</p>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">01 / PROJECT DESIGN</p>
+<h2>From heat mapping to practical adaptation decisions.</h2>
+<div class="case-steps">
+<article class="case-step"><span>01</span><div><h3>Build a traceable evidence base</h3><p>Bring together documented spatial datasets, preserve source versions and reference periods, and record geographic coverage, missing values, processing methods and known limitations.</p></div></article>
+<article class="case-step"><span>02</span><div><h3>Prepare comparable spatial information</h3><p>Establish a consistent analysis boundary and grid, inspect population and satellite land-surface-temperature inputs, and compile area-level summaries only where source coverage and quality checks support the calculation.</p></div></article>
+<article class="case-step"><span>03</span><div><h3>Review heat, exposure and vulnerability separately</h3><p>Keep physical heat indicators distinct from population exposure, social vulnerability, adaptive capacity and access indicators. Each measure retains its units, period, source and spatial method rather than being silently combined into one score.</p></div></article>
+<article class="case-step"><span>04</span><div><h3>Assess intervention feasibility and cost</h3><p>Evaluate candidate actions against site access, water, maintenance capacity, delivery responsibility, safety, environmental suitability and community acceptance. Record installation and lifecycle cost components, leaving unknown amounts visible.</p></div></article>
+<article class="case-step"><span>05</span><div><h3>Compare constrained planning options</h3><p>Screen alternative intervention portfolios against declared budgets and geographic or equity constraints. The system is designed to explain trade-offs and assumptions, not automatically select a policy winner.</p></div></article>
+</div>
+</section>
+
+<section class="case-section case-architecture">
+<p class="case-kicker">02 / SYSTEM ARCHITECTURE</p>
+<h2>How evidence moves through the platform.</h2>
+<p>The architecture separates source-data handling, geospatial analysis, evidence review, intervention assessment and the user-facing application. The diagram represents the intended system structure under active development. It does not imply that Blantyre-wide analytical results or a public production service are already available.</p>
+<div class="architecture-frame" role="img" aria-label="Architecture diagram showing public spatial datasets entering a data intake and quality layer, then geospatial processing and evidence indicators, followed by review and intervention decision engines, with a React and TypeScript interface and FastAPI service.">
+<svg class="architecture-diagram" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="uhi-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="none" stroke="#66866a" stroke-width="1.5"/></marker></defs>
+<rect x="18" y="18" width="964" height="664" rx="18" fill="#f7faf6" stroke="#d8e4d7"/>
+<text x="48" y="55" class="arch-kicker">INPUTS · DOCUMENTED SOURCES</text>
+<rect x="48" y="78" width="270" height="118" rx="12" fill="#e5efe4" stroke="#9db99b"/>
+<text x="183" y="112" text-anchor="middle" class="arch-title">Spatial datasets</text>
+<text x="183" y="140" text-anchor="middle" class="arch-sub">City boundary · Population</text>
+<text x="183" y="162" text-anchor="middle" class="arch-sub">Landsat LST · Land cover</text>
+<text x="183" y="182" text-anchor="middle" class="arch-sub">Vulnerability evidence</text>
+<text x="365" y="55" class="arch-kicker">DATA FOUNDATION</text>
+<rect x="365" y="78" width="270" height="118" rx="12" fill="#e9edf8" stroke="#a9b7d8"/>
+<text x="500" y="112" text-anchor="middle" class="arch-title">Intake &amp; quality checks</text>
+<text x="500" y="140" text-anchor="middle" class="arch-sub">Source and checksum records</text>
+<text x="500" y="162" text-anchor="middle" class="arch-sub">Coverage · CRS · Grid · Missingness</text>
+<text x="500" y="182" text-anchor="middle" class="arch-sub">Readiness and provenance</text>
+<path d="M318 137 H360" stroke="#66866a" stroke-width="2" marker-end="url(#uhi-arrow)"/>
+<text x="682" y="55" class="arch-kicker">SPATIAL PROCESSING</text>
+<rect x="682" y="78" width="270" height="118" rx="12" fill="#fff1dc" stroke="#d9bd8d"/>
+<text x="817" y="112" text-anchor="middle" class="arch-title">Geospatial workflow</text>
+<text x="817" y="140" text-anchor="middle" class="arch-sub">Analysis grid · Raster alignment</text>
+<text x="817" y="162" text-anchor="middle" class="arch-sub">LST composites · Zonal summaries</text>
+<text x="817" y="182" text-anchor="middle" class="arch-sub">Area-level analytical dataset</text>
+<path d="M635 137 H677" stroke="#66866a" stroke-width="2" marker-end="url(#uhi-arrow)"/>
+<path d="M817 196 V242 H500 V267" stroke="#66866a" stroke-width="2" fill="none" marker-end="url(#uhi-arrow)"/>
+<text x="365" y="246" class="arch-kicker">EVIDENCE &amp; REVIEW</text>
+<rect x="365" y="270" width="270" height="116" rx="12" fill="#e4f2f1" stroke="#9ac4bf"/>
+<text x="500" y="304" text-anchor="middle" class="arch-title">Indicator profiles</text>
+<text x="500" y="332" text-anchor="middle" class="arch-sub">Heat · Exposure · Vulnerability</text>
+<text x="500" y="354" text-anchor="middle" class="arch-sub">Adaptive capacity · Access</text>
+<text x="500" y="374" text-anchor="middle" class="arch-sub">Appraisal and comparability gates</text>
+<text x="682" y="246" class="arch-kicker">PLANNING ENGINE</text>
+<rect x="682" y="270" width="270" height="116" rx="12" fill="#f1eafb" stroke="#c3addb"/>
+<text x="817" y="304" text-anchor="middle" class="arch-title">Intervention assessment</text>
+<text x="817" y="332" text-anchor="middle" class="arch-sub">Site feasibility · Lifecycle costs</text>
+<text x="817" y="354" text-anchor="middle" class="arch-sub">Budget and geographic constraints</text>
+<text x="817" y="374" text-anchor="middle" class="arch-sub">Scenario and trade-off comparison</text>
+<path d="M635 328 H677" stroke="#66866a" stroke-width="2" marker-end="url(#uhi-arrow)"/>
+<path d="M817 386 V430 H500 V455" stroke="#66866a" stroke-width="2" fill="none" marker-end="url(#uhi-arrow)"/>
+<text x="48" y="435" class="arch-kicker">APPLICATION LAYER</text>
+<rect x="48" y="458" width="270" height="112" rx="12" fill="#e5efe4" stroke="#9db99b"/>
+<text x="183" y="493" text-anchor="middle" class="arch-title">React + TypeScript</text>
+<text x="183" y="521" text-anchor="middle" class="arch-sub">Map · Evidence workspace</text>
+<text x="183" y="543" text-anchor="middle" class="arch-sub">Scenario views · Reports</text>
+<rect x="365" y="458" width="270" height="112" rx="12" fill="#e9edf8" stroke="#a9b7d8"/>
+<text x="500" y="493" text-anchor="middle" class="arch-title">FastAPI service</text>
+<text x="500" y="521" text-anchor="middle" class="arch-sub">Validated analysis endpoints</text>
+<text x="500" y="543" text-anchor="middle" class="arch-sub">Decision and evidence workflows</text>
+<path d="M365 514 H323" stroke="#66866a" stroke-width="2" marker-end="url(#uhi-arrow)"/>
+<path d="M500 386 V453" stroke="#66866a" stroke-width="2" marker-end="url(#uhi-arrow)"/>
+<rect x="682" y="458" width="270" height="112" rx="12" fill="#fff1dc" stroke="#d9bd8d"/>
+<text x="817" y="493" text-anchor="middle" class="arch-title">Planning outputs</text>
+<text x="817" y="521" text-anchor="middle" class="arch-sub">Evidence-linked comparisons</text>
+<text x="817" y="543" text-anchor="middle" class="arch-sub">Assumptions · Gaps · Uncertainty</text>
+<path d="M635 514 H677" stroke="#66866a" stroke-width="2" marker-end="url(#uhi-arrow)"/>
+<rect x="48" y="610" width="904" height="42" rx="9" fill="#e9eee8" stroke="#d2ded2"/>
+<text x="500" y="636" text-anchor="middle" class="arch-sub">Traceability across the workflow: source → processing → review → scenario → decision record</text>
+</svg>
+</div>
+<p class="architecture-caption">Conceptual architecture aligned with the repository's active development work. Some components are implemented in draft pull requests; others remain planned or require integration and validation.</p>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">03 / DATA SOURCES &amp; PROVENANCE</p>
+<h2>Use available data, while making its limits clear.</h2>
+<p>The project is designed around open and documented datasets so the first analytical workflow does not depend on obtaining a complete private dataset from a single institution. Every source still needs to be checked for geographic fit, date, resolution, licensing, completeness and suitability for the question being asked.</p>
+<div class="case-grid">
+<article class="case-step"><div><h3>Urban boundary</h3><p>A Blantyre boundary package from the World Bank City Extents data has been inspected as a provisional analysis boundary. The package contains ward polygons and supports geometry checks. It is not presented as an authoritative current municipal boundary, and its ward-level TOTAL field is not treated as population.</p></div></article>
+<article class="case-step"><div><h3>Population</h3><p>The workflow includes support for gridded WorldPop population estimates and area-level aggregation. These are modelled estimates, not census counts. Their reference year, spatial resolution and coverage must accompany every result.</p></div></article>
+<article class="case-step"><div><h3>Satellite surface temperature</h3><p>The processing design supports Landsat surface-temperature inputs, quality screening and season-matched summaries. Cloud and quality masks affect which observations contribute to a composite. No Blantyre temperature measurements or completed ward-level results are claimed here.</p></div></article>
+<article class="case-step"><div><h3>Vulnerability and land context</h3><p>The research design allows additional land-cover, access and social indicators where credible open sources exist. Indicators are not treated as interchangeable: each requires a clear construct, source, period, denominator and geographic allocation method before comparison.</p></div></article>
+</div>
+<div class="case-finding"><b>DATA PROVENANCE RULE</b><p>A dataset being publicly downloadable does not automatically make it suitable for a planning decision. The project records source details, processing choices, coverage, missingness and review status. Unknown values stay unknown; they are not silently replaced with zero.</p></div>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">04 / GEOSPATIAL WORKFLOW</p>
+<h2>Prepare spatial evidence before interpreting patterns.</h2>
+<div class="case-steps">
+<article class="case-step"><span>01</span><div><h3>Check the study boundary</h3><p>Validate geometry, stable area identifiers, coordinate reference systems and polygon relationships. The initial boundary inspection found no positive-area overlaps among the supplied ward polygons, but this does not establish legal status, completeness or positional accuracy.</p></div></article>
+<article class="case-step"><span>02</span><div><h3>Create a reproducible analysis grid</h3><p>Generate a projected grid from an explicitly selected boundary. Check that source rasters and derived layers share compatible grid definitions before combining or summarising values.</p></div></article>
+<article class="case-step"><span>03</span><div><h3>Screen raster inputs</h3><p>Assess raster coverage, nodata, resolution, alignment and quality flags. Landsat ST_QA information is used to screen surface-temperature observations rather than treating every pixel as equally reliable.</p></div></article>
+<article class="case-step"><span>04</span><div><h3>Compile area-level summaries</h3><p>Produce summaries with stable area IDs, observation support, coverage, provenance and missingness. Population-weighted surface-temperature summaries are labelled as spatial screening indicators, not personal exposure or health risk.</p></div></article>
+<article class="case-step"><span>05</span><div><h3>Compare periods cautiously</h3><p>Season-matched comparisons and multi-year trend screening preserve observation counts and valid spatial coverage. Differences between periods remain descriptive and do not establish climate attribution or intervention effects.</p></div></article>
+</div>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">05 / EQUITY &amp; DECISION FRAMEWORK</p>
+<h2>Keep the reasoning visible, not buried inside one ranking.</h2>
+<p>The decision framework is designed to make the trade-offs behind adaptation planning reviewable. It separates the evidence used to describe an area from the judgements used to compare possible actions.</p>
+<div class="case-grid">
+<article class="case-step"><div><h3>Indicator appraisal</h3><p>Review indicators against source authority, construct validity, geographic allocation, temporal relevance, denominator integrity, privacy, uncertainty, representativeness, transferability and decision relevance. Approval is a screening judgement, not proof of scientific validity or policy endorsement.</p></div></article>
+<article class="case-step"><div><h3>Intervention feasibility</h3><p>Assess land access, water availability, maintenance capacity, delivery responsibility, infrastructure safety, environmental suitability and community acceptance. Each verdict requires evidence and a stated rationale.</p></div></article>
+<article class="case-step"><div><h3>Lifecycle cost completeness</h3><p>Account for installation, annual maintenance, water and operations, staffing, replacement, land or access and monitoring. Unknown cost components remain blank. A subtotal of known costs is not described as a complete budget.</p></div></article>
+<article class="case-step"><div><h3>Constrained portfolios</h3><p>Compare eligible options under declared budget, geographic coverage and area-share constraints. The engine reports feasible alternatives and cost-benefit trade-offs. Analyst-entered benefit scores are assumptions, not measured cooling or health outcomes.</p></div></article>
+<article class="case-step"><div><h3>Uncertainty and scenario testing</h3><p>Test how alternatives change when budget, lifecycle costs, benefit assumptions or feasibility conditions change. Scenario recurrence is a count across declared scenarios, not a probability or confidence estimate.</p></div></article>
+<article class="case-step"><div><h3>Decision traceability</h3><p>Preserve the evidence, reviewer, date, rationale, constraints and assumptions behind an assessment. The intention is to make decisions easier to inspect, challenge and update when better information becomes available.</p></div></article>
+</div>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">06 / APPLICATION &amp; ENGINEERING</p>
+<h2>A data workflow supported by an accessible application.</h2>
+<div class="case-steps">
+<article class="case-step"><span>01</span><div><h3>Python analysis package</h3><p>The repository contains the core Python package for spatial processing, quality assessment and decision-support workflows, alongside command-line interfaces, schemas, methodology documentation and automated tests.</p></div></article>
+<article class="case-step"><span>02</span><div><h3>FastAPI backend</h3><p>The service layer exposes analysis and decision-support capabilities to the application. Request validation and explicit schemas help keep the interface separate from analytical rules.</p></div></article>
+<article class="case-step"><span>03</span><div><h3>React and TypeScript frontend</h3><p>The web application foundation includes a responsive interface, evidence register and data-quality workbench. The intended user experience centres on maps, source information, indicator review and transparent scenario comparisons.</p></div></article>
+<article class="case-step"><span>04</span><div><h3>Testing and development controls</h3><p>Automated tests, Python linting and typing checks, frontend type checks and production-build checks are part of the development workflow. The relevant pull requests remain draft and unmerged, so their changes are not described as a released product.</p></div></article>
+</div>
+<p class="case-tools"><b>TECHNOLOGY:</b> Python · React · TypeScript · FastAPI · Geospatial raster and vector processing · JSON/CSV analytical outputs · Automated testing</p>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">07 / CURRENT DEVELOPMENT STATUS</p>
+<h2>What exists, and what still needs evidence.</h2>
+<div class="case-grid">
+<article class="case-step"><div><h3>Foundation implemented in development branches</h3><p>The repository contains the application foundation, research and equity protocol, spatial quality checks, raster inspection and aggregation workflows, indicator appraisal, feasibility and lifecycle-cost assessment, constrained portfolio comparison and scenario stress-testing work. These increments are tracked in draft pull requests and have not yet been merged into the default branch.</p></div></article>
+<article class="case-step"><div><h3>Data work still pending</h3><p>Blantyre-wide WorldPop and Landsat inputs still need to be acquired, processed and quality-reviewed for the selected study periods. Additional vulnerability and land-context indicators need source appraisal before use in comparative analysis.</p></div></article>
+<article class="case-step"><div><h3>Validation still required</h3><p>The provisional boundary needs comparison with a suitable local reference before policy-facing use. Analytical outputs need independent review, and any intervention assumptions or cost figures need credible local evidence.</p></div></article>
+<article class="case-step"><div><h3>Deployment still ahead</h3><p>The project is not presented as a public operational planning service. Database, authentication, storage, deployment and end-to-end integration safeguards require further work before a production release.</p></div></article>
+</div>
+<div class="case-finding"><b>STATUS IN ONE SENTENCE</b><p>The engineering foundation is being built, but no validated Blantyre ward heat ranking, intervention recommendation or measured cooling outcome has been published.</p></div>
+</section>
+
+<section class="case-section case-limit">
+<p class="case-kicker">08 / SCIENTIFIC LIMITS &amp; RESPONSIBLE USE</p>
+<h2>What the platform does not claim.</h2>
+<ul class="case-list">
+<li>Satellite land-surface temperature is not air temperature, indoor temperature, personal heat exposure or clinical heat risk.</li>
+<li>Population-weighted surface temperature is a spatial screening measure, not an estimate of individual exposure or health outcomes.</li>
+<li>Modelled population grids are not census counts and do not reveal individual characteristics.</li>
+<li>A spatial association between vegetation and surface temperature does not prove the cooling effect of a proposed intervention.</li>
+<li>Season matching reduces one source of mismatch but does not remove weather variability, atmospheric effects, sensor differences, land-cover change or uneven cloud masking.</li>
+<li>Descriptive trend slopes do not establish climate attribution. A minimum number of annual observations is not, by itself, a defensible climate-trend standard.</li>
+<li>Area-level coverage does not equal population coverage, and spatial summaries do not remove the effects of spatial autocorrelation.</li>
+<li>Feasibility screening and portfolio comparison do not replace engineering design, community engagement, statutory approvals or project appraisal.</li>
+</ul>
+</section>
+
+<section class="case-end">
+<p class="case-kicker">NEXT DEVELOPMENT STAGE</p>
+<h2>Move from tested foundations to reviewed Blantyre evidence.</h2>
+<p>The next stage is to acquire the selected open datasets, run the full workflow for a documented study period, review the outputs and limitations, and only then build map views and planning comparisons around verified results.</p>
+<div class="case-links"><a class="case-button" href="https://github.com/MkandawireChico/urban-heat-intelligence" target="_blank" rel="noopener noreferrer">View project repository ↗</a><a class="case-outline" href="../index.html#work">Back to selected work ↗</a></div>
+</section>
+</main>
+<footer class="case-footer">CHICO MKANDAWIRE · URBAN HEAT INTELLIGENCE · <a href="../index.html">PORTFOLIO</a></footer>
+</body>
+</html>
