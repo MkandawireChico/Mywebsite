@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Classic Computers case study: redesigning and extending a Malawi electronics retailer's website into a connected commerce and customer-service platform, with product discovery, accounts, rentals, repairs and business enquiries.">
+<link rel="canonical" href="https://mkandawirechico.github.io/Mywebsite/case-studies/classic-computers.html">
+<meta property="og:url" content="https://mkandawirechico.github.io/Mywebsite/case-studies/classic-computers.html">
+<meta property="og:title" content="Classic Computers — Commerce Platform & Website Redesign | Chico Mkandawire">
+<meta property="og:description" content="A full-stack commerce and service platform for a Malawi electronics retailer, covering storefront experience, customer workflows, administration and deployment.">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<title>Classic Computers — Commerce Platform & Website Redesign | Chico Mkandawire</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.case-live-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.case-live-links a{display:inline-flex;padding:11px 15px;background:#a9d17f;color:#15251f;font:700 11px var(--font-body)}
+.case-live-links a.secondary{background:transparent;border:1px solid #53695d;color:#e1ebe4}
+.case-architecture{background:#e9eee8;border:1px solid #dce4dc;padding:22px;margin-top:20px;overflow:hidden}
+.case-architecture svg{display:block;width:100%;height:auto}
+.case-architecture .node{fill:#fff;stroke:#cbd9ca;stroke-width:1.5}
+.case-architecture .node-dark{fill:#182b26;stroke:#536b5e}
+.case-architecture .node-title{font:700 16px Arial,sans-serif;fill:#263b30}
+.case-architecture .node-sub{font:12px Arial,sans-serif;fill:#63756a}
+.case-architecture .node-title-light{font:700 16px Arial,sans-serif;fill:#eff7ef}
+.case-architecture .node-sub-light{font:12px Arial,sans-serif;fill:#b7c9bc}
+.case-architecture .arrow{stroke:#78966f;stroke-width:2;fill:none}
+.case-architecture .arch-label{font:10px monospace;letter-spacing:1.4px;fill:#64805f}
+.case-links .case-outline{white-space:nowrap}
+@media(max-width:600px){.case-architecture{padding:10px;margin-inline:-4px}.case-live-links a{flex:1;justify-content:center}.case-architecture svg{min-width:600px}.case-architecture{overflow-x:auto}}
+</style>
+</head>
+<body class="case-page">
+<nav class="case-nav"><a href="../index.html">← Chico Mkandawire</a><span>PROJECT CASE STUDY</span><a href="https://classiccomputers.mw/" target="_blank" rel="noopener noreferrer">Classic Computers ↗</a></nav>
+<header class="case-hero">
+<div class="case-wrap">
+<p class="case-kicker">COMMERCE PLATFORM · BUSINESS SYSTEMS · MALAWI</p>
+<h1>Classic Computers</h1>
+<p class="case-subtitle">Redesigning and extending an electronics retailer’s website into a connected digital platform for product discovery, customer accounts, sales enquiries and after-sales services.</p>
+<div class="case-links"><span class="case-outline">Active development</span><span class="case-outline">Live business website</span><span class="case-outline">Staging preview available</span></div>
+<div class="case-live-links">
+<a href="https://classiccomputers.mw/" target="_blank" rel="noopener noreferrer">View live website ↗</a>
+<a class="secondary" href="https://preview.classiccomputers.mw/" target="_blank" rel="noopener noreferrer">Open redesign preview ↗</a>
+</div>
+</div>
+</header>
+<main class="case-wrap case-main">
+<section class="case-intro">
+<p class="case-kicker">THE BUSINESS CHALLENGE</p>
+<h2>How do you turn a retailer’s website into a useful digital channel for customers and the team behind the business?</h2>
+<p>Classic Computers serves customers in Malawi through computer and electronics sales, rentals, repairs, student offers and business enquiries. The platform work addresses a wider need than presenting products online. Customers need to find accurate product information, understand available services and reach the business through clear journeys. Staff need structured ways to manage catalogue information, customer requests and day-to-day operations. The redesign brings these needs into one coherent web application while keeping the experience accessible on mobile devices.</p>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">01 / PRODUCT DIRECTION</p>
+<h2>A retail experience connected to real business services.</h2>
+<div class="case-steps">
+<article class="case-step"><span>01</span><div><h3>Make product discovery straightforward</h3><p>Customers browse a structured catalogue, search and filter products, review product details and compare selected items. Product cards prioritise readable names, specifications, pricing and availability rather than treating the catalogue as a collection of generic promotional tiles.</p></div></article>
+<article class="case-step"><span>02</span><div><h3>Support the customer relationship</h3><p>Account workflows provide a foundation for registration, sign-in, profile access and order history. Customer-facing pages are designed to keep important actions clear and consistent across desktop and mobile layouts.</p></div></article>
+<article class="case-step"><span>03</span><div><h3>Bring services into the same experience</h3><p>Rentals, repairs, student deals and corporate enquiries are treated as first-class business journeys. This reflects how an electronics retailer operates beyond a standard online shop.</p></div></article>
+<article class="case-step"><span>04</span><div><h3>Give staff operational tools</h3><p>Permission-controlled administration supports catalogue and business operations. The wider platform includes workflows for managing orders, stock and service requests, with role-aware access rather than exposing internal actions to every account.</p></div></article>
+</div>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">02 / PLATFORM ARCHITECTURE</p>
+<h2>One application across the storefront and supporting services.</h2>
+<p>The current application uses Next.js and React for the web experience, TypeScript for application code and Supabase for managed PostgreSQL data and authentication services. The architecture separates customer-facing pages from protected administrative workflows. The diagram shows the main logical connections, not a claim that every planned module is fully released.</p>
+<div class="case-architecture" role="img" aria-label="Architecture diagram: customer and staff browsers connect to a Next.js and React application, which uses Supabase authentication and PostgreSQL data. Application modules include catalogue, customer accounts, checkout and order workflows, rentals, repairs, enquiries and administration.">
+<svg viewBox="0 0 900 510" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="cc-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="none" stroke="#78966f" stroke-width="1.4"/></marker></defs>
+<rect x="8" y="8" width="884" height="494" rx="14" fill="#f4f7f1" stroke="#d4dfd2"/>
+<text x="34" y="42" class="arch-label">ACCESS LAYER</text>
+<rect class="node" x="34" y="60" width="220" height="76" rx="9"/>
+<text class="node-title" x="144" y="91" text-anchor="middle">Customers</text><text class="node-sub" x="144" y="114" text-anchor="middle">Mobile and desktop browsers</text>
+<rect class="node" x="646" y="60" width="220" height="76" rx="9"/>
+<text class="node-title" x="756" y="91" text-anchor="middle">Business staff</text><text class="node-sub" x="756" y="114" text-anchor="middle">Authorised admin access</text>
+<text x="34" y="178" class="arch-label">APPLICATION LAYER</text>
+<rect class="node-dark" x="250" y="196" width="400" height="86" rx="10"/>
+<text class="node-title-light" x="450" y="230" text-anchor="middle">Next.js · React · TypeScript</text>
+<text class="node-sub-light" x="450" y="254" text-anchor="middle">Storefront · Server routes · Protected pages</text>
+<path class="arrow" d="M144 136 V166 H350 V190" marker-end="url(#cc-arrow)"/>
+<path class="arrow" d="M756 136 V166 H550 V190" marker-end="url(#cc-arrow)"/>
+<text x="34" y="324" class="arch-label">BUSINESS CAPABILITIES</text>
+<rect class="node" x="34" y="342" width="190" height="92" rx="9"/>
+<text class="node-title" x="129" y="373" text-anchor="middle">Commerce</text><text class="node-sub" x="129" y="397" text-anchor="middle">Catalogue · Search</text><text class="node-sub" x="129" y="415" text-anchor="middle">Cart · Orders</text>
+<rect class="node" x="246" y="342" width="190" height="92" rx="9"/>
+<text class="node-title" x="341" y="373" text-anchor="middle">Customer services</text><text class="node-sub" x="341" y="397" text-anchor="middle">Rentals · Repairs</text><text class="node-sub" x="341" y="415" text-anchor="middle">Student · Corporate</text>
+<rect class="node" x="458" y="342" width="190" height="92" rx="9"/>
+<text class="node-title" x="553" y="373" text-anchor="middle">Customer accounts</text><text class="node-sub" x="553" y="397" text-anchor="middle">Authentication</text><text class="node-sub" x="553" y="415" text-anchor="middle">Profile · Order history</text>
+<rect class="node" x="670" y="342" width="196" height="92" rx="9"/>
+<text class="node-title" x="768" y="373" text-anchor="middle">Administration</text><text class="node-sub" x="768" y="397" text-anchor="middle">Catalogue · Orders</text><text class="node-sub" x="768" y="415" text-anchor="middle">Stock · Service requests</text>
+<path class="arrow" d="M450 282 V310 H129 V336" marker-end="url(#cc-arrow)"/>
+<path class="arrow" d="M450 310 H341 V336" marker-end="url(#cc-arrow)"/>
+<path class="arrow" d="M450 310 H553 V336" marker-end="url(#cc-arrow)"/>
+<path class="arrow" d="M450 310 H768 V336" marker-end="url(#cc-arrow)"/>
+<rect x="250" y="458" width="400" height="28" rx="7" fill="#e1ebde" stroke="#c5d6c0"/>
+<text x="450" y="477" text-anchor="middle" class="node-sub">Supabase Auth · PostgreSQL · Application data</text>
+<path class="arrow" d="M450 434 V452" marker-end="url(#cc-arrow)"/>
+</svg>
+</div>
+<p class="architecture-caption">Logical view of the application. External payment providers and production integrations are not represented as completed integrations.</p>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">03 / CUSTOMER JOURNEYS</p>
+<h2>Designing around what customers come to do.</h2>
+<div class="case-steps">
+<article class="case-step"><span>01</span><div><h3>Find and evaluate a product</h3><p>A visitor moves from the homepage into product categories or search, opens a product detail page and checks specifications, price and availability. The layout is designed to make product information scannable and usable on smaller screens.</p></div></article>
+<article class="case-step"><span>02</span><div><h3>Continue through an account</h3><p>Account access supports customer identity and order-related information. Registration, sign-in, recovery and account destinations are being tested against the staging environment before wider release.</p></div></article>
+<article class="case-step"><span>03</span><div><h3>Request a service</h3><p>Customers are guided to the appropriate rental, repair, student or corporate enquiry route. These flows recognise the information needed by staff to respond, instead of forcing every request into a standard product checkout.</p></div></article>
+<article class="case-step"><span>04</span><div><h3>Support the transaction after the sale</h3><p>Order and service workflows are intended to provide continuity after a customer submits a request. Administrative pages give authorised staff a place to review and process operational work.</p></div></article>
+</div>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">04 / CORE FUNCTIONAL AREAS</p>
+<h2>What the platform covers.</h2>
+<div class="case-grid">
+<article class="case-step"><div><h3>Storefront and catalogue</h3><p>Homepage merchandising, product categories, product listings, search, product detail pages and comparison support.</p></div></article>
+<article class="case-step"><div><h3>Customer accounts</h3><p>Registration, sign-in, profile access, order history and account recovery workflows.</p></div></article>
+<article class="case-step"><div><h3>Orders and stock operations</h3><p>Order-related administration and inventory-facing workflows, with role-aware access to internal operations.</p></div></article>
+<article class="case-step"><div><h3>Rentals and repairs</h3><p>Dedicated service journeys for equipment rental and repair enquiries, separate from ordinary product browsing.</p></div></article>
+<article class="case-step"><div><h3>Student and corporate services</h3><p>Business-specific entry points for student offers and organisations seeking equipment or service support.</p></div></article>
+<article class="case-step"><div><h3>Administration and content</h3><p>Protected staff pages for managing catalogue and operational information, with permissions based on account roles.</p></div></article>
+</div>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">05 / ENGINEERING &amp; SECURITY</p>
+<h2>Building for a real business environment.</h2>
+<ul class="case-list">
+<li>Next.js 14.2.15 and React 18 provide the application framework and component-based user interface.</li>
+<li>TypeScript adds static checks across application code and data contracts.</li>
+<li>Supabase provides managed PostgreSQL and authentication services for the staging application.</li>
+<li>Environment-specific site URLs and Supabase configuration separate the staging environment from the live business website.</li>
+<li>Protected routes and role-aware administration separate customer access from staff operations.</li>
+<li>Customer-facing layouts are tested at mobile and desktop breakpoints, with emphasis on readable product details and usable touch targets.</li>
+<li>Builds and quality checks run in GitHub Actions on a Linux environment. The generated staging package is then deployed to the preview application.</li>
+</ul>
+<div class="case-finding"><b>DEPLOYMENT SAFETY</b><p>The redesign is validated on a separate preview domain. The live business website and the preview application are distinct environments. Staging releases are not treated as permission to replace production, and production deployment is kept separate from preview testing.</p></div>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">06 / DESIGN DECISIONS</p>
+<h2>Clarity before decoration.</h2>
+<div class="case-steps">
+<article class="case-step"><span>01</span><div><h3>Keep the retail identity recognisable</h3><p>The redesign retains the established Classic Computers identity and uses a restrained navy, white and soft-blue visual direction. The aim is to make the store feel more considered without making the interface unfamiliar to existing customers.</p></div></article>
+<article class="case-step"><span>02</span><div><h3>Give product content a consistent structure</h3><p>Product cards use consistent image frames, aligned information and predictable spacing. Genuine catalogue imagery is retained; generic or invented product photos are not substituted for real stock.</p></div></article>
+<article class="case-step"><span>03</span><div><h3>Design mobile as a primary use case</h3><p>Navigation, product cards, account pages and service actions are reviewed for narrow screens. Important actions should remain visible without covering prices or key page content.</p></div></article>
+<article class="case-step"><span>04</span><div><h3>Make the platform understandable</h3><p>Navigation and page labels use familiar retail and service language. Customers should not need to understand the underlying software architecture to find a laptop, request a repair or contact the business.</p></div></article>
+</div>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">07 / DELIVERY &amp; CURRENT STATUS</p>
+<h2>A working platform being improved in controlled stages.</h2>
+<div class="case-metrics">
+<div class="case-metric"><strong>Next.js</strong><span>Application framework</span></div>
+<div class="case-metric"><strong>Supabase</strong><span>Database and authentication services</span></div>
+<div class="case-metric"><strong>2</strong><span>Separate live and preview environments</span></div>
+<div class="case-metric"><strong>CI</strong><span>Automated quality and Linux build checks</span></div>
+</div>
+<p>The existing Classic Computers website is available on the live domain. The redesign is being developed and validated separately on the preview domain. Recent storefront work includes a more consistent featured-product layout and a simplified four-category entry section. The project continues through staged implementation, build verification and preview review.</p>
+<div class="case-finding"><b>WHAT IS NOT BEING CLAIMED</b><p>This case study does not claim that every planned feature is fully released, that online payment integrations are complete, or that the redesign has replaced the production website. Payment-provider rollout, account recovery verification and final end-to-end checks remain separate release considerations.</p></div>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">08 / WHAT THIS PROJECT DEMONSTRATES</p>
+<h2>Connecting interface design, business processes and software delivery.</h2>
+<p>Classic Computers demonstrates work across the full application lifecycle: understanding a local retailer’s needs, translating them into customer and staff workflows, implementing a web application, connecting managed data and authentication services, refining responsive layouts, and preparing controlled staging releases. The work is not limited to a homepage redesign. The wider objective is a maintainable digital platform that supports the business before and after a sale.</p>
+</section>
+
+<section class="case-end">
+<p class="case-kicker">EXPLORE THE RUNNING WEBSITES</p>
+<h2>See the current business website and the redesign preview.</h2>
+<p>The live site serves the business today. The preview shows the redesign environment under active development.</p>
+<div class="case-live-links">
+<a href="https://classiccomputers.mw/" target="_blank" rel="noopener noreferrer">Live website ↗</a>
+<a class="secondary" href="https://preview.classiccomputers.mw/" target="_blank" rel="noopener noreferrer">Redesign preview ↗</a>
+<a class="secondary" href="https://github.com/MkandawireChico/classic-computers" target="_blank" rel="noopener noreferrer">Source repository ↗</a>
+</div>
+</section>
+</main>
+<footer class="case-footer">CHICO MKANDAWIRE · CLASSIC COMPUTERS · <a href="../index.html">BACK TO PORTFOLIO</a></footer>
+</body>
+</html>
