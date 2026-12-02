@@ -588,3 +588,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
 .case-list{padding-left:20px;margin:16px 0}
 .case-list li{font-size:13px;line-height:1.8;color:#596a60;margin:0 0 9px;padding-left:4px}
 @media(max-width:700px){.case-grid{grid-template-columns:1fr}}
+
+
+/* Mobile-money fraud architecture diagram */
+.architecture-frame{margin:22px 0 10px;padding:10px;background:#f7faf6;border:1px solid #d8e4d7;border-radius:14px;overflow-x:auto}
+.architecture-diagram{display:block;width:100%;min-width:680px;height:auto}
+.architecture-diagram .arch-kicker{font:10px var(--mono);letter-spacing:.12em;fill:#67806b}
+.architecture-diagram .arch-title{font:700 17px var(--font-head);fill:#20372a}
+.architecture-diagram .arch-sub{font:12px var(--font-body);fill:#5f7065}
+.architecture-caption{font-size:11px;line-height:1.65;color:#78857c}
+.case-architecture{padding-bottom:34px}
+.case-architecture .case-steps{margin-top:18px}
+.case-section code{font-size:.9em;background:#edf2eb;padding:2px 5px;border-radius:4px}
+@media(max-width:700px){.architecture-frame{margin-left:-4px;margin-right:-4px}.architecture-diagram{min-width:640px}}
