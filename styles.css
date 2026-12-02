@@ -318,6 +318,21 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
 .progress-description{font-size:11px;line-height:1.9;color:#6d7a73;margin:0 0 18px}
 .progress-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
 .progress-tags span{font:8px var(--mono);letter-spacing:.03em;color:#526b58;background:#edf2eb;padding:7px 9px}
+.progress-card-featured{grid-column:1/-1;border-color:#cbd9ca;box-shadow:0 12px 34px #243a2b0b}
+.progress-card-featured .progress-card-top{padding-bottom:14px;border-bottom:1px solid #e6ebe6}
+.progress-card-featured .progress-status{color:#416d4b;background:#eaf2e8;border-color:#d4e3d1}
+.progress-card-featured h3{font-size:32px;margin-top:22px}
+.opsdesk-capabilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:3px 0 22px;border-top:1px solid #e6ebe6}
+.opsdesk-capabilities>div{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:15px 0;border-bottom:1px solid #e6ebe6}
+.opsdesk-capabilities>div>b{font:9px var(--mono);color:#7d9a79;padding-top:2px}
+.opsdesk-capabilities span{font-size:10px;line-height:1.75;color:#6d7a73}
+.opsdesk-capabilities strong{display:block;font:700 12px var(--font-head);color:#2b3c32;margin-bottom:3px}
+.progress-card-featured .progress-tags{margin-top:0}
+.progress-card-featured .project-actions{margin-top:17px}
+.progress-card-featured .project-actions a{display:inline-flex;padding:11px 14px;background:#eaf2e8;color:#315c39;text-decoration:none}
+.progress-card-featured .project-actions a:hover{background:#dcebd8}
+@media(max-width:700px){.progress-card-featured{grid-column:auto}.progress-card-featured h3{font-size:27px}.opsdesk-capabilities{grid-template-columns:1fr;gap:0}}
+
 .progress-note{font:8px var(--mono);letter-spacing:.04em;color:#839087;border-top:1px solid #e6ebe6;padding-top:13px;margin:18px 0 0}
 @media(max-width:700px){.in-progress-section{padding:68px 0}.progress-grid{grid-template-columns:1fr}.progress-card{padding:25px 22px;min-height:0}.progress-card h3{font-size:24px}}
 
