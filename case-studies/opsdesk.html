@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="description" content="OpsDesk is an enterprise-oriented IT service management platform in development. Explore its service operations, incident and problem management, change control, asset relationships, governance and engineering approach.">
+<link rel="canonical" href="https://mkandawirechico.github.io/Mywebsite/case-studies/opsdesk.html">
+<meta property="og:url" content="https://mkandawirechico.github.io/Mywebsite/case-studies/opsdesk.html">
+<meta property="og:title" content="OpsDesk — Chico Mkandawire">
+<meta property="og:description" content="An organisation-focused platform for managing IT support, incidents, changes and technology services.">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<title>OpsDesk — Chico Mkandawire</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="case-page">
+<nav class="case-nav"><a href="../index.html">← Chico Mkandawire</a><span>PROJECT CASE STUDY</span><a href="https://github.com/MkandawireChico/opsdesk" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+<header class="case-hero">
+<div class="case-wrap">
+<p class="case-kicker">IT SERVICE MANAGEMENT · ENTERPRISE SOFTWARE · GOVERNANCE</p>
+<h1>OpsDesk</h1>
+<p class="case-subtitle">An organisation-focused IT service management platform for handling support requests, incidents, changes and the technology services people rely on.</p>
+<div class="case-links"><span class="case-outline">Active development</span><span class="case-outline">Private repository</span><span class="case-outline">Staged validation</span></div>
+</div>
+</header>
+<main class="case-wrap case-main">
+<section class="case-intro">
+<p class="case-kicker">THE OPERATIONAL QUESTION</p>
+<h2>How can an organisation manage IT support in one place, understand what is going wrong, control changes and keep a reliable record of the work?</h2>
+<p>When support requests, incidents, technology assets and change activities sit in separate places, teams struggle to see the full picture. OpsDesk is being developed to bring these activities into a shared service workspace. Employees have a route to request help, while IT teams have structured workflows to assign work, investigate recurring issues, coordinate changes and review outcomes.</p>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">01 / PRODUCT DESIGN</p>
+<h2>From support requests to controlled service operations.</h2>
+<div class="case-steps">
+<article class="case-step"><span>01</span><div><h3>Give employees a clear route to support</h3><p>Service request workflows organise what an employee needs, who should review the request and what work must be completed. Approval decisions, comments, cancellations and request history are recorded through defined workflows.</p></div></article>
+<article class="case-step"><span>02</span><div><h3>Coordinate incidents and major disruptions</h3><p>Incident records give service teams a structured place to triage issues, set priority, assign responsibility and coordinate response. Major-incident workflows bring related incidents and affected technology assets into view.</p></div></article>
+<article class="case-step"><span>03</span><div><h3>Investigate recurring problems</h3><p>Problem management separates the investigation of underlying causes from the handling of individual incidents. Teams can connect problems to incidents and corrective change requests, retain investigation history and record whether remediation has worked.</p></div></article>
+<article class="case-step"><span>04</span><div><h3>Control changes to services</h3><p>Change workflows support assessment, approval, implementation tracking and post-implementation review. Links to incidents and problem investigations help teams understand why a change is needed and what service impact is being addressed.</p></div></article>
+<article class="case-step"><span>05</span><div><h3>Keep technology context visible</h3><p>Configuration records describe technology assets and their relationships to incidents and services. The developing configuration management capability helps responders understand which assets are affected without creating duplicate relationship records.</p></div></article>
+<article class="case-step"><span>06</span><div><h3>Review work and verify outcomes</h3><p>Operational queues, service request evidence, audit history and remediation verification support follow-up. The design aims to distinguish work marked complete from work whose evidence or effectiveness has been independently reviewed.</p></div></article>
+</div>
+</section>
+
+<section class="case-section case-architecture">
+<p class="case-kicker">02 / PLATFORM STRUCTURE</p>
+<h2>How the main parts of OpsDesk work together.</h2>
+<p>The platform is organised around an organisation workspace. User access, permissions and organisation context shape which records and actions are available. Service workflows connect requests, incidents, problems, changes, configuration items, monitoring and audit history. The diagram is a simplified product view, not a claim that every module is complete or released.</p>
+<div class="architecture-frame" role="img" aria-label="Diagram showing employees and IT teams entering an organisation workspace, with service request, incident, problem, change, configuration and monitoring modules supported by role permissions, audit history and reporting.">
+<svg class="architecture-diagram" viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ops-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="none" stroke="#66866a" stroke-width="1.5"/></marker></defs>
+<rect x="18" y="18" width="964" height="584" rx="18" fill="#f7faf6" stroke="#d8e4d7"/>
+<text x="48" y="55" class="arch-kicker">PEOPLE</text>
+<rect x="48" y="78" width="250" height="86" rx="12" fill="#e5efe4" stroke="#9db99b"/>
+<text x="173" y="111" text-anchor="middle" class="arch-title">Employees</text><text x="173" y="139" text-anchor="middle" class="arch-sub">Request support · Track requests</text>
+<rect x="375" y="78" width="250" height="86" rx="12" fill="#e9edf8" stroke="#a9b7d8"/>
+<text x="500" y="111" text-anchor="middle" class="arch-title">IT service teams</text><text x="500" y="139" text-anchor="middle" class="arch-sub">Triage · Assign · Investigate</text>
+<rect x="702" y="78" width="250" height="86" rx="12" fill="#fff1dc" stroke="#d9bd8d"/>
+<text x="827" y="111" text-anchor="middle" class="arch-title">Service leadership</text><text x="827" y="139" text-anchor="middle" class="arch-sub">Oversee · Review · Improve</text>
+<path d="M173 164 V205 H500 V224 M500 164 V224 M827 164 V205 H500" fill="none" stroke="#66866a" stroke-width="2" marker-end="url(#ops-arrow)"/>
+<text x="48" y="213" class="arch-kicker">SHARED ORGANISATION WORKSPACE</text>
+<rect x="48" y="235" width="904" height="68" rx="12" fill="#e4f2f1" stroke="#9ac4bf"/>
+<text x="500" y="265" text-anchor="middle" class="arch-title">Organisation context · Membership · Role-based permissions</text>
+<text x="500" y="287" text-anchor="middle" class="arch-sub">Separate workspaces and permission-checked actions</text>
+<path d="M500 303 V335" stroke="#66866a" stroke-width="2" marker-end="url(#ops-arrow)"/>
+<text x="48" y="342" class="arch-kicker">SERVICE MANAGEMENT WORKFLOWS</text>
+<g>
+<rect x="48" y="365" width="270" height="76" rx="10" fill="#e5efe4" stroke="#9db99b"/><text x="183" y="396" text-anchor="middle" class="arch-title">Service requests</text><text x="183" y="420" text-anchor="middle" class="arch-sub">Intake · Approval · Fulfilment</text>
+<rect x="365" y="365" width="270" height="76" rx="10" fill="#e9edf8" stroke="#a9b7d8"/><text x="500" y="396" text-anchor="middle" class="arch-title">Incidents &amp; problems</text><text x="500" y="420" text-anchor="middle" class="arch-sub">Response · Investigation · Remediation</text>
+<rect x="682" y="365" width="270" height="76" rx="10" fill="#f1eafb" stroke="#c3addb"/><text x="817" y="396" text-anchor="middle" class="arch-title">Change management</text><text x="817" y="420" text-anchor="middle" class="arch-sub">Assess · Approve · Review</text>
+</g>
+<path d="M183 441 V470 H500 V486 M500 441 V486 M817 441 V470 H500" fill="none" stroke="#66866a" stroke-width="2" marker-end="url(#ops-arrow)"/>
+<rect x="48" y="490" width="270" height="76" rx="10" fill="#fff1dc" stroke="#d9bd8d"/><text x="183" y="521" text-anchor="middle" class="arch-title">Configuration &amp; monitoring</text><text x="183" y="545" text-anchor="middle" class="arch-sub">Assets · Relationships · Events</text>
+<rect x="365" y="490" width="270" height="76" rx="10" fill="#e4f2f1" stroke="#9ac4bf"/><text x="500" y="521" text-anchor="middle" class="arch-title">Audit &amp; service history</text><text x="500" y="545" text-anchor="middle" class="arch-sub">Who acted · What changed · When</text>
+<rect x="682" y="490" width="270" height="76" rx="10" fill="#e5efe4" stroke="#9db99b"/><text x="817" y="521" text-anchor="middle" class="arch-title">Operations &amp; reporting</text><text x="817" y="545" text-anchor="middle" class="arch-sub">Queues · Oversight · Effectiveness</text>
+</svg>
+</div>
+<p class="architecture-caption">Conceptual product structure based on repository workflows and active development branches. Module integration and release readiness are still being validated.</p>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">03 / ORGANISATION ACCESS &amp; SECURITY</p>
+<h2>Each organisation should see and manage its own work.</h2>
+<div class="case-grid">
+<article class="case-step"><div><h3>Organisation workspaces</h3><p>OpsDesk is designed for multiple organisations to use the same application while keeping their records separated by organisation context.</p></div></article>
+<article class="case-step"><div><h3>Membership and invitations</h3><p>Organisation membership determines who belongs to a workspace. Invitation and membership workflows support controlled onboarding and access changes.</p></div></article>
+<article class="case-step"><div><h3>Role-based permissions</h3><p>Actions are gated by explicit permissions rather than relying only on what a user interface displays. Different responsibilities receive different access to service operations and administration.</p></div></article>
+<article class="case-step"><div><h3>Database-level enforcement</h3><p>Database functions and row-level security policies are used for tenant boundaries and permission checks. Security-sensitive functions use fixed search paths and explicit execution grants where required.</p></div></article>
+<article class="case-step"><div><h3>Auditability</h3><p>Important workflow actions are recorded in request, problem, change or organisation audit histories. The aim is to preserve who acted, what changed and the reason where the workflow requires one.</p></div></article>
+<article class="case-step"><div><h3>Privacy-conscious notifications</h3><p>Notification workflows check active organisation membership, avoid duplicate recipients and limit sensitive request details in notification content.</p></div></article>
+</div>
+<div class="case-finding"><b>SECURITY DESIGN PRINCIPLE</b><p>Organisation separation and permissions are enforced at the data and service layers, not treated as a visual feature alone. The full platform still requires integrated security review before production use.</p></div>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">04 / WORKFLOW EXAMPLE</p>
+<h2>From a recurring incident to verified remediation.</h2>
+<div class="case-steps">
+<article class="case-step"><span>01</span><div><h3>Record the incident</h3><p>A service disruption is logged and triaged. The service team records priority, ownership and the affected technology context where available.</p></div></article>
+<article class="case-step"><span>02</span><div><h3>Open a problem investigation</h3><p>When incidents point to a recurring or underlying issue, the team investigates the cause and links relevant incidents and configuration context.</p></div></article>
+<article class="case-step"><span>03</span><div><h3>Connect a corrective change</h3><p>A change request is linked to the problem with a relationship type and rationale. The link is restricted by organisation, permissions and workflow state.</p></div></article>
+<article class="case-step"><span>04</span><div><h3>Review implementation</h3><p>The change follows its controlled lifecycle and records a post-implementation outcome before an effectiveness check is accepted.</p></div></article>
+<article class="case-step"><span>05</span><div><h3>Independently verify the result</h3><p>A separate authorised reviewer records whether the remediation was effective, partially effective or ineffective, with evidence-based notes. The latest verification governs the current effectiveness outcome.</p></div></article>
+<article class="case-step"><span>06</span><div><h3>Resolve with evidence</h3><p>Problem resolution requires root-cause and resolution evidence, plus a qualifying latest verification for linked remediation changes. The database enforces lifecycle controls so direct database updates do not bypass the workflow rules.</p></div></article>
+</div>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">05 / ENGINEERING APPROACH</p>
+<h2>Build controls into the workflow, not only the interface.</h2>
+<div class="case-grid">
+<article class="case-step"><div><h3>Next.js application</h3><p>The web application provides organisation workspaces, service desk navigation, request and incident views, operational queues and management workspaces. Responsive layouts support use across desktop and mobile screens.</p></div></article>
+<article class="case-step"><div><h3>Python API</h3><p>The API layer validates request data, applies service-level rules and exposes organisation-scoped operations to the web application.</p></div></article>
+<article class="case-step"><div><h3>PostgreSQL and Supabase</h3><p>Relational data, migrations, tenant-scoped constraints, database functions and row-level security support data integrity and access boundaries.</p></div></article>
+<article class="case-step"><div><h3>Automated quality checks</h3><p>Repository workflows include API linting and tests, database security tests, frontend type checking and production builds. Validation is reported per branch and commit rather than assumed across the entire product.</p></div></article>
+</div>
+<p class="case-tools"><b>TECHNOLOGY:</b> Next.js · TypeScript · Python · PostgreSQL · Supabase · REST API · Row-level security · Automated testing</p>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">06 / CURRENT DEVELOPMENT STATUS</p>
+<h2>A substantial build, still under integration review.</h2>
+<div class="case-grid">
+<article class="case-step"><div><h3>Service request operations</h3><p>Active development includes request submission, approvals, comments, requester cancellation, fulfilment task assignment, deadlines, notifications, evidence records and independent evidence review queues.</p></div></article>
+<article class="case-step"><div><h3>Incident, problem and change relationships</h3><p>Recent development connects incidents to configuration items, changes to incident impact, problems to corrective changes, and problem investigations to remediation-effectiveness verification.</p></div></article>
+<article class="case-step"><div><h3>Governance and operational oversight</h3><p>Organisation navigation, operational overview, service request quality oversight, audit records and permission-aware workflows are part of the active development scope.</p></div></article>
+<article class="case-step"><div><h3>Validation is branch-specific</h3><p>PR #117 reports successful API linting and tests, database security tests against PostgreSQL 16 with migrations 0001–0110, frontend type checking and production build on its descendant commit. Earlier stacked pull requests have different validation levels, including static-review-only changes.</p></div></article>
+</div>
+<div class="case-finding"><b>STATUS IN ONE SENTENCE</b><p>OpsDesk is an actively developed private software project with substantial service-management workflows and staged test evidence, but its pull requests remain draft and unmerged. It is not presented as a finished public product or production deployment.</p></div>
+</section>
+
+<section class="case-section case-limit">
+<p class="case-kicker">07 / SCOPE &amp; RESPONSIBLE CLAIMS</p>
+<h2>What this project does not claim yet.</h2>
+<ul class="case-list">
+<li>OpsDesk is not presented as a completed or publicly deployed enterprise service-management product.</li>
+<li>Open draft pull requests are not the same as changes merged into the main branch.</li>
+<li>A passing test workflow on a particular branch does not prove every module has been fully integrated or independently reviewed.</li>
+<li>Monitoring integrations, CMDB coverage, reporting and other modules still require end-to-end validation as the platform develops.</li>
+<li>No live customer adoption, production service-level results or commercial outcomes are claimed.</li>
+<li>Security controls require a complete integrated review, deployment hardening and operational testing before production use.</li>
+</ul>
+</section>
+
+<section class="case-end">
+<p class="case-kicker">NEXT DEVELOPMENT STAGE</p>
+<h2>Integrate, verify and prepare for a controlled release.</h2>
+<p>The next stage is to review and merge the stacked development work in a controlled order, run the full test suite against the integrated application, verify key user journeys and security boundaries, and prepare a safe deployment environment before presenting OpsDesk as a usable release.</p>
+<div class="case-links"><a class="case-button" href="https://github.com/MkandawireChico/opsdesk" target="_blank" rel="noopener noreferrer">View private development repository ↗</a><a class="case-outline" href="../index.html#software">Back to software projects ↗</a></div>
+</section>
+</main>
+<footer class="case-footer">CHICO MKANDAWIRE · OPSDESK · <a href="../index.html">PORTFOLIO</a></footer>
+</body>
+</html>
