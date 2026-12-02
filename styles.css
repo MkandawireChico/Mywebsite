@@ -314,6 +314,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
 .progress-index{font:8px var(--mono);letter-spacing:.1em;color:#718078}
 .progress-status{font:8px var(--mono);letter-spacing:.07em;color:#826a3f;background:#f4efe3;border:1px solid #e8ddc8;padding:6px 8px}
 .progress-card h3{font:700 26px/1.15 var(--font-head);letter-spacing:-.045em;margin:24px 0 12px;color:#1d2a2b}
+.progress-subtitle{font:600 10px/1.7 var(--mono);letter-spacing:.035em;text-transform:uppercase;color:#54745a;margin:-3px 0 13px;max-width:620px}
 .progress-question{font-size:12px;line-height:1.75;font-weight:700;color:#34453e;margin:0 0 10px}
 .progress-description{font-size:11px;line-height:1.9;color:#6d7a73;margin:0 0 18px}
 .progress-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
