@@ -498,3 +498,29 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
  .cv-master .cv-page-sheet>footer{font-size:6.5pt}
  .cv-master .cv-page-sheet>footer{display:none!important}
 }
+
+
+/* OpsDesk readability and spacing refinement */
+.progress-card-featured{padding:clamp(24px,4vw,42px);border-radius:3px}
+.progress-card-featured .progress-index,.progress-card-featured .progress-status{font-size:9px;line-height:1.5}
+.progress-card-featured h3{font-size:clamp(30px,4vw,38px);line-height:1.15;letter-spacing:-.025em;margin:25px 0 14px}
+.progress-card-featured .progress-question{font-size:14px;line-height:1.85;letter-spacing:0;word-spacing:.025em;max-width:850px;margin-bottom:12px}
+.progress-card-featured .progress-description{font-size:13px;line-height:1.95;letter-spacing:0;word-spacing:.025em;max-width:900px;color:#596a60;margin-bottom:25px}
+.opsdesk-capabilities{gap:0 30px;margin:8px 0 26px}
+.opsdesk-capabilities>div{grid-template-columns:34px minmax(0,1fr);gap:13px;padding:19px 0}
+.opsdesk-capabilities>div>b{font-size:10px;padding-top:3px}
+.opsdesk-capabilities span{font-size:12px;line-height:1.9;letter-spacing:0;word-spacing:.025em;color:#5f6f65;overflow-wrap:normal;hyphens:none}
+.opsdesk-capabilities strong{font-size:14px;line-height:1.45;letter-spacing:0;margin-bottom:6px}
+.progress-card-featured .progress-tags{gap:9px}
+.progress-card-featured .progress-tags span{font-size:9px;line-height:1.5;letter-spacing:.025em;padding:8px 11px}
+.progress-card-featured .progress-note{font-size:9px;line-height:1.7;letter-spacing:.025em;margin-top:22px;padding-top:16px}
+.progress-card-featured .project-actions a{font-size:11px;line-height:1.5;padding:13px 16px}
+@media(max-width:700px){
+ .progress-card-featured{padding:24px 20px}
+ .progress-card-featured h3{font-size:30px}
+ .progress-card-featured .progress-question{font-size:13px;line-height:1.85}
+ .progress-card-featured .progress-description{font-size:12px;line-height:1.9}
+ .opsdesk-capabilities>div{padding:17px 0}
+ .opsdesk-capabilities span{font-size:12px;line-height:1.9}
+ .opsdesk-capabilities strong{font-size:13px}
+}
