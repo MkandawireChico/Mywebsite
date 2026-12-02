@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="description" content="A Malawi-focused mobile-money fraud research prototype covering transaction ingestion, anomaly scoring, analyst case review, audit trails, authentication and application security.">
+<link rel="canonical" href="https://mkandawirechico.github.io/Mywebsite/case-studies/malawi-mobile-money-fraud.html">
+<meta property="og:url" content="https://mkandawirechico.github.io/Mywebsite/case-studies/malawi-mobile-money-fraud.html">
+<meta property="og:title" content="Malawi Mobile Money Fraud Intelligence & Case Review — Chico Mkandawire">
+<meta property="og:description" content="Full-stack research prototype for transaction risk scoring, anomaly triage, analyst investigation and auditable case decisions.">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<title>Malawi Mobile Money Fraud Intelligence &amp; Case Review — Chico Mkandawire</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="case-page">
+<nav class="case-nav"><a href="../index.html">← Chico Mkandawire</a><span>PROJECT CASE STUDY</span><a href="../cv.html">CV ↗</a></nav>
+<header class="case-hero">
+<div class="case-wrap">
+<p class="case-kicker">RESEARCH &amp; SOFTWARE ENGINEERING · MALAWI</p>
+<h1>Malawi Mobile Money Fraud Intelligence &amp; Case Review</h1>
+<p class="case-subtitle">A full-stack research prototype connecting transaction risk scoring to anomaly triage, analyst investigation and auditable case decisions.</p>
+<div class="case-links"><span class="case-outline">Active development</span><span class="case-outline">Private source repository</span></div>
+</div>
+</header>
+<main class="case-wrap case-main">
+<section class="case-intro">
+<p class="case-kicker">THE ENGINEERING QUESTION</p>
+<h2>How can suspicious mobile-money activity move from a transaction signal to a traceable investigation?</h2>
+<p>The project brings together a transaction-processing backend, an analyst-facing web application, a machine-learning scoring interface and security controls. The focus is not only flagging unusual activity: it is also giving authorised users a structured way to examine transactions, document decisions and review the history of actions.</p>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">01 / SYSTEM DESIGN</p>
+<h2>A connected application, not just a prediction notebook.</h2>
+<div class="case-steps">
+<article class="case-step"><span>01</span><div><h3>Analyst interface</h3><p>A React and TypeScript application provides login and account-recovery screens, a fraud-monitoring dashboard, transaction search and detail views, anomaly lists, fraud-case review, rules, reports, user administration, audit logs and model-performance views.</p></div></article>
+<article class="case-step"><span>02</span><div><h3>Application API</h3><p>A Node.js and Express backend exposes protected routes for transaction ingestion, CSV import, batch and individual prediction requests, transaction analytics, anomaly management, user administration, rules, reports and audit records.</p></div></article>
+<article class="case-step"><span>03</span><div><h3>Data and supporting services</h3><p>PostgreSQL stores application records. The database configuration supports a local PostgreSQL deployment and a Supabase-managed PostgreSQL connection. Redis is used for short-lived security and recovery workflows. Socket.IO supports authenticated application events and interface updates.</p></div></article>
+<article class="case-step"><span>04</span><div><h3>Machine-learning service integration</h3><p>The backend sends transaction features to a separate Python FastAPI scoring service through a prediction endpoint. It receives a prediction, anomaly score and anomaly flag, then maps detected anomalies into the application's risk and investigation workflow. The scoring service is a separate component, not embedded in the React client.</p></div></article>
+</div>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">02 / FUNCTIONAL WORKFLOWS</p>
+<h2>What the application is built to do.</h2>
+<div class="case-grid">
+<article class="case-step"><div><h3>Transaction intake &amp; review</h3><p>Supports transaction creation, CSV ingestion, batch processing, search, filtering, transaction detail retrieval and individual or batch prediction requests.</p></div></article>
+<article class="case-step"><div><h3>Anomaly triage</h3><p>Stores anomaly records with severity, status, risk score, related transaction information and analyst-facing detail, filtering, trend and export routes.</p></div></article>
+<article class="case-step"><div><h3>Fraud-case decisions</h3><p>Provides review actions to confirm suspected fraud, mark a transaction legitimate or request further review. Decisions can include investigation notes, reviewer identity and review timestamps.</p></div></article>
+<article class="case-step"><div><h3>Audit and accountability</h3><p>Records transaction and case actions in audit logs so investigation decisions and administrative activity can be traced.</p></div></article>
+<article class="case-step"><div><h3>Rules and monitoring views</h3><p>Includes rule-management routes, anomaly trend endpoints, dashboard summaries, report generation and a model-performance interface.</p></div></article>
+<article class="case-step"><div><h3>Authentication and recovery</h3><p>Implements protected routes, role checks, login and registration rate limits, password changes, token refresh and a one-time password-recovery flow.</p></div></article>
+</div>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">03 / SECURITY ENGINEERING</p>
+<h2>Security work in the application layer.</h2>
+<ul class="case-list">
+<li>Role-based route permissions distinguish administrator and analyst actions across transaction, anomaly, rules and case-review workflows.</li>
+<li>Login and registration endpoints apply request rate limits; authentication tests check that unknown and inactive accounts receive consistent credential errors.</li>
+<li>Password recovery uses a one-time reset credential: the application stores a SHA-256 digest in Redis rather than the raw reset token, and consumes the credential after a successful password change.</li>
+<li>Administrative password resets invalidate existing sessions and disconnect the user's active Socket.IO sessions.</li>
+<li>Transaction data masking, security headers, structured logging and audit events are included in the backend implementation.</li>
+<li>Database connection configuration keeps credentials in environment variables and supports local PostgreSQL or a managed Supabase PostgreSQL connection.</li>
+</ul>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">04 / MALAWI CONTEXT &amp; DATA</p>
+<h2>Local context is represented in the generated data model.</h2>
+<p>The data-generation code models Malawi-oriented transaction scenarios rather than claiming access to a mobile network operator's production systems. Its generated profiles include regional and city groupings, network-operator labels, feature-phone and smartphone patterns, MWK transaction amounts, transaction histories and calendar or seasonal patterns. Example locations include Blantyre, Zomba, Lilongwe, Mzuzu and other cities represented in the generator.</p>
+<div class="case-finding"><b>DATA PROVENANCE</b><p>The transaction records used for development and demonstration are generated/simulated. Publicly available material and informal domain discussions informed the project context; they are not a source of verified provider transaction records. No live TNM or Airtel Money transaction feed or production integration is claimed.</p></div>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">05 / TESTING &amp; ENGINEERING CHECKS</p>
+<h2>Specific security and workflow checks.</h2>
+<p>The backend repository contains dedicated verification scripts for security-log redaction, emergency access, password-reset token handling, authentication rate limits, transaction search, rule updates, anomaly trends and the machine-learning metrics contract. A PostgreSQL-backed GitHub Actions workflow has also been developed for database migration checks.</p>
+<p>These are targeted checks, not a claim that every application workflow or the complete end-to-end system has passed a full production-readiness test. The frontend build, dependency and lint work has also been part of the ongoing engineering effort.</p>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">06 / TECHNOLOGY</p>
+<h2>Application stack.</h2>
+<p class="case-tools">React · TypeScript · Vite · Node.js · Express · PostgreSQL · Redis · Socket.IO · Python · FastAPI · scikit-learn · Docker · GitHub Actions</p>
+</section>
+
+<section class="case-section">
+<p class="case-kicker">07 / CURRENT STATUS &amp; LIMITATIONS</p>
+<h2>A research prototype under active development.</h2>
+<ul class="case-list">
+<li>The application and supporting services are developed for local and test environments; a live mobile-money provider integration is not in place.</li>
+<li>Generated transaction records are used for development and demonstration. Model outputs should not be interpreted as validated performance on real provider transactions.</li>
+<li>The Python scoring service is a separate component. Its deployment and full end-to-end operation need to be assessed independently of the application repository.</li>
+<li>The source repository is private while security and implementation work continues.</li>
+<li>The project is not presented as a production fraud-blocking service or as a system that can autonomously freeze customer funds.</li>
+</ul>
+</section>
+
+<section class="case-end"><h2>Research direction</h2><p>The next stage is to document the feature-generation process, examine model behaviour and limitations, validate the full request-to-case workflow and prepare a reproducible technical and academic report. Any performance claims will be added only when supported by documented evaluation results.</p><div class="case-links"><a class="case-outline" href="../index.html#software">Back to software projects ↗</a><a class="case-outline" href="../index.html">Portfolio home ↗</a></div></section>
+</main>
+<footer class="case-footer">CHICO MKANDAWIRE · MALAWI · <a href="../index.html">PORTFOLIO HOME</a></footer>
+</body></html>
