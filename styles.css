@@ -578,3 +578,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
   .opsdesk-capability h4{font-size:14px;line-height:1.45;margin-bottom:6px}
   .opsdesk-capability p{font-size:12px;line-height:1.8}
 }
+
+
+/* Mobile-money fraud case study components */
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.case-grid .case-step{display:block;padding:20px;background:#fff;border:1px solid #dce4dc}
+.case-grid .case-step h3{font:700 15px var(--font-head);margin:0 0 8px;color:#294b35}
+.case-grid .case-step p{font-size:12px;line-height:1.75;color:#596a60;margin:0}
+.case-list{padding-left:20px;margin:16px 0}
+.case-list li{font-size:13px;line-height:1.8;color:#596a60;margin:0 0 9px;padding-left:4px}
+@media(max-width:700px){.case-grid{grid-template-columns:1fr}}
