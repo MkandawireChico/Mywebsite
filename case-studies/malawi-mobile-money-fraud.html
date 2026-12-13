@@ -61,52 +61,52 @@
 <p>The browser client communicates with the Express application API. The API manages access, transaction records and case workflows, and calls the separate Python scoring service when an anomaly assessment is requested. Results can then be stored and made available for analyst review. This separation keeps interface, application logic, data storage and model inference as distinct parts of the system.</p>
 <div class="architecture-frame" role="img" aria-label="System architecture showing React and TypeScript client connected to Express API, PostgreSQL, Redis and Socket.IO, with Express calling a Python FastAPI anomaly scoring service that reads transaction history and returns an anomaly assessment.">
 <svg class="architecture-diagram" viewBox="0 0 1000 660" xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="arch-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="none" stroke="#66866a" stroke-width="1.4"/></marker></defs>
-<rect x="20" y="18" width="960" height="624" rx="18" fill="#f7faf6" stroke="#d8e4d7"/>
+<defs><marker id="arch-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="none" stroke="#3978c8" stroke-width="1.4"/></marker></defs>
+<rect x="20" y="18" width="960" height="624" rx="18" fill="#f5f9ff" stroke="#d7e5f5"/>
 <text x="48" y="58" class="arch-kicker">USER INTERFACE</text>
-<rect x="48" y="82" width="255" height="110" rx="12" fill="#e5efe4" stroke="#9db99b"/>
+<rect x="48" y="82" width="255" height="110" rx="12" fill="#e8f2ff" stroke="#9bbce8"/>
 <text x="175" y="120" text-anchor="middle" class="arch-title">React + TypeScript</text>
 <text x="175" y="148" text-anchor="middle" class="arch-sub">Vite · Analyst workspace</text>
 <text x="175" y="170" text-anchor="middle" class="arch-sub">Transactions · Cases · Reports</text>
 <text x="355" y="58" class="arch-kicker">APPLICATION LAYER</text>
-<rect x="355" y="82" width="290" height="110" rx="12" fill="#e9edf8" stroke="#a9b7d8"/>
+<rect x="355" y="82" width="290" height="110" rx="12" fill="#eaf3ff" stroke="#9bbce8"/>
 <text x="500" y="120" text-anchor="middle" class="arch-title">Node.js + Express API</text>
 <text x="500" y="148" text-anchor="middle" class="arch-sub">Authentication · Role checks</text>
 <text x="500" y="170" text-anchor="middle" class="arch-sub">Transactions · Anomalies · Audit</text>
-<path d="M303 137 H350" stroke="#66866a" stroke-width="2" marker-end="url(#arch-arrow)"/>
+<path d="M303 137 H350" stroke="#3978c8" stroke-width="2" marker-end="url(#arch-arrow)"/>
 <text x="674" y="58" class="arch-kicker">DATA &amp; REAL-TIME SERVICES</text>
-<rect x="680" y="82" width="270" height="110" rx="12" fill="#fff1dc" stroke="#d9bd8d"/>
+<rect x="680" y="82" width="270" height="110" rx="12" fill="#f1f6fc" stroke="#b6c9df"/>
 <text x="815" y="120" text-anchor="middle" class="arch-title">PostgreSQL</text>
 <text x="815" y="148" text-anchor="middle" class="arch-sub">Transactions · Users · Anomalies</text>
 <text x="815" y="170" text-anchor="middle" class="arch-sub">Case decisions · Audit records</text>
-<path d="M645 137 H675" stroke="#66866a" stroke-width="2" marker-end="url(#arch-arrow)"/>
-<rect x="680" y="225" width="270" height="84" rx="12" fill="#f1eafb" stroke="#c3addb"/>
+<path d="M645 137 H675" stroke="#3978c8" stroke-width="2" marker-end="url(#arch-arrow)"/>
+<rect x="680" y="225" width="270" height="84" rx="12" fill="#f2f6fc" stroke="#bdcde0"/>
 <text x="815" y="259" text-anchor="middle" class="arch-title">Redis</text>
 <text x="815" y="285" text-anchor="middle" class="arch-sub">Short-lived recovery / security state</text>
-<path d="M610 192 V265 H675" stroke="#66866a" stroke-width="2" fill="none" marker-end="url(#arch-arrow)"/>
-<rect x="48" y="225" width="255" height="84" rx="12" fill="#e4f2f1" stroke="#9ac4bf"/>
+<path d="M610 192 V265 H675" stroke="#3978c8" stroke-width="2" fill="none" marker-end="url(#arch-arrow)"/>
+<rect x="48" y="225" width="255" height="84" rx="12" fill="#e8f4ff" stroke="#a7c9ed"/>
 <text x="175" y="259" text-anchor="middle" class="arch-title">Socket.IO</text>
 <text x="175" y="285" text-anchor="middle" class="arch-sub">Authenticated event updates</text>
-<path d="M420 192 V205 H175 V220" stroke="#66866a" stroke-width="2" fill="none" marker-end="url(#arch-arrow)"/>
+<path d="M420 192 V205 H175 V220" stroke="#3978c8" stroke-width="2" fill="none" marker-end="url(#arch-arrow)"/>
 <text x="355" y="355" class="arch-kicker">MACHINE-LEARNING SERVICE</text>
-<rect x="355" y="380" width="290" height="105" rx="12" fill="#e9f1e8" stroke="#9db99b"/>
+<rect x="355" y="380" width="290" height="105" rx="12" fill="#e8f2ff" stroke="#9bbce8"/>
 <text x="500" y="418" text-anchor="middle" class="arch-title">Python · FastAPI</text>
 <text x="500" y="446" text-anchor="middle" class="arch-sub">Feature engineering · Encoding</text>
 <text x="500" y="468" text-anchor="middle" class="arch-sub">Scaling · Fitted anomaly model</text>
-<path d="M500 192 V375" stroke="#66866a" stroke-width="2" fill="none" marker-end="url(#arch-arrow)"/>
+<path d="M500 192 V375" stroke="#3978c8" stroke-width="2" fill="none" marker-end="url(#arch-arrow)"/>
 <text x="516" y="288" class="arch-sub">POST /predict</text>
-<rect x="680" y="380" width="270" height="105" rx="12" fill="#fff1dc" stroke="#d9bd8d"/>
+<rect x="680" y="380" width="270" height="105" rx="12" fill="#f1f6fc" stroke="#b6c9df"/>
 <text x="815" y="418" text-anchor="middle" class="arch-title">Historical context</text>
 <text x="815" y="446" text-anchor="middle" class="arch-sub">User · Location · Network</text>
 <text x="815" y="468" text-anchor="middle" class="arch-sub">Transaction-type statistics</text>
-<path d="M645 432 H675" stroke="#66866a" stroke-width="2" marker-end="url(#arch-arrow)"/>
-<path d="M815 380 V192" stroke="#66866a" stroke-width="2" fill="none" marker-end="url(#arch-arrow)"/>
+<path d="M645 432 H675" stroke="#3978c8" stroke-width="2" marker-end="url(#arch-arrow)"/>
+<path d="M815 380 V192" stroke="#3978c8" stroke-width="2" fill="none" marker-end="url(#arch-arrow)"/>
 <text x="830" y="338" class="arch-sub">Feature context query</text>
-<rect x="355" y="535" width="595" height="76" rx="12" fill="#e5efe4" stroke="#9db99b"/>
+<rect x="355" y="535" width="595" height="76" rx="12" fill="#e8f2ff" stroke="#9bbce8"/>
 <text x="652" y="566" text-anchor="middle" class="arch-title">Prediction response → anomaly record → analyst case review</text>
 <text x="652" y="590" text-anchor="middle" class="arch-sub">Relative anomaly score · Review decision · Notes · Audit timeline</text>
-<path d="M500 485 V530" stroke="#66866a" stroke-width="2" marker-end="url(#arch-arrow)"/>
-<path d="M815 192 V520 H955 V573 H950" stroke="#66866a" stroke-width="2" fill="none" marker-end="url(#arch-arrow)"/>
+<path d="M500 485 V530" stroke="#3978c8" stroke-width="2" marker-end="url(#arch-arrow)"/>
+<path d="M815 192 V520 H955 V573 H950" stroke="#3978c8" stroke-width="2" fill="none" marker-end="url(#arch-arrow)"/>
 </svg>
 </div>
 <p class="architecture-caption">Logical component view based on repository configuration and API routes. It describes the implemented design, not a claim that every service is currently deployed together in production.</p>
