@@ -601,3 +601,37 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
 .case-architecture .case-steps{margin-top:18px}
 .case-section code{font-size:.9em;background:#edf2eb;padding:2px 5px;border-radius:4px}
 @media(max-width:700px){.architecture-frame{margin-left:-4px;margin-right:-4px}.architecture-diagram{min-width:640px}}
+
+
+/* Fraud detection case study: blue-and-white presentation, scoped to this page only */
+.case-page{background:#f5f8fd;color:#172b45}
+.case-page .case-nav{background:#fff;border-color:#dce6f2}
+.case-page .case-nav a{color:#2458a6}
+.case-page .case-nav span,.case-page .case-kicker{color:#3974c5}
+.case-page .case-hero{background:linear-gradient(125deg,#124b9d 0%,#1767c8 58%,#2b7bd7 100%);color:#fff}
+.case-page .case-subtitle{color:#e0edff}
+.case-page .case-outline{color:#f1f7ff;border-color:#8ebaf0}
+.case-page .case-intro,.case-page .case-section{border-color:#dce6f2}
+.case-page .case-intro>p:last-child,.case-page .case-section>p:not(.case-kicker),.case-page .case-step p,.case-page .case-finding p{color:#53677f}
+.case-page .case-step>span{color:#3477ce}
+.case-page .case-metric{border-color:#dce6f2;box-shadow:0 8px 22px rgba(24,65,116,.045)}
+.case-page .case-metric strong{color:#1e63b7}
+.case-page .case-metric span{color:#62758c}
+.case-page .case-finding{background:#eaf3ff}
+.case-page .case-finding b{color:#2767b7}
+.case-page .case-tools{color:#285e9e}
+.case-page .case-end .case-outline{color:#2458a6;border-color:#a9c6e8}
+.case-page .case-footer{border-color:#dce6f2;color:#73849a}
+.case-page .case-footer a{color:#245eaa}
+@media(max-width:700px){.case-page .case-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Highlight only the mobile-money fraud project card */
+.progress-card-fraud{border-color:#b9d2f2;box-shadow:0 10px 28px rgba(28,87,157,.07);position:relative;overflow:hidden}
+.progress-card-fraud:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#2874cc}
+.progress-card-fraud .progress-status{color:#1f5fae;background:#edf5ff;border-color:#cfe1f7}
+.progress-card-fraud .progress-index{color:#3974b8}
+.progress-card-fraud .progress-card h3{color:#173b69}
+.progress-card-fraud .progress-tags span{color:#285f9d;background:#edf4fc}
+.progress-card-fraud .progress-note{color:#54708e}
+.progress-card-fraud .project-actions a{color:#245eaa}
