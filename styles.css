@@ -728,3 +728,61 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
   .case-page .case-grid{gap:10px}
   .case-page .case-grid .case-step{padding:18px 16px}
 }
+
+
+/* Fraud case study: testing coverage and technology stack presentation */
+.case-page .case-test-grid .case-step{min-height:150px}
+.case-page .case-test-grid .case-step h3{font-size:15px}
+.case-page .case-test-note{margin-top:20px}
+.case-page .case-tech-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-top:22px;
+}
+.case-page .case-tech-card{
+  min-width:0;
+  padding:22px;
+  background:#fff;
+  border:1px solid #dce8f6;
+  border-radius:10px;
+  box-shadow:0 5px 16px rgba(24,65,116,.035);
+}
+.case-page .case-tech-card>span{
+  display:block;
+  margin-bottom:12px;
+  color:#3974b8;
+  font:9px var(--mono);
+  letter-spacing:.1em;
+}
+.case-page .case-tech-card h3{
+  margin:0 0 9px;
+  color:#1c477b;
+  font:700 19px/1.35 var(--font-head);
+}
+.case-page .case-tech-card p{
+  margin:0;
+  color:#53677f;
+  font-size:12px;
+  line-height:1.85;
+}
+.case-page .case-tech-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:17px;
+}
+.case-page .case-tech-tags b{
+  padding:6px 9px;
+  color:#285f9d;
+  background:#edf5ff;
+  border:1px solid #d9e9fb;
+  border-radius:5px;
+  font:9px var(--mono);
+}
+@media(max-width:700px){
+  .case-page .case-test-grid .case-step{min-height:0}
+  .case-page .case-tech-grid{grid-template-columns:1fr;gap:10px;margin-top:18px}
+  .case-page .case-tech-card{padding:19px 17px}
+  .case-page .case-tech-card h3{font-size:18px}
+}
