@@ -41,6 +41,16 @@
 .uhi-value-step p{margin:0;color:#5c6d80;font-size:.91rem;line-height:1.62}
 .uhi-value-step small{display:block;margin-top:.85rem;color:#2c679e;font-size:.69rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
 @media(max-width:700px){.uhi-value-flow{grid-template-columns:1fr}}
+
+.uhi-evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0}
+.uhi-evidence-card{padding:1.2rem;border:1px solid #dfe7ef;border-radius:14px;background:#fff}
+.uhi-evidence-card h3{margin:.7rem 0 .45rem;color:#173b63;font-size:1.02rem}
+.uhi-evidence-card p,.uhi-evidence-card ul{color:#5c6d80;font-size:.9rem;line-height:1.62}
+.uhi-evidence-card ul{margin:.75rem 0 0;padding-left:1.15rem;font-size:.86rem}
+.uhi-evidence-label{display:inline-flex;padding:.25rem .55rem;border-radius:99px;background:#edf2f7;color:#425d78;font-size:.69rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+.uhi-evidence-caution{margin-top:1rem;padding:1rem 1.1rem;border-left:4px solid #d29b48;border-radius:0 10px 10px 0;background:#fff8eb;color:#66512e;font-size:.91rem;line-height:1.65}
+@media(max-width:700px){.uhi-evidence-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body class="case-page">
@@ -169,6 +179,19 @@
 </section>
 
 <section class="case-section">
+
+<section class="case-section" aria-labelledby="uhi-evidence-status">
+<p class="case-kicker">EVIDENCE READINESS</p>
+<h2 id="uhi-evidence-status">Separate inspected inputs from validated findings.</h2>
+<p>The project tracks evidence readiness separately from software progress. A source can be identified or inspected before the full dataset has been processed. A working workflow does not, by itself, validate an area-level result.</p>
+<div class="uhi-evidence-grid">
+  <article class="uhi-evidence-card"><span class="uhi-evidence-label">Inspected or scoped</span><h3>Source and study-area groundwork</h3><p>Initial boundary materials and candidate open-data sources have been reviewed for use in the research workflow.</p><ul><li>Provisional World Bank City Extents boundary package inspected.</li><li>WorldPop and Landsat identified as candidate population and surface-temperature sources.</li><li>Source suitability and local coverage still require review.</li></ul></article>
+  <article class="uhi-evidence-card"><span class="uhi-evidence-label">Workflow foundations</span><h3>Processing and decision logic</h3><p>Repository development includes spatial processing, quality checks and decision-support components.</p><ul><li>Geometry and raster quality checks are part of the workflow.</li><li>Indicator appraisal and intervention comparison logic are under development.</li><li>Draft pull requests still require merge, integration and end-to-end checks.</li></ul></article>
+  <article class="uhi-evidence-card"><span class="uhi-evidence-label">Not yet validated</span><h3>Blantyre planning findings</h3><p>No local analytical finding is presented as ready for planning use.</p><ul><li>No validated ward-level heat ranking.</li><li>No verified intervention priority list or complete local cost estimates.</li><li>No measured cooling, exposure or health outcome.</li></ul></article>
+</div>
+<div class="uhi-evidence-caution"><strong>Evidence release rule:</strong> A result should only appear as a finding after its source version, reference period, geographic coverage, processing steps, quality checks and limitations have been recorded and reviewed. Until then, describe the work as a workflow, input or provisional analysis, not a validated result.</div>
+</section>
+
 <p class="case-kicker">04 / GEOSPATIAL WORKFLOW</p>
 <h2>Prepare spatial evidence before interpreting patterns.</h2>
 <div class="case-steps">
