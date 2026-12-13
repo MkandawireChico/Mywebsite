@@ -51,6 +51,13 @@
 .uhi-evidence-caution{margin-top:1rem;padding:1rem 1.1rem;border-left:4px solid #d29b48;border-radius:0 10px 10px 0;background:#fff8eb;color:#66512e;font-size:.91rem;line-height:1.65}
 @media(max-width:700px){.uhi-evidence-grid{grid-template-columns:1fr}}
 
+
+.uhi-section-nav{position:sticky;top:12px;z-index:8;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:1.2rem 0 2rem;padding:.7rem;border:1px solid #dce6ef;border-radius:13px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(24,54,86,.07);backdrop-filter:blur(12px)}
+.uhi-section-nav-label{padding:0 .55rem;color:#718399;font:700 .63rem "DM Mono",monospace;letter-spacing:.08em;white-space:nowrap}
+.uhi-section-nav a{display:inline-flex;align-items:center;min-height:32px;padding:.35rem .65rem;border:1px solid transparent;border-radius:8px;color:#425b75;font-size:.76rem;font-weight:650;white-space:nowrap;transition:background .16s ease,border-color .16s ease,color .16s ease}
+.uhi-section-nav a:hover,.uhi-section-nav a:focus-visible{background:#edf4fc;border-color:#d4e3f4;color:#1457a6}
+.case-page [id]{scroll-margin-top:90px}
+@media(max-width:760px){.uhi-section-nav{position:relative;top:auto;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;padding:.55rem}.uhi-section-nav-label{position:sticky;left:0;z-index:1;background:#fff;padding:.35rem .5rem}.uhi-section-nav a{font-size:.72rem;min-height:34px}}
 </style>
 </head>
 <body class="case-page">
@@ -71,9 +78,19 @@
   <article class="uhi-snapshot-card"><span>Evidence approach</span><strong>Open geospatial data</strong><p>Boundary, population, Landsat surface temperature and contextual indicators.</p></article>
   <article class="uhi-snapshot-card"><span>Current stage</span><strong>Research prototype · 45% estimated</strong><p>Core foundations built. Local validation and release work remain.</p></article>
 </section>
+<nav class="uhi-section-nav" aria-label="Urban Heat Intelligence case study sections">
+  <span class="uhi-section-nav-label">ON THIS PAGE</span>
+  <a href="#planning-question">Planning question</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#data-evidence">Data &amp; evidence</a>
+  <a href="#geospatial-workflow">Geospatial workflow</a>
+  <a href="#decision-framework">Decision framework</a>
+  <a href="#project-progress">Project progress</a>
+  <a href="#scientific-limits">Scientific limits</a>
+</nav>
 <section class="case-intro">
 <p class="case-kicker">THE PLANNING QUESTION</p>
-<h2>How should Blantyre decide where heat adaptation is most needed, which actions are feasible, and how limited budgets should be shared fairly?</h2>
+<h2 id="planning-question">How should Blantyre decide where heat adaptation is most needed, which actions are feasible, and how limited budgets should be shared fairly?</h2>
 <p>Urban heat maps help show patterns on the ground. Planning teams also need to understand who lives in affected areas, what local evidence supports a decision, which interventions are practical to deliver and maintain, and how the benefits and costs are distributed. Urban Heat Intelligence is being developed to connect those questions in one transparent workflow.</p>
 </section>
 
@@ -101,7 +118,7 @@
 
 <section class="case-section case-architecture">
 <p class="case-kicker">02 / SYSTEM ARCHITECTURE</p>
-<h2>How evidence moves through the platform.</h2>
+<h2 id="architecture">How evidence moves through the platform.</h2>
 <p>The architecture separates source-data handling, geospatial analysis, evidence review, intervention assessment and the user-facing application. The diagram represents the intended system structure under active development. It does not imply that Blantyre-wide analytical results or a public production service are already available.</p>
 <div class="architecture-frame" role="img" aria-label="Architecture diagram showing public spatial datasets entering a data intake and quality layer, then geospatial processing and evidence indicators, followed by review and intervention decision engines, with a React and TypeScript interface and FastAPI service.">
 <svg class="architecture-diagram" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
@@ -167,7 +184,7 @@
 
 <section class="case-section">
 <p class="case-kicker">03 / DATA SOURCES &amp; PROVENANCE</p>
-<h2>Use available data, while making its limits clear.</h2>
+<h2 id="data-evidence">Use available data, while making its limits clear.</h2>
 <p>The project is designed around open and documented datasets so the first analytical workflow does not depend on obtaining a complete private dataset from a single institution. Every source still needs to be checked for geographic fit, date, resolution, licensing, completeness and suitability for the question being asked.</p>
 <div class="case-grid">
 <article class="case-step"><div><h3>Urban boundary</h3><p>A Blantyre boundary package from the World Bank City Extents data has been inspected as a provisional analysis boundary. The package contains ward polygons and supports geometry checks. It is not presented as an authoritative current municipal boundary, and its ward-level TOTAL field is not treated as population.</p></div></article>
@@ -193,7 +210,7 @@
 </section>
 
 <p class="case-kicker">04 / GEOSPATIAL WORKFLOW</p>
-<h2>Prepare spatial evidence before interpreting patterns.</h2>
+<h2 id="geospatial-workflow">Prepare spatial evidence before interpreting patterns.</h2>
 <div class="case-steps">
 <article class="case-step"><span>01</span><div><h3>Check the study boundary</h3><p>Validate geometry, stable area identifiers, coordinate reference systems and polygon relationships. The initial boundary inspection found no positive-area overlaps among the supplied ward polygons, but this does not establish legal status, completeness or positional accuracy.</p></div></article>
 <article class="case-step"><span>02</span><div><h3>Create a reproducible analysis grid</h3><p>Generate a projected grid from an explicitly selected boundary. Check that source rasters and derived layers share compatible grid definitions before combining or summarising values.</p></div></article>
@@ -205,7 +222,7 @@
 
 <section class="case-section">
 <p class="case-kicker">05 / EQUITY &amp; DECISION FRAMEWORK</p>
-<h2>Keep the reasoning visible, not buried inside one ranking.</h2>
+<h2 id="decision-framework">Keep the reasoning visible, not buried inside one ranking.</h2>
 <p>The decision framework is designed to make the trade-offs behind adaptation planning reviewable. It separates the evidence used to describe an area from the judgements used to compare possible actions.</p>
 <div class="case-grid">
 <article class="case-step"><div><h3>Indicator appraisal</h3><p>Review indicators against source authority, construct validity, geographic allocation, temporal relevance, denominator integrity, privacy, uncertainty, representativeness, transferability and decision relevance. Approval is a screening judgement, not proof of scientific validity or policy endorsement.</p></div></article>
@@ -231,7 +248,7 @@
 
 <section class="case-section">
 <p class="case-kicker">07 / PROJECT COMPLETION</p>
-<h2>45% built. The foundations are in place; local evidence and release work remain.</h2>
+<h2 id="project-progress">45% built. The foundations are in place; local evidence and release work remain.</h2>
 <div class="uhi-progress-panel" aria-label="Estimated overall project completion: 45 percent">
   <div class="uhi-progress-top">
     <div><span class="uhi-progress-tag">Overall project progress</span><p class="uhi-progress-number">45%</p></div>
@@ -253,7 +270,7 @@
 
 <section class="case-section case-limit">
 <p class="case-kicker">08 / SCIENTIFIC LIMITS &amp; RESPONSIBLE USE</p>
-<h2>What the platform does not claim.</h2>
+<h2 id="scientific-limits">What the platform does not claim.</h2>
 <ul class="case-list">
 <li>Satellite land-surface temperature is not air temperature, indoor temperature, personal heat exposure or clinical heat risk.</li>
 <li>Population-weighted surface temperature is a spatial screening measure, not an estimate of individual exposure or health outcomes.</li>
