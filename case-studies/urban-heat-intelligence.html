@@ -11,6 +11,20 @@
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary">
 <title>Urban Heat Intelligence — Chico Mkandawire</title>
 <link rel="stylesheet" href="../styles.css">
+<style>
+.uhi-progress-panel{margin:2rem 0;padding:clamp(1.25rem,3vw,2rem);border:1px solid #dbe5ef;border-radius:18px;background:linear-gradient(135deg,#f5f9ff 0%,#fff 72%);box-shadow:0 14px 36px rgba(30,64,110,.06)}
+.uhi-progress-top{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.uhi-progress-number{font-size:clamp(2.5rem,7vw,4.5rem);line-height:1;font-weight:750;letter-spacing:-.06em;color:#1457a6}
+.uhi-progress-track{height:12px;margin:1.25rem 0 .7rem;background:#e4ebf3;border-radius:99px;overflow:hidden}
+.uhi-progress-fill{height:100%;width:45%;border-radius:99px;background:linear-gradient(90deg,#2469bd,#58a4ed)}
+.uhi-progress-note{max-width:760px;color:#52657b;font-size:.94rem;line-height:1.65}
+.uhi-progress-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+.uhi-progress-card{padding:1rem;border:1px solid #e0e8f0;border-radius:12px;background:#fff}
+.uhi-progress-card h3{margin:.35rem 0 .45rem;font-size:1rem}
+.uhi-progress-card p{margin:0;color:#5b6b7d;font-size:.9rem;line-height:1.55}
+.uhi-progress-tag{display:inline-flex;padding:.25rem .55rem;border-radius:99px;background:#eaf2fc;color:#245c9c;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+@media(max-width:700px){.uhi-progress-grid{grid-template-columns:1fr}.uhi-progress-top{align-items:flex-start}}
+</style>
 </head>
 <body class="case-page">
 <nav class="case-nav"><a href="../index.html">← Chico Mkandawire</a><span>PROJECT CASE STUDY</span><a href="https://github.com/MkandawireChico/urban-heat-intelligence" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
@@ -19,7 +33,7 @@
 <p class="case-kicker">CLIMATE ADAPTATION · GEOSPATIAL DATA · DECISION SUPPORT</p>
 <h1>Urban Heat Intelligence</h1>
 <p class="case-subtitle">An Equity-Aware Decision Support Platform for Urban Heat Adaptation in Blantyre, Malawi.</p>
-<div class="case-links"><span class="case-outline">Active development</span><span class="case-outline">Open-source project</span><span class="case-outline">Geospatial validation in progress</span></div>
+<div class="case-links"><span class="case-outline">45% complete · current estimate</span><span class="case-outline">Research prototype</span><span class="case-outline">Blantyre validation pending</span></div>
 </div>
 </header>
 <main class="case-wrap case-main">
@@ -159,15 +173,25 @@
 </section>
 
 <section class="case-section">
-<p class="case-kicker">07 / CURRENT DEVELOPMENT STATUS</p>
-<h2>What exists, and what still needs evidence.</h2>
-<div class="case-grid">
-<article class="case-step"><div><h3>Foundation implemented in development branches</h3><p>The repository contains the application foundation, research and equity protocol, spatial quality checks, raster inspection and aggregation workflows, indicator appraisal, feasibility and lifecycle-cost assessment, constrained portfolio comparison and scenario stress-testing work. These increments are tracked in draft pull requests and have not yet been merged into the default branch.</p></div></article>
-<article class="case-step"><div><h3>Data work still pending</h3><p>Blantyre-wide WorldPop and Landsat inputs still need to be acquired, processed and quality-reviewed for the selected study periods. Additional vulnerability and land-context indicators need source appraisal before use in comparative analysis.</p></div></article>
-<article class="case-step"><div><h3>Validation still required</h3><p>The provisional boundary needs comparison with a suitable local reference before policy-facing use. Analytical outputs need independent review, and any intervention assumptions or cost figures need credible local evidence.</p></div></article>
-<article class="case-step"><div><h3>Deployment still ahead</h3><p>The project is not presented as a public operational planning service. Database, authentication, storage, deployment and end-to-end integration safeguards require further work before a production release.</p></div></article>
+<p class="case-kicker">07 / PROJECT COMPLETION</p>
+<h2>45% built. The foundations are in place; local evidence and release work remain.</h2>
+<div class="uhi-progress-panel" aria-label="Estimated overall project completion: 45 percent">
+  <div class="uhi-progress-top">
+    <div><span class="uhi-progress-tag">Overall project progress</span><p class="uhi-progress-number">45%</p></div>
+    <p class="uhi-progress-note">A delivery estimate across research design, engineering, data readiness, validation and release. This is not a measure of scientific accuracy or operational readiness. The percentage will increase only when work is implemented and verified.</p>
+  </div>
+  <div class="uhi-progress-track" role="meter" aria-label="Project completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><div class="uhi-progress-fill"></div></div>
+  <div class="uhi-progress-grid">
+    <article class="uhi-progress-card"><span class="uhi-progress-tag">Built</span><h3>Core foundations</h3><p>Research scope, Python package, geospatial processing foundations, API and web application foundations, decision-framework components and automated engineering checks.</p></article>
+    <article class="uhi-progress-card"><span class="uhi-progress-tag">In progress</span><h3>Integration and persistence</h3><p>Authentication and database work are underway. Remaining local-file and SQLite workflows still need migration to durable storage, followed by integration and end-to-end verification.</p></article>
+    <article class="uhi-progress-card"><span class="uhi-progress-tag">Pending</span><h3>Blantyre evidence and release</h3><p>Acquire and quality-review the selected population and Landsat inputs, validate the study boundary, review analytical outputs locally, and complete deployment and operational checks.</p></article>
+  </div>
 </div>
-<div class="case-finding"><b>STATUS IN ONE SENTENCE</b><p>The engineering foundation is being built, but no validated Blantyre ward heat ranking, intervention recommendation or measured cooling outcome has been published.</p></div>
+<div class="case-grid">
+<article class="case-step"><div><h3>What the 45% includes</h3><p>Working software foundations and substantial research and decision-support logic exist across development branches. Five related pull requests are open as drafts, so the work is not yet consolidated into the default branch or presented as a released product.</p></div></article>
+<article class="case-step"><div><h3>What the 45% does not claim</h3><p>No validated Blantyre ward heat ranking, intervention recommendation, measured cooling outcome or production-ready planning service has been published. The remaining work includes local data acquisition, validation, durable storage, integration and release testing.</p></div></article>
+</div>
+<div class="case-finding"><b>HOW TO READ THIS STATUS</b><p>45% describes estimated project delivery progress, not the percentage of Blantyre mapped or the reliability of a heat-risk assessment. The project will not claim policy-ready results until source data, methods and outputs pass documented review.</p></div>
 </section>
 
 <section class="case-section case-limit">
