@@ -631,7 +631,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
 .progress-card-fraud:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#2874cc}
 .progress-card-fraud .progress-status{color:#1f5fae;background:#edf5ff;border-color:#cfe1f7}
 .progress-card-fraud .progress-index{color:#3974b8}
-.progress-card-fraud .progress-card h3{color:#173b69}
+.progress-card-fraud h3{color:#173b69}
 .progress-card-fraud .progress-tags span{color:#285f9d;background:#edf4fc}
 .progress-card-fraud .progress-note{color:#54708e}
 .progress-card-fraud .project-actions a{color:#245eaa}
