@@ -786,3 +786,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
   .case-page .case-tech-card{padding:19px 17px}
   .case-page .case-tech-card h3{font-size:18px}
 }
+
+
+/* Final case-study typography corrections: keep intro copy and diagram caption distinct */
+.case-page .case-intro>p:not(.case-kicker){
+  max-width:850px;
+  font-size:14px;
+  line-height:1.9;
+  color:#53677f;
+}
+.case-page .case-section>p.architecture-caption{
+  max-width:none;
+  font-size:11px;
+  line-height:1.65;
+  color:#657b96;
+}
