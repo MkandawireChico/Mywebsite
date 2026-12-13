@@ -635,3 +635,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
 .progress-card-fraud .progress-tags span{color:#285f9d;background:#edf4fc}
 .progress-card-fraud .progress-note{color:#54708e}
 .progress-card-fraud .project-actions a{color:#245eaa}
+
+
+/* Project brief cards inside the fraud case study */
+.case-page .case-brief{background:#edf5ff;border:1px solid #d7e7fa;border-radius:12px;padding:22px 24px;margin-top:24px}
+.case-page .case-brief>b{color:#2767b7}
+.case-brief-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.case-brief-grid>div{display:flex;flex-direction:column;gap:7px}
+.case-brief-grid strong{font:700 13px var(--font-head);color:#1c4f8b}
+.case-brief-grid span{font-size:11px;line-height:1.75;color:#536b86}
+@media(max-width:700px){.case-brief-grid{grid-template-columns:1fr;gap:14px}}
