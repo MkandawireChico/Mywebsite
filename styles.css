@@ -645,3 +645,86 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
 .case-brief-grid strong{font:700 13px var(--font-head);color:#1c4f8b}
 .case-brief-grid span{font-size:11px;line-height:1.75;color:#536b86}
 @media(max-width:700px){.case-brief-grid{grid-template-columns:1fr;gap:14px}}
+
+
+/* Fraud case study: clearer architecture, process steps and feature cards */
+.case-page .architecture-frame{
+  background:#f5f9ff;
+  border-color:#d7e5f5;
+  border-radius:14px;
+  padding:12px;
+  box-shadow:0 10px 28px rgba(30,82,145,.055);
+}
+.case-page .architecture-diagram .arch-kicker{fill:#3974b8}
+.case-page .architecture-diagram .arch-title{fill:#173b69}
+.case-page .architecture-diagram .arch-sub{fill:#536b86}
+.case-page .architecture-caption{color:#657b96}
+.case-page .case-steps{
+  display:grid;
+  gap:11px;
+  border:0;
+  margin-top:20px;
+}
+.case-page .case-steps>.case-step{
+  grid-template-columns:42px minmax(0,1fr);
+  align-items:start;
+  gap:15px;
+  padding:19px 20px;
+  background:#fff;
+  border:1px solid #dce8f6;
+  border-radius:10px;
+  box-shadow:0 5px 16px rgba(24,65,116,.035);
+}
+.case-page .case-steps>.case-step>span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  padding:0;
+  border-radius:50%;
+  background:#eaf3ff;
+  color:#2167b8;
+  font:700 10px var(--mono);
+}
+.case-page .case-steps>.case-step h3{
+  color:#1c477b;
+  font-size:16px;
+  line-height:1.4;
+}
+.case-page .case-steps>.case-step p{
+  font-size:12px;
+  line-height:1.85;
+}
+.case-page .case-grid{
+  gap:13px;
+  margin-top:20px;
+}
+.case-page .case-grid .case-step{
+  border-color:#dce8f6;
+  border-radius:10px;
+  box-shadow:0 5px 16px rgba(24,65,116,.035);
+  padding:21px;
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.case-page .case-grid .case-step:hover{
+  border-color:#b8d2f0;
+  box-shadow:0 9px 22px rgba(24,65,116,.07);
+  transform:translateY(-2px);
+}
+.case-page .case-grid .case-step h3{color:#1c4f8b;line-height:1.4}
+.case-page .case-grid .case-step p{font-size:12px;line-height:1.85}
+@media(max-width:700px){
+  .case-page .architecture-frame{padding:8px}
+  .case-page .case-steps{gap:9px}
+  .case-page .case-steps>.case-step{
+    grid-template-columns:34px minmax(0,1fr);
+    gap:11px;
+    padding:16px 13px;
+  }
+  .case-page .case-steps>.case-step>span{width:30px;height:30px;font-size:9px}
+  .case-page .case-steps>.case-step h3{font-size:15px}
+  .case-page .case-steps>.case-step p{font-size:12px;line-height:1.8}
+  .case-page .case-grid{gap:10px}
+  .case-page .case-grid .case-step{padding:18px 16px}
+}
