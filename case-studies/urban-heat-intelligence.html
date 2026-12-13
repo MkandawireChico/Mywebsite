@@ -24,6 +24,15 @@
 .uhi-progress-card p{margin:0;color:#5b6b7d;font-size:.9rem;line-height:1.55}
 .uhi-progress-tag{display:inline-flex;padding:.25rem .55rem;border-radius:99px;background:#eaf2fc;color:#245c9c;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 @media(max-width:700px){.uhi-progress-grid{grid-template-columns:1fr}.uhi-progress-top{align-items:flex-start}}
+
+.uhi-snapshot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem;margin:0 0 2.5rem}
+.uhi-snapshot-card{padding:1.15rem;border:1px solid #dfe8f1;border-radius:14px;background:#fff;min-width:0}
+.uhi-snapshot-card span{display:block;margin-bottom:.55rem;color:#60748b;font-size:.69rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
+.uhi-snapshot-card strong{display:block;color:#173b63;font-size:1rem;line-height:1.35}
+.uhi-snapshot-card p{margin:.45rem 0 0;color:#617184;font-size:.84rem;line-height:1.55}
+.uhi-snapshot-intro{margin:0 0 .9rem;color:#60748b;font-size:.72rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:760px){.uhi-snapshot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.uhi-snapshot{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="case-page">
@@ -37,6 +46,13 @@
 </div>
 </header>
 <main class="case-wrap case-main">
+<p class="uhi-snapshot-intro">Project at a glance</p>
+<section class="uhi-snapshot" aria-label="Urban Heat Intelligence project summary">
+  <article class="uhi-snapshot-card"><span>Study area</span><strong>Blantyre, Malawi</strong><p>Initial city-scale research and spatial screening.</p></article>
+  <article class="uhi-snapshot-card"><span>Decision focus</span><strong>Fairer heat adaptation planning</strong><p>Compare needs, feasibility, costs and distributional trade-offs.</p></article>
+  <article class="uhi-snapshot-card"><span>Evidence approach</span><strong>Open geospatial data</strong><p>Boundary, population, Landsat surface temperature and contextual indicators.</p></article>
+  <article class="uhi-snapshot-card"><span>Current stage</span><strong>Research prototype · 45% estimated</strong><p>Core foundations built. Local validation and release work remain.</p></article>
+</section>
 <section class="case-intro">
 <p class="case-kicker">THE PLANNING QUESTION</p>
 <h2>How should Blantyre decide where heat adaptation is most needed, which actions are feasible, and how limited budgets should be shared fairly?</h2>
