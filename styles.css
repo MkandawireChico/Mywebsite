@@ -601,3 +601,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mint-deep);outline-
 .case-architecture .case-steps{margin-top:18px}
 .case-section code{font-size:.9em;background:#edf2eb;padding:2px 5px;border-radius:4px}
 @media(max-width:700px){.architecture-frame{margin-left:-4px;margin-right:-4px}.architecture-diagram{min-width:640px}}
+
+
+/* Portfolio refinements: keep the primary actions readable on narrow screens. */
+.hero-actions{flex-wrap:wrap}
+.hero-actions .button{white-space:nowrap}
+.hero-meta{flex-wrap:wrap;row-gap:10px}
+@media(max-width:700px){
+  .hero-actions{gap:9px}
+  .hero-actions .button{min-height:44px;padding-inline:14px;font-size:10px}
+  .hero-meta{gap:10px 18px}
+}
