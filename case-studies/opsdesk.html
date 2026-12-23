@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
-<meta name="description" content="OpsDesk is an enterprise-oriented IT service management platform in development. Explore its service operations, incident and problem management, change control, asset relationships, governance and engineering approach.">
+<meta name="description" content="OpsDesk is a completed staging build of an organisation-focused IT service management platform. Explore service operations, incidents, service requests, problems, changes, assets, access governance and operational workflows.">
 <link rel="canonical" href="https://mkandawirechico.github.io/Mywebsite/case-studies/opsdesk.html">
 <meta property="og:url" content="https://mkandawirechico.github.io/Mywebsite/case-studies/opsdesk.html">
 <meta property="og:title" content="OpsDesk — Chico Mkandawire">
@@ -19,14 +19,14 @@
 <p class="case-kicker">IT SERVICE MANAGEMENT · ENTERPRISE SOFTWARE · GOVERNANCE</p>
 <h1>OpsDesk</h1>
 <p class="case-subtitle">An organisation-focused IT service management platform for handling support requests, incidents, changes and the technology services people rely on.</p>
-<div class="case-links"><span class="case-outline">65% estimated build</span><span class="case-outline">Private repository</span><span class="case-outline">Staged validation</span></div>
+<div class="case-links"><span class="case-outline">Completed project</span><span class="case-outline">Staging build</span><span class="case-outline">Invitation-only access</span></div>
 </div>
 </header>
 <main class="case-wrap case-main">
 <section class="case-intro">
 <p class="case-kicker">THE OPERATIONAL QUESTION</p>
 <h2>How can an organisation manage IT support in one place, understand what is going wrong, control changes and keep a reliable record of the work?</h2>
-<p>When support requests, incidents, technology assets and change activities sit in separate places, teams struggle to see the full picture. OpsDesk is being developed to bring these activities into a shared service workspace. Employees have a route to request help, while IT teams have structured workflows to assign work, investigate recurring issues, coordinate changes and review outcomes.</p>
+<p>When support requests, incidents, technology assets and change activities sit in separate places, teams struggle to see the full picture. OpsDesk brings these activities into a shared organisation workspace. Employees have a clear route to request help and follow progress. Service teams have structured workflows to assign work, investigate recurring issues, coordinate changes, manage assets and review outcomes.</p>
 </section>
 
 <section class="case-section">
@@ -45,7 +45,7 @@
 <section class="case-section case-architecture">
 <p class="case-kicker">02 / PLATFORM STRUCTURE</p>
 <h2>How the main parts of OpsDesk work together.</h2>
-<p>The platform is organised around an organisation workspace. User access, permissions and organisation context shape which records and actions are available. Service workflows connect requests, incidents, problems, changes, configuration items, monitoring and audit history. The diagram is a simplified product view, not a claim that every module is complete or released.</p>
+<p>The platform is organised around an organisation workspace. User access, permissions and organisation context shape which records and actions are available. Service workflows connect requests, incidents, problems, changes, configuration items, monitoring and audit history. The diagram summarises how these capabilities fit together.</p>
 <div class="architecture-frame" role="img" aria-label="Diagram showing employees and IT teams entering an organisation workspace, with service request, incident, problem, change, configuration and monitoring modules supported by role permissions, audit history and reporting.">
 <svg class="architecture-diagram" viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="ops-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="none" stroke="#66866a" stroke-width="1.5"/></marker></defs>
@@ -75,7 +75,7 @@
 <rect x="682" y="490" width="270" height="76" rx="10" fill="#e5efe4" stroke="#9db99b"/><text x="817" y="521" text-anchor="middle" class="arch-title">Operations &amp; reporting</text><text x="817" y="545" text-anchor="middle" class="arch-sub">Queues · Oversight · Effectiveness</text>
 </svg>
 </div>
-<p class="architecture-caption">Conceptual product structure based on repository workflows and active development branches. Module integration and release readiness are still being validated.</p>
+<p class="architecture-caption">Product structure represented in the completed staging build.</p>
 </section>
 
 <section class="case-section">
@@ -118,35 +118,39 @@
 </section>
 
 <section class="case-section">
-<p class="case-kicker">06 / CURRENT DEVELOPMENT STATUS</p>
-<h2>65% built. Integration and release validation remain.</h2>
+<p class="case-kicker">06 / COMPLETED PLATFORM CAPABILITIES</p>
+<h2>A connected workspace for day-to-day IT service management.</h2>
 <div class="case-grid">
-<article class="case-step"><div><h3>Service request operations</h3><p>Active development includes request submission, approvals, comments, requester cancellation, fulfilment task assignment, deadlines, notifications, evidence records and independent evidence review queues.</p></div></article>
-<article class="case-step"><div><h3>Incident, problem and change relationships</h3><p>Recent development connects incidents to configuration items, changes to incident impact, problems to corrective changes, and problem investigations to remediation-effectiveness verification.</p></div></article>
-<article class="case-step"><div><h3>Governance and operational oversight</h3><p>Organisation navigation, operational overview, service request quality oversight, audit records and permission-aware workflows are part of the active development scope.</p></div></article>
-<article class="case-step"><div><h3>Validation is branch-specific</h3><p>PR #120 is the latest tracked development branch. Its implementation and blueprint commits report passing API checks, PostgreSQL 16 database security tests, web TypeScript type checking and production builds. The current PR remains open, draft and unmerged, and is stacked on PR #119. Validation applies to the named commits, not automatically to the complete integrated product.</p></div></article>
+<article class="case-step"><div><h3>Service desk and service catalogue</h3><p>Employees submit support requests and service requests through structured workflows. Service teams review, assign, fulfil and track work through operational queues, comments, tasks and status history.</p></div></article>
+<article class="case-step"><div><h3>Incident and major-incident management</h3><p>Teams record and prioritise incidents, assign ownership, connect affected configuration items and coordinate response. Major-incident records support oversight of significant service disruptions.</p></div></article>
+<article class="case-step"><div><h3>Problem and known-error management</h3><p>Teams investigate underlying causes, connect related incidents, document known errors and track corrective actions. Verification records support evidence-based review of remediation outcomes.</p></div></article>
+<article class="case-step"><div><h3>Change management</h3><p>Change records support assessment, approval, implementation tracking and post-implementation review. Links to incidents and problem investigations preserve the reason for a change and its service context.</p></div></article>
+<article class="case-step"><div><h3>Assets and configuration management</h3><p>Asset and configuration records provide technology context for service teams. Relationships help responders understand which services and incidents are connected to affected items.</p></div></article>
+<article class="case-step"><div><h3>Knowledge, SLAs and operational visibility</h3><p>Knowledge resources support consistent support practices. SLA information, service queues and monitoring views help teams review workload, service health and response obligations.</p></div></article>
+<article class="case-step"><div><h3>Organisation administration and access control</h3><p>Organisation owners and administrators manage membership, invitations and roles. Permission-aware navigation and server-side checks restrict actions according to each person's responsibilities.</p></div></article>
+<article class="case-step"><div><h3>Security, MFA and audit history</h3><p>Invitation-led onboarding, multi-factor authentication, organisation-scoped access controls and audit records support secure access and traceable operational decisions.</p></div></article>
 </div>
-<div class="case-finding"><b>STATUS IN ONE SENTENCE</b><p>OpsDesk is an actively developed private software project, estimated at 65% build completion. The percentage is a project-progress estimate, not a test-coverage or release-readiness score. PR #120 remains draft and unmerged, with integration, end-to-end validation, interface refinement and production-readiness work still outstanding. OpsDesk is not presented as a finished public product or production deployment.</p></div>
+<div class="case-finding"><b>PROJECT STATUS</b><p>The OpsDesk staging build is complete for this project milestone. The platform is available at the staging sign-in page. Access is invitation-only, so visitors need an OpsDesk account provisioned by an organisation administrator. Future enhancements and production deployment work are separate from this completed milestone.</p></div>
 </section>
 
 <section class="case-section case-limit">
-<p class="case-kicker">07 / SCOPE &amp; RESPONSIBLE CLAIMS</p>
-<h2>What this project does not claim yet.</h2>
+<p class="case-kicker">07 / DEMONSTRATION &amp; ACCESS</p>
+<h2>See the staging sign-in and understand the access model.</h2>
 <ul class="case-list">
-<li>OpsDesk is not presented as a completed or publicly deployed enterprise service-management product.</li>
-<li>Open draft pull requests are not the same as changes merged into the main branch.</li>
-<li>A passing test workflow on a particular branch does not prove every module has been fully integrated or independently reviewed.</li>
-<li>Monitoring integrations, CMDB coverage, reporting and other modules still require end-to-end validation as the platform develops.</li>
-<li>No live customer adoption, production service-level results or commercial outcomes are claimed.</li>
-<li>Security controls require a complete integrated review, deployment hardening and operational testing before production use.</li>
+<li>The staging application is hosted separately from this portfolio website.</li>
+<li>Visitors do not need Render, Vercel or Supabase accounts to use OpsDesk. They need an OpsDesk account created through an organisation invitation.</li>
+<li>After sign-in, each person's role determines which workspaces, records and actions are available.</li>
+<li>The staging environment demonstrates the platform. It is not presented as a public production service.</li>
+<li>The source repository is private, so implementation details are not publicly browsable.</li>
 </ul>
+<div class="case-links"><a class="case-button" href="https://opsdesk-staging-web.onrender.com" target="_blank" rel="noopener noreferrer">Open OpsDesk staging sign-in ↗</a><span class="case-outline">Invitation required</span></div>
 </section>
 
 <section class="case-end">
-<p class="case-kicker">NEXT DEVELOPMENT STAGE</p>
-<h2>Integrate, verify and prepare for a controlled release.</h2>
-<p>The next stage is to review and merge the stacked development work in a controlled order, run the full test suite against the integrated application, verify key user journeys and security boundaries, and prepare a safe deployment environment before presenting OpsDesk as a usable release.</p>
-<div class="case-links"><a class="case-button" href="https://github.com/MkandawireChico/opsdesk" target="_blank" rel="noopener noreferrer">View private development repository ↗</a><a class="case-outline" href="../index.html#software">Back to software projects ↗</a></div>
+<p class="case-kicker">COMPLETED PROJECT MILESTONE</p>
+<h2>A connected platform for structured IT service operations.</h2>
+<p>OpsDesk brings employee support, service desk operations, incident and problem management, change control, asset context, organisation administration and accountability into one application. The current staging build represents the completed project milestone. Further improvements will be handled as future work.</p>
+<div class="case-links"><a class="case-button" href="https://opsdesk-staging-web.onrender.com" target="_blank" rel="noopener noreferrer">Open staging sign-in ↗</a><a class="case-outline" href="../index.html#software">Back to software projects ↗</a></div>
 </section>
 </main>
 <footer class="case-footer">CHICO MKANDAWIRE · OPSDESK · <a href="../index.html">PORTFOLIO</a></footer>
