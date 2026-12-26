@@ -931,3 +931,11 @@ a:focus-visible,button:focus-visible{outline-color:#2569ad}
 @media print{
   .cv-master{border-top-color:#2569ad}
 }
+
+/* Blue details across project and case-study navigation */
+.mock-bar{background:#1d5fa8;color:#eaf4ff}
+.mock-bar>span{background:#b9dcff}
+.case-nav{background:#fff;border-bottom-color:#dce8f4}
+.case-nav a{color:#1d5fa8}
+.case-nav span,.case-kicker{color:#3977ad}
+.case-footer{border-top-color:#dce8f4;color:#6d8297}
