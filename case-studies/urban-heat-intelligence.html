@@ -1,293 +1,265 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
-<meta name="description" content="Urban Heat Intelligence is an open-source decision-support project for equitable, locally feasible urban heat adaptation in Blantyre, Malawi. Explore its geospatial workflow, evidence controls and intervention-planning design.">
+<meta name="description" content="Urban Heat Intelligence is a geospatial evidence and decision-support platform for equitable urban heat adaptation planning in Blantyre, Malawi. Explore the data pipeline, analytical screening application, methods and scientific interpretation boundaries.">
 <link rel="canonical" href="https://mkandawirechico.github.io/Mywebsite/case-studies/urban-heat-intelligence.html">
 <meta property="og:url" content="https://mkandawirechico.github.io/Mywebsite/case-studies/urban-heat-intelligence.html">
-<meta property="og:title" content="Urban Heat Intelligence — Chico Mkandawire">
-<meta property="og:description" content="An equity-aware decision-support platform for urban heat adaptation in Blantyre, Malawi.">
-<meta property="og:type" content="website"><meta name="twitter:card" content="summary">
-<title>Urban Heat Intelligence — Chico Mkandawire</title>
+<meta property="og:title" content="Urban Heat Intelligence | Chico Mkandawire">
+<meta property="og:description" content="An equity-aware geospatial evidence platform for urban heat adaptation planning in Blantyre, Malawi.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<title>Urban Heat Intelligence | Chico Mkandawire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <style>
-.uhi-progress-panel{margin:2rem 0;padding:clamp(1.25rem,3vw,2rem);border:1px solid #dbe5ef;border-radius:18px;background:linear-gradient(135deg,#f5f9ff 0%,#fff 72%);box-shadow:0 14px 36px rgba(30,64,110,.06)}
-.uhi-progress-top{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
-.uhi-progress-number{font-size:clamp(2.5rem,7vw,4.5rem);line-height:1;font-weight:750;letter-spacing:-.06em;color:#1457a6}
-.uhi-progress-track{height:12px;margin:1.25rem 0 .7rem;background:#e4ebf3;border-radius:99px;overflow:hidden}
-.uhi-progress-fill{height:100%;width:45%;border-radius:99px;background:linear-gradient(90deg,#2469bd,#58a4ed)}
-.uhi-progress-note{max-width:760px;color:#52657b;font-size:.94rem;line-height:1.65}
-.uhi-progress-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
-.uhi-progress-card{padding:1rem;border:1px solid #e0e8f0;border-radius:12px;background:#fff}
-.uhi-progress-card h3{margin:.35rem 0 .45rem;font-size:1rem}
-.uhi-progress-card p{margin:0;color:#5b6b7d;font-size:.9rem;line-height:1.55}
-.uhi-progress-tag{display:inline-flex;padding:.25rem .55rem;border-radius:99px;background:#eaf2fc;color:#245c9c;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-@media(max-width:700px){.uhi-progress-grid{grid-template-columns:1fr}.uhi-progress-top{align-items:flex-start}}
-
-.uhi-snapshot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem;margin:0 0 2.5rem}
-.uhi-snapshot-card{padding:1.15rem;border:1px solid #dfe8f1;border-radius:14px;background:#fff;min-width:0}
-.uhi-snapshot-card span{display:block;margin-bottom:.55rem;color:#60748b;font-size:.69rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
-.uhi-snapshot-card strong{display:block;color:#173b63;font-size:1rem;line-height:1.35}
-.uhi-snapshot-card p{margin:.45rem 0 0;color:#617184;font-size:.84rem;line-height:1.55}
-.uhi-snapshot-intro{margin:0 0 .9rem;color:#60748b;font-size:.72rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
-@media(max-width:760px){.uhi-snapshot{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:440px){.uhi-snapshot{grid-template-columns:1fr}}
-
-.uhi-value-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2rem 0 2.5rem}
-.uhi-value-step{position:relative;padding:1.35rem;border:1px solid #dce6ef;border-radius:15px;background:#fff}
-.uhi-value-step .uhi-step-no{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;background:#eaf2fc;color:#205b9e;font-size:.78rem;font-weight:800}
-.uhi-value-step h3{margin:.9rem 0 .45rem;font-size:1.08rem;color:#173b63}
-.uhi-value-step p{margin:0;color:#5c6d80;font-size:.91rem;line-height:1.62}
-.uhi-value-step small{display:block;margin-top:.85rem;color:#2c679e;font-size:.69rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
-@media(max-width:700px){.uhi-value-flow{grid-template-columns:1fr}}
-
-.uhi-evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0}
-.uhi-evidence-card{padding:1.2rem;border:1px solid #dfe7ef;border-radius:14px;background:#fff}
-.uhi-evidence-card h3{margin:.7rem 0 .45rem;color:#173b63;font-size:1.02rem}
-.uhi-evidence-card p,.uhi-evidence-card ul{color:#5c6d80;font-size:.9rem;line-height:1.62}
-.uhi-evidence-card ul{margin:.75rem 0 0;padding-left:1.15rem;font-size:.86rem}
-.uhi-evidence-label{display:inline-flex;padding:.25rem .55rem;border-radius:99px;background:#edf2f7;color:#425d78;font-size:.69rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
-.uhi-evidence-caution{margin-top:1rem;padding:1rem 1.1rem;border-left:4px solid #d29b48;border-radius:0 10px 10px 0;background:#fff8eb;color:#66512e;font-size:.91rem;line-height:1.65}
-@media(max-width:700px){.uhi-evidence-grid{grid-template-columns:1fr}}
-
-
-.uhi-section-nav{position:sticky;top:12px;z-index:8;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:1.2rem 0 2rem;padding:.7rem;border:1px solid #dce6ef;border-radius:13px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(24,54,86,.07);backdrop-filter:blur(12px)}
-.uhi-section-nav-label{padding:0 .55rem;color:#718399;font:700 .63rem "DM Mono",monospace;letter-spacing:.08em;white-space:nowrap}
-.uhi-section-nav a{display:inline-flex;align-items:center;min-height:32px;padding:.35rem .65rem;border:1px solid transparent;border-radius:8px;color:#425b75;font-size:.76rem;font-weight:650;white-space:nowrap;transition:background .16s ease,border-color .16s ease,color .16s ease}
-.uhi-section-nav a:hover,.uhi-section-nav a:focus-visible{background:#edf4fc;border-color:#d4e3f4;color:#1457a6}
-.case-page [id]{scroll-margin-top:90px}
-@media(max-width:760px){.uhi-section-nav{position:relative;top:auto;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;padding:.55rem}.uhi-section-nav-label{position:sticky;left:0;z-index:1;background:#fff;padding:.35rem .5rem}.uhi-section-nav a{font-size:.72rem;min-height:34px}}
+:root{--uhi-blue:#1764b2;--uhi-ink:#142d46;--uhi-muted:#61758a;--uhi-line:#dce6ef;--uhi-pale:#f2f7fc}
+.case-page{background:#f8fafc;color:#203449}
+.uhi-hero{padding:clamp(4rem,9vw,7.5rem) 0 3.5rem;background:linear-gradient(130deg,#edf5ff 0%,#f8fbff 58%,#e8f2fb 100%);border-bottom:1px solid #dce8f3}
+.uhi-wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+.uhi-kicker{font:700 .7rem "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:#3977b5}
+.uhi-hero h1{max-width:850px;margin:1rem 0 .8rem;font:800 clamp(2.8rem,7vw,5.8rem)/.98 Manrope,sans-serif;letter-spacing:-.065em;color:#153653}
+.uhi-hero-lede{max-width:800px;margin:1.2rem 0 1.6rem;color:#526a80;font-size:clamp(1.05rem,2vw,1.28rem);line-height:1.75}
+.uhi-hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.8rem}
+.uhi-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75rem 1rem;border-radius:8px;background:#1764b2;color:white;font-weight:700;font-size:.86rem}
+.uhi-button.secondary{background:white;color:#225783;border:1px solid #c9d9e8}
+.uhi-status{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;padding:.45rem .7rem;border:1px solid #bcd5ed;border-radius:99px;background:#fff;color:#245d91;font:700 .7rem "DM Mono",monospace;letter-spacing:.04em;text-transform:uppercase}
+.uhi-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#26835a}
+.uhi-main{padding:2.5rem 0 5rem}
+.uhi-nav{position:sticky;top:10px;z-index:5;display:flex;gap:.4rem;flex-wrap:wrap;padding:.7rem;margin:0 0 2.5rem;border:1px solid var(--uhi-line);border-radius:12px;background:rgba(255,255,255,.96);box-shadow:0 8px 24px rgba(20,48,78,.06);backdrop-filter:blur(10px)}
+.uhi-nav span{padding:.45rem .5rem;color:#708399;font:700 .65rem "DM Mono",monospace}
+.uhi-nav a{padding:.45rem .6rem;border-radius:7px;color:#42617f;font-size:.76rem;font-weight:650;white-space:nowrap}
+.uhi-nav a:hover,.uhi-nav a:focus-visible{background:#eaf3fc;color:#155da5}
+.uhi-section{padding:2.6rem 0;border-bottom:1px solid var(--uhi-line);scroll-margin-top:100px}
+.uhi-section:last-of-type{border-bottom:0}
+.uhi-section-head{display:grid;grid-template-columns:90px 1fr;gap:1.2rem;align-items:start;margin-bottom:1.5rem}
+.uhi-section-no{padding-top:.45rem;color:#2b72b8;font:700 .78rem "DM Mono",monospace}
+.uhi-section h2{margin:0;color:#183a59;font:800 clamp(1.7rem,3.5vw,2.55rem)/1.12 Manrope,sans-serif;letter-spacing:-.045em}
+.uhi-section h3{margin:1.7rem 0 .6rem;color:#234968;font:700 1.12rem Manrope,sans-serif}
+.uhi-section p{max-width:900px;color:#53677b;font-size:.98rem;line-height:1.8}
+.uhi-subno{color:#3476b5;font:700 .73rem "DM Mono",monospace;letter-spacing:.05em}
+.uhi-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:1.5rem 0}
+.uhi-stat{padding:1.15rem;border:1px solid var(--uhi-line);border-radius:12px;background:white}
+.uhi-stat strong{display:block;color:#155a9b;font:800 clamp(1.45rem,3vw,2rem) Manrope,sans-serif;letter-spacing:-.05em}
+.uhi-stat span{display:block;margin-top:.35rem;color:#5c7186;font-size:.77rem;line-height:1.45}
+.uhi-callout{margin:1.4rem 0;padding:1rem 1.2rem;border-left:4px solid #3c80bd;border-radius:0 9px 9px 0;background:#edf5fd;color:#365b7c;font-size:.9rem;line-height:1.7}
+.uhi-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.4rem 0}
+.uhi-card{padding:1.2rem;border:1px solid var(--uhi-line);border-radius:13px;background:white}
+.uhi-card h3{margin:.45rem 0 .45rem;font-size:1rem}
+.uhi-card p{margin:0;font-size:.87rem;line-height:1.65}
+.uhi-card .tag{font:700 .66rem "DM Mono",monospace;color:#3676b1;letter-spacing:.06em;text-transform:uppercase}
+.uhi-list{padding-left:1.3rem;color:#53677b;font-size:.94rem;line-height:1.8}
+.uhi-list li{padding-left:.25rem;margin:.4rem 0}
+.uhi-roman{padding-left:1.4rem;color:#53677b;font-size:.92rem;line-height:1.8}
+.uhi-roman li{padding-left:.3rem;margin:.35rem 0}
+.uhi-table-wrap{overflow-x:auto;margin:1.2rem 0;border:1px solid var(--uhi-line);border-radius:12px;background:white}
+.uhi-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.uhi-table th,.uhi-table td{padding:.85rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid #e8eef4}
+.uhi-table th{background:#f0f5fa;color:#375773;font:700 .68rem "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.uhi-table td{color:#53677b;line-height:1.55}
+.uhi-table tr:last-child td{border-bottom:0}
+.uhi-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.5rem 0}
+.uhi-shot{margin:0;padding:.65rem;border:1px solid var(--uhi-line);border-radius:13px;background:white;box-shadow:0 8px 22px rgba(22,48,76,.05)}
+.uhi-shot img{display:block;width:100%;height:auto;border-radius:8px;background:#eef3f8}
+.uhi-shot figcaption{padding:.65rem .3rem .2rem;color:#61758a;font-size:.78rem}
+.uhi-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin:1.5rem 0}
+.uhi-flow div{position:relative;padding:1rem .8rem;border:1px solid #d5e3f0;border-radius:10px;background:white}
+.uhi-flow b{display:block;color:#1d68aa;font:700 .7rem "DM Mono",monospace}
+.uhi-flow strong{display:block;margin:.5rem 0 .35rem;color:#234968;font-size:.9rem}
+.uhi-flow span{display:block;color:#63778b;font-size:.76rem;line-height:1.5}
+.uhi-links{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1.2rem}
+.uhi-links a{display:inline-flex;padding:.7rem .9rem;border:1px solid #cbdceb;border-radius:8px;background:white;color:#205d96;font-size:.83rem;font-weight:700}
+.uhi-links a.primary{background:#1764b2;border-color:#1764b2;color:white}
+.uhi-footer-cta{margin-top:2rem;padding:clamp(1.5rem,4vw,2.5rem);border-radius:16px;background:#153b5d;color:white}
+.uhi-footer-cta h2{color:white}
+.uhi-footer-cta p{color:#d1dfeb}
+.uhi-footer-cta .uhi-button{background:white;color:#175a95}
+.case-footer{margin-top:0}
+@media(max-width:850px){.uhi-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.uhi-cards{grid-template-columns:1fr 1fr}.uhi-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.uhi-wrap{width:calc(100% - 32px)}.uhi-nav{position:relative;top:auto;flex-wrap:nowrap;overflow-x:auto}.uhi-section-head{grid-template-columns:1fr;gap:.35rem}.uhi-gallery{grid-template-columns:1fr}.uhi-cards{grid-template-columns:1fr}.uhi-flow{grid-template-columns:1fr}.uhi-stat-grid{grid-template-columns:1fr 1fr}.uhi-hero{padding-top:3.5rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body class="case-page">
-<nav class="case-nav"><a href="../index.html">← Chico Mkandawire</a><span>PROJECT CASE STUDY</span><a href="https://github.com/MkandawireChico/urban-heat-intelligence" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
-<header class="case-hero">
-<div class="case-wrap">
-<p class="case-kicker">CLIMATE ADAPTATION · GEOSPATIAL DATA · DECISION SUPPORT</p>
+<nav class="case-nav"><a href="../index.html">← Chico Mkandawire</a><span>PROJECT CASE STUDY</span><a href="https://github.com/MkandawireChico/urban-heat-intelligence" target="_blank" rel="noopener noreferrer">Source repository ↗</a></nav>
+<header class="uhi-hero">
+<div class="uhi-wrap">
+<p class="uhi-kicker">CLIMATE ADAPTATION · GEOSPATIAL DATA · DECISION SUPPORT</p>
 <h1>Urban Heat Intelligence</h1>
-<p class="case-subtitle">An Equity-Aware Decision Support Platform for Urban Heat Adaptation in Blantyre, Malawi.</p>
-<div class="case-links"><span class="case-outline">45% complete · current estimate</span><span class="case-outline">Research prototype</span><span class="case-outline">Blantyre validation pending</span></div>
+<p class="uhi-hero-lede">An equity-aware geospatial evidence and decision-support platform for urban heat adaptation planning in Blantyre, Malawi.</p>
+<span class="uhi-status">Working analytical screening platform · Local demonstration verified</span>
+<div class="uhi-hero-actions">
+<a class="uhi-button" href="https://github.com/MkandawireChico/urban-heat-intelligence/tree/delivery/analytical-screening-api-ui" target="_blank" rel="noopener noreferrer">Explore implementation ↗</a>
+<a class="uhi-button secondary" href="#application">View application evidence ↓</a>
+</div>
 </div>
 </header>
-<main class="case-wrap case-main">
-<p class="uhi-snapshot-intro">Project at a glance</p>
-<section class="uhi-snapshot" aria-label="Urban Heat Intelligence project summary">
-  <article class="uhi-snapshot-card"><span>Study area</span><strong>Blantyre, Malawi</strong><p>Initial city-scale research and spatial screening.</p></article>
-  <article class="uhi-snapshot-card"><span>Decision focus</span><strong>Fairer heat adaptation planning</strong><p>Compare needs, feasibility, costs and distributional trade-offs.</p></article>
-  <article class="uhi-snapshot-card"><span>Evidence approach</span><strong>Open geospatial data</strong><p>Boundary, population, Landsat surface temperature and contextual indicators.</p></article>
-  <article class="uhi-snapshot-card"><span>Current stage</span><strong>Research prototype · 45% estimated</strong><p>Core foundations built. Local validation and release work remain.</p></article>
-</section>
-<nav class="uhi-section-nav" aria-label="Urban Heat Intelligence case study sections">
-  <span class="uhi-section-nav-label">ON THIS PAGE</span>
-  <a href="#planning-question">Planning question</a>
-  <a href="#architecture">Architecture</a>
-  <a href="#data-evidence">Data &amp; evidence</a>
-  <a href="#geospatial-workflow">Geospatial workflow</a>
-  <a href="#decision-framework">Decision framework</a>
-  <a href="#project-progress">Project progress</a>
-  <a href="#scientific-limits">Scientific limits</a>
+<main class="uhi-wrap uhi-main">
+<nav class="uhi-nav" aria-label="Case study contents">
+<span>CONTENTS</span>
+<a href="#overview">1.0 Overview</a><a href="#evidence">2.0 Evidence</a><a href="#pipeline">3.0 Pipeline</a><a href="#application">4.0 Application</a><a href="#engineering">5.0 Engineering</a><a href="#outputs">6.0 Outputs</a><a href="#interpretation">7.0 Interpretation</a><a href="#next">8.0 Next stage</a>
 </nav>
-<section class="case-intro">
-<p class="case-kicker">THE PLANNING QUESTION</p>
-<h2 id="planning-question">How should Blantyre decide where heat adaptation is most needed, which actions are feasible, and how limited budgets should be shared fairly?</h2>
-<p>Urban heat maps help show patterns on the ground. Planning teams also need to understand who lives in affected areas, what local evidence supports a decision, which interventions are practical to deliver and maintain, and how the benefits and costs are distributed. Urban Heat Intelligence is being developed to connect those questions in one transparent workflow.</p>
+
+<section class="uhi-section" id="overview">
+<div class="uhi-section-head"><span class="uhi-section-no">1.0</span><div><p class="uhi-kicker">PROJECT OVERVIEW</p><h2>Move from fragmented spatial data to reviewable planning evidence.</h2></div></div>
+<h3><span class="uhi-subno">1.1</span> The planning challenge</h3>
+<p>Urban heat adaptation requires more than a temperature map. Planning teams need to understand where environmental conditions differ, how many people live in each area, which local services and physical features shape adaptation options, and where evidence is too weak to support a decision.</p>
+<p>Urban Heat Intelligence brings these questions into a traceable workflow. The platform prepares geospatial evidence, screens indicators, exposes data-quality warnings and supports area-level review. Its purpose is to make planning assumptions visible, not to generate an unexplained heat-risk ranking.</p>
+<h3><span class="uhi-subno">1.2</span> Project objective</h3>
+<p>Develop an equity-aware and locally feasible decision-support system for comparing urban heat adaptation needs and options across Blantyre. The analytical design keeps heat, population exposure, vulnerability, adaptive capacity and intervention feasibility distinct until evidence supports comparison.</p>
+<div class="uhi-stat-grid">
+<div class="uhi-stat"><strong>26</strong><span>Provisional planning areas in the integrated analytical dataset</span></div>
+<div class="uhi-stat"><strong>113</strong><span>Fields in the integrated area-level CSV output</span></div>
+<div class="uhi-stat"><strong>15</strong><span>Indicator profiles in the review registry</span></div>
+<div class="uhi-stat"><strong>198,545</strong><span>OpenStreetMap features acquired for contextual screening</span></div>
+</div>
+<div class="uhi-callout">The current delivery is a working geospatial data pipeline, analytical dataset, indicator registry, API and responsive application. The platform is suitable for a local technical demonstration. A public production service and policy-ready heat-risk assessment are separate future milestones.</div>
 </section>
 
-<section aria-label="How the project supports planning">
-<p class="case-kicker">THE VALUE CHAIN</p>
-<h2>Turn fragmented evidence into reviewable planning choices.</h2>
-<div class="uhi-value-flow">
-  <article class="uhi-value-step"><span class="uhi-step-no">01</span><h3>Understand where conditions differ</h3><p>Bring spatial heat indicators together with population and contextual evidence. Keep source, date, coverage and uncertainty visible.</p><small>Evidence, not unsupported rankings</small></article>
-  <article class="uhi-value-step"><span class="uhi-step-no">02</span><h3>Test what is feasible locally</h3><p>Assess candidate actions against land access, water, maintenance, delivery capacity and lifecycle costs. Record missing information.</p><small>Feasibility, not wish lists</small></article>
-  <article class="uhi-value-step"><span class="uhi-step-no">03</span><h3>Compare options transparently</h3><p>Review alternative portfolios under explicit budget and equity constraints. Explain trade-offs instead of hiding them in a single score.</p><small>Decision support, not automated policy</small></article>
+<section class="uhi-section" id="evidence">
+<div class="uhi-section-head"><span class="uhi-section-no">2.0</span><div><p class="uhi-kicker">DATA &amp; PROVENANCE</p><h2>Build an evidence base from documented open sources.</h2></div></div>
+<h3><span class="uhi-subno">2.1</span> Data inputs and their analytical roles</h3>
+<div class="uhi-table-wrap"><table class="uhi-table">
+<thead><tr><th>Source</th><th>Role in the project</th><th>Current evidence</th></tr></thead>
+<tbody>
+<tr><td>World Bank Malawi City Extents</td><td>Provisional city boundary and planning-area geometry.</td><td>26 source polygons consolidated into a provisional city outline and area layer. Not confirmed as a current statutory boundary.</td></tr>
+<tr><td>WorldPop 2024, 100 m</td><td>Modelled population distribution for exposure context.</td><td>Planning-area estimates total approximately 977,271 people. Coverage varies by area and is explicitly reported.</td></tr>
+<tr><td>Sentinel-2 Level-2A</td><td>Surface reflectance and vegetation greenness screening.</td><td>September 2025 citywide valid coverage: 99.46%. October 2025: 99.95%.</td></tr>
+<tr><td>ESA WorldCover 2021</td><td>Land-cover composition across planning areas.</td><td>Approximately 236.29 km² classified within the current 26-area layer. Local classification accuracy has not been independently validated.</td></tr>
+<tr><td>OpenStreetMap</td><td>Buildings, roads and other mapped urban context.</td><td>198,545 features acquired on 26 December 2026. Mapping completeness is unknown.</td></tr>
+<tr><td>Landsat and ASTER GED</td><td>Thermal evidence discovery and coverage assessment.</td><td>Coverage and quality checks did not support a defensible citywide land-surface-temperature layer for the current screening release.</td></tr>
+</tbody></table></div>
+<h3><span class="uhi-subno">2.2</span> Evidence controls</h3>
+<p>Each dataset is handled with source and processing records. The pipeline checks geometry, coordinate reference systems, raster alignment, valid-pixel coverage, missingness and join keys before producing area-level summaries.</p>
+<ol class="uhi-roman" type="i">
+<li>Source provenance and acquisition dates are retained alongside processed outputs.</li>
+<li>Coverage is reported instead of silently treating missing pixels as zero.</li>
+<li>Area joins use stable planning-area identifiers rather than row order or display names.</li>
+<li>Indicators retain units, source periods and readiness status for review.</li>
+</ol>
+</section>
+
+<section class="uhi-section" id="pipeline">
+<div class="uhi-section-head"><span class="uhi-section-no">3.0</span><div><p class="uhi-kicker">ANALYTICAL WORKFLOW</p><h2>A reproducible path from source data to area-level indicators.</h2></div></div>
+<h3><span class="uhi-subno">3.1</span> Processing sequence</h3>
+<div class="uhi-flow">
+<div><b>01 / SOURCE</b><strong>Acquire</strong><span>Document boundaries, population, satellite and contextual datasets.</span></div>
+<div><b>02 / QUALITY</b><strong>Validate</strong><span>Check geometry, projection, coverage, missingness and provenance.</span></div>
+<div><b>03 / ANALYSE</b><strong>Summarise</strong><span>Process raster and vector evidence into planning-area measures.</span></div>
+<div><b>04 / REVIEW</b><strong>Profile</strong><span>Register definitions, units, comparability and review requirements.</span></div>
+<div><b>05 / SERVE</b><strong>Present</strong><span>Expose area details, catalogue, readiness and CSV through the API.</span></div>
+</div>
+<h3><span class="uhi-subno">3.2</span> Indicator governance</h3>
+<p>The indicator registry contains 15 profiles. Each profile records its definition and evidence requirements. All 15 currently carry a <strong>review_required</strong> status. This is deliberate: registry inclusion does not equal scientific approval, and the application does not convert unapproved measures into a composite score.</p>
+</section>
+
+<section class="uhi-section" id="application">
+<div class="uhi-section-head"><span class="uhi-section-no">4.0</span><div><p class="uhi-kicker">DECISION-SUPPORT APPLICATION</p><h2>Explore the evidence through an interactive area-level workspace.</h2></div></div>
+<h3><span class="uhi-subno">4.1</span> Application capabilities</h3>
+<div class="uhi-cards">
+<article class="uhi-card"><span class="tag">01 / Spatial review</span><h3>Planning-area exploration</h3><p>Inspect the 26-area study layer and select an area to view its available evidence and coverage warnings.</p></article>
+<article class="uhi-card"><span class="tag">02 / Indicator review</span><h3>Integrated indicator catalogue</h3><p>Switch between indicators, inspect definitions and review readiness information before interpretation.</p></article>
+<article class="uhi-card"><span class="tag">03 / Data access</span><h3>Area detail and CSV export</h3><p>Retrieve area-level records through the API and export the integrated dataset for further analysis.</p></article>
+</div>
+<h3><span class="uhi-subno">4.2</span> Verified application views</h3>
+<p>The screenshots below are from the implemented application. The interface was checked at desktop, laptop, tablet and mobile viewport sizes. The local demonstration confirmed area selection, indicator switching, API responses and CSV endpoint behaviour.</p>
+<div class="uhi-gallery">
+<figure class="uhi-shot"><img src="https://raw.githubusercontent.com/MkandawireChico/urban-heat-intelligence/delivery/analytical-screening-api-ui/docs/screenshots/integrated-indicators-desktop.png" alt="Urban Heat Intelligence integrated indicators workspace displayed on a desktop screen" loading="lazy"><figcaption>Desktop application view · Integrated indicators workspace</figcaption></figure>
+<figure class="uhi-shot"><img src="https://raw.githubusercontent.com/MkandawireChico/urban-heat-intelligence/delivery/analytical-screening-api-ui/docs/screenshots/integrated-indicators-laptop.png" alt="Urban Heat Intelligence application displayed at laptop width" loading="lazy"><figcaption>Laptop layout · Area and indicator review</figcaption></figure>
+<figure class="uhi-shot"><img src="https://raw.githubusercontent.com/MkandawireChico/urban-heat-intelligence/delivery/analytical-screening-api-ui/docs/screenshots/integrated-indicators-tablet.png" alt="Urban Heat Intelligence responsive application displayed on a tablet" loading="lazy"><figcaption>Tablet layout · Responsive evidence workspace</figcaption></figure>
+<figure class="uhi-shot"><img src="https://raw.githubusercontent.com/MkandawireChico/urban-heat-intelligence/delivery/analytical-screening-api-ui/docs/screenshots/integrated-indicators-mobile.png" alt="Urban Heat Intelligence responsive application displayed on a mobile screen" loading="lazy"><figcaption>Mobile layout · Stacked area and indicator panels</figcaption></figure>
 </div>
 </section>
 
-<section class="case-section">
-<p class="case-kicker">01 / PROJECT DESIGN</p>
-<h2>From heat mapping to practical adaptation decisions.</h2>
-<div class="case-steps">
-<article class="case-step"><span>01</span><div><h3>Build a traceable evidence base</h3><p>Bring together documented spatial datasets, preserve source versions and reference periods, and record geographic coverage, missing values, processing methods and known limitations.</p></div></article>
-<article class="case-step"><span>02</span><div><h3>Prepare comparable spatial information</h3><p>Establish a consistent analysis boundary and grid, inspect population and satellite land-surface-temperature inputs, and compile area-level summaries only where source coverage and quality checks support the calculation.</p></div></article>
-<article class="case-step"><span>03</span><div><h3>Review heat, exposure and vulnerability separately</h3><p>Keep physical heat indicators distinct from population exposure, social vulnerability, adaptive capacity and access indicators. Each measure retains its units, period, source and spatial method rather than being silently combined into one score.</p></div></article>
-<article class="case-step"><span>04</span><div><h3>Assess intervention feasibility and cost</h3><p>Evaluate candidate actions against site access, water, maintenance capacity, delivery responsibility, safety, environmental suitability and community acceptance. Record installation and lifecycle cost components, leaving unknown amounts visible.</p></div></article>
-<article class="case-step"><span>05</span><div><h3>Compare constrained planning options</h3><p>Screen alternative intervention portfolios against declared budgets and geographic or equity constraints. The system is designed to explain trade-offs and assumptions, not automatically select a policy winner.</p></div></article>
+<section class="uhi-section" id="engineering">
+<div class="uhi-section-head"><span class="uhi-section-no">5.0</span><div><p class="uhi-kicker">SOFTWARE &amp; ENGINEERING</p><h2>Engineering the analytical workflow as a maintainable system.</h2></div></div>
+<h3><span class="uhi-subno">5.1</span> Technology stack</h3>
+<div class="uhi-cards">
+<article class="uhi-card"><span class="tag">Data engineering</span><h3>Python geospatial stack</h3><p>Raster and vector processing, spatial joins, zonal summaries, data validation and reproducible analytical outputs.</p></article>
+<article class="uhi-card"><span class="tag">API layer</span><h3>FastAPI</h3><p>Typed endpoints for the integrated dataset, planning-area detail, indicator catalogue, review status, readiness and CSV export.</p></article>
+<article class="uhi-card"><span class="tag">User interface</span><h3>React and TypeScript</h3><p>Responsive application views for spatial exploration, indicator selection and evidence review.</p></article>
 </div>
+<h3><span class="uhi-subno">5.2</span> API surface</h3>
+<div class="uhi-table-wrap"><table class="uhi-table"><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>/api/v1/integrated-dataset</code></td><td>Return the integrated area-level dataset.</td></tr>
+<tr><td><code>/api/v1/planning-areas/{area_id}</code></td><td>Return details for a selected planning area.</td></tr>
+<tr><td><code>/api/v1/indicator-catalogue</code></td><td>Return registered indicator definitions.</td></tr>
+<tr><td><code>/api/v1/indicator-review</code></td><td>Return indicator review information.</td></tr>
+<tr><td><code>/api/v1/indicator-readiness</code></td><td>Return readiness and quality information.</td></tr>
+<tr><td><code>/api/v1/integrated-dataset.csv</code></td><td>Export the integrated dataset as CSV.</td></tr>
+</tbody></table></div>
+<h3><span class="uhi-subno">5.3</span> Verification</h3>
+<p>The documented local demonstration included 11 focused API tests and 35 analytical, registry, profile and review tests. Targeted Ruff checks, Python compilation, frontend type checking and a production frontend build passed. Browser checks covered key interactions and responsive layouts. This is engineering verification of the current implementation, not a full independent scientific validation or complete accessibility audit.</p>
 </section>
 
-<section class="case-section case-architecture">
-<p class="case-kicker">02 / SYSTEM ARCHITECTURE</p>
-<h2 id="architecture">How evidence moves through the platform.</h2>
-<p>The architecture separates source-data handling, geospatial analysis, evidence review, intervention assessment and the user-facing application. The diagram represents the intended system structure under active development. It does not imply that Blantyre-wide analytical results or a public production service are already available.</p>
-<div class="architecture-frame" role="img" aria-label="Architecture diagram showing public spatial datasets entering a data intake and quality layer, then geospatial processing and evidence indicators, followed by review and intervention decision engines, with a React and TypeScript interface and FastAPI service.">
-<svg class="architecture-diagram" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="uhi-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="none" stroke="#66866a" stroke-width="1.5"/></marker></defs>
-<rect x="18" y="18" width="964" height="664" rx="18" fill="#f7faf6" stroke="#d8e4d7"/>
-<text x="48" y="55" class="arch-kicker">INPUTS · DOCUMENTED SOURCES</text>
-<rect x="48" y="78" width="270" height="118" rx="12" fill="#e5efe4" stroke="#9db99b"/>
-<text x="183" y="112" text-anchor="middle" class="arch-title">Spatial datasets</text>
-<text x="183" y="140" text-anchor="middle" class="arch-sub">City boundary · Population</text>
-<text x="183" y="162" text-anchor="middle" class="arch-sub">Landsat LST · Land cover</text>
-<text x="183" y="182" text-anchor="middle" class="arch-sub">Vulnerability evidence</text>
-<text x="365" y="55" class="arch-kicker">DATA FOUNDATION</text>
-<rect x="365" y="78" width="270" height="118" rx="12" fill="#e9edf8" stroke="#a9b7d8"/>
-<text x="500" y="112" text-anchor="middle" class="arch-title">Intake &amp; quality checks</text>
-<text x="500" y="140" text-anchor="middle" class="arch-sub">Source and checksum records</text>
-<text x="500" y="162" text-anchor="middle" class="arch-sub">Coverage · CRS · Grid · Missingness</text>
-<text x="500" y="182" text-anchor="middle" class="arch-sub">Readiness and provenance</text>
-<path d="M318 137 H360" stroke="#66866a" stroke-width="2" marker-end="url(#uhi-arrow)"/>
-<text x="682" y="55" class="arch-kicker">SPATIAL PROCESSING</text>
-<rect x="682" y="78" width="270" height="118" rx="12" fill="#fff1dc" stroke="#d9bd8d"/>
-<text x="817" y="112" text-anchor="middle" class="arch-title">Geospatial workflow</text>
-<text x="817" y="140" text-anchor="middle" class="arch-sub">Analysis grid · Raster alignment</text>
-<text x="817" y="162" text-anchor="middle" class="arch-sub">LST composites · Zonal summaries</text>
-<text x="817" y="182" text-anchor="middle" class="arch-sub">Area-level analytical dataset</text>
-<path d="M635 137 H677" stroke="#66866a" stroke-width="2" marker-end="url(#uhi-arrow)"/>
-<path d="M817 196 V242 H500 V267" stroke="#66866a" stroke-width="2" fill="none" marker-end="url(#uhi-arrow)"/>
-<text x="365" y="246" class="arch-kicker">EVIDENCE &amp; REVIEW</text>
-<rect x="365" y="270" width="270" height="116" rx="12" fill="#e4f2f1" stroke="#9ac4bf"/>
-<text x="500" y="304" text-anchor="middle" class="arch-title">Indicator profiles</text>
-<text x="500" y="332" text-anchor="middle" class="arch-sub">Heat · Exposure · Vulnerability</text>
-<text x="500" y="354" text-anchor="middle" class="arch-sub">Adaptive capacity · Access</text>
-<text x="500" y="374" text-anchor="middle" class="arch-sub">Appraisal and comparability gates</text>
-<text x="682" y="246" class="arch-kicker">PLANNING ENGINE</text>
-<rect x="682" y="270" width="270" height="116" rx="12" fill="#f1eafb" stroke="#c3addb"/>
-<text x="817" y="304" text-anchor="middle" class="arch-title">Intervention assessment</text>
-<text x="817" y="332" text-anchor="middle" class="arch-sub">Site feasibility · Lifecycle costs</text>
-<text x="817" y="354" text-anchor="middle" class="arch-sub">Budget and geographic constraints</text>
-<text x="817" y="374" text-anchor="middle" class="arch-sub">Scenario and trade-off comparison</text>
-<path d="M635 328 H677" stroke="#66866a" stroke-width="2" marker-end="url(#uhi-arrow)"/>
-<path d="M817 386 V430 H500 V455" stroke="#66866a" stroke-width="2" fill="none" marker-end="url(#uhi-arrow)"/>
-<text x="48" y="435" class="arch-kicker">APPLICATION LAYER</text>
-<rect x="48" y="458" width="270" height="112" rx="12" fill="#e5efe4" stroke="#9db99b"/>
-<text x="183" y="493" text-anchor="middle" class="arch-title">React + TypeScript</text>
-<text x="183" y="521" text-anchor="middle" class="arch-sub">Map · Evidence workspace</text>
-<text x="183" y="543" text-anchor="middle" class="arch-sub">Scenario views · Reports</text>
-<rect x="365" y="458" width="270" height="112" rx="12" fill="#e9edf8" stroke="#a9b7d8"/>
-<text x="500" y="493" text-anchor="middle" class="arch-title">FastAPI service</text>
-<text x="500" y="521" text-anchor="middle" class="arch-sub">Validated analysis endpoints</text>
-<text x="500" y="543" text-anchor="middle" class="arch-sub">Decision and evidence workflows</text>
-<path d="M365 514 H323" stroke="#66866a" stroke-width="2" marker-end="url(#uhi-arrow)"/>
-<path d="M500 386 V453" stroke="#66866a" stroke-width="2" marker-end="url(#uhi-arrow)"/>
-<rect x="682" y="458" width="270" height="112" rx="12" fill="#fff1dc" stroke="#d9bd8d"/>
-<text x="817" y="493" text-anchor="middle" class="arch-title">Planning outputs</text>
-<text x="817" y="521" text-anchor="middle" class="arch-sub">Evidence-linked comparisons</text>
-<text x="817" y="543" text-anchor="middle" class="arch-sub">Assumptions · Gaps · Uncertainty</text>
-<path d="M635 514 H677" stroke="#66866a" stroke-width="2" marker-end="url(#uhi-arrow)"/>
-<rect x="48" y="610" width="904" height="42" rx="9" fill="#e9eee8" stroke="#d2ded2"/>
-<text x="500" y="636" text-anchor="middle" class="arch-sub">Traceability across the workflow: source → processing → review → scenario → decision record</text>
-</svg>
-</div>
-<p class="architecture-caption">Conceptual architecture aligned with the repository's active development work. Some components are implemented in draft pull requests; others remain planned or require integration and validation.</p>
+<section class="uhi-section" id="outputs">
+<div class="uhi-section-head"><span class="uhi-section-no">6.0</span><div><p class="uhi-kicker">DELIVERABLES &amp; RESULTS</p><h2>A traceable analytical product, not only a dashboard.</h2></div></div>
+<h3><span class="uhi-subno">6.1</span> Current deliverables</h3>
+<ol class="uhi-roman" type="i">
+<li>Documented provisional Blantyre boundary and planning-area datasets with provenance sidecars.</li>
+<li>Acquisition and quality-control workflows for population, satellite and contextual evidence.</li>
+<li>Integrated 26-area dataset with 113 fields and strict identifier-based joins.</li>
+<li>15-profile indicator registry with review and readiness records.</li>
+<li>FastAPI endpoints for dataset access, area detail, indicator review and CSV export.</li>
+<li>Responsive React and TypeScript application with captured desktop and mobile views.</li>
+<li>Automated tests, technical documentation and a reproducible GitHub development history.</li>
+</ol>
+<h3><span class="uhi-subno">6.2</span> Why the work matters</h3>
+<p>The main contribution is the connection between geospatial data preparation, evidence-quality controls, indicator governance and an application people can inspect. The platform makes the path from source data to displayed measure more transparent. This provides a stronger foundation for local validation and future adaptation planning.</p>
+<div class="uhi-callout">Population figures are modelled estimates, not census counts. Satellite vegetation and land-cover measures describe surface characteristics, not direct measurements of shade, indoor conditions or personal heat exposure.</div>
 </section>
 
-<section class="case-section">
-<p class="case-kicker">03 / DATA SOURCES &amp; PROVENANCE</p>
-<h2 id="data-evidence">Use available data, while making its limits clear.</h2>
-<p>The project is designed around open and documented datasets so the first analytical workflow does not depend on obtaining a complete private dataset from a single institution. Every source still needs to be checked for geographic fit, date, resolution, licensing, completeness and suitability for the question being asked.</p>
-<div class="case-grid">
-<article class="case-step"><div><h3>Urban boundary</h3><p>A Blantyre boundary package from the World Bank City Extents data has been inspected as a provisional analysis boundary. The package contains ward polygons and supports geometry checks. It is not presented as an authoritative current municipal boundary, and its ward-level TOTAL field is not treated as population.</p></div></article>
-<article class="case-step"><div><h3>Population</h3><p>The workflow includes support for gridded WorldPop population estimates and area-level aggregation. These are modelled estimates, not census counts. Their reference year, spatial resolution and coverage must accompany every result.</p></div></article>
-<article class="case-step"><div><h3>Satellite surface temperature</h3><p>The processing design supports Landsat surface-temperature inputs, quality screening and season-matched summaries. Cloud and quality masks affect which observations contribute to a composite. No Blantyre temperature measurements or completed ward-level results are claimed here.</p></div></article>
-<article class="case-step"><div><h3>Vulnerability and land context</h3><p>The research design allows additional land-cover, access and social indicators where credible open sources exist. Indicators are not treated as interchangeable: each requires a clear construct, source, period, denominator and geographic allocation method before comparison.</p></div></article>
-</div>
-<div class="case-finding"><b>DATA PROVENANCE RULE</b><p>A dataset being publicly downloadable does not automatically make it suitable for a planning decision. The project records source details, processing choices, coverage, missingness and review status. Unknown values stay unknown; they are not silently replaced with zero.</p></div>
+<section class="uhi-section" id="interpretation">
+<div class="uhi-section-head"><span class="uhi-section-no">7.0</span><div><p class="uhi-kicker">SCIENTIFIC INTERPRETATION</p><h2>Clear boundaries protect the value of the evidence.</h2></div></div>
+<p>The project reports what the available data support. The following boundaries guide responsible use and define the next validation work.</p>
+<h3><span class="uhi-subno">7.1</span> Evidence and spatial boundaries</h3>
+<ol class="uhi-roman" type="i">
+<li>The 26 planning polygons are provisional. Their correspondence with the 23 NSO 2018 wards is unresolved, and the boundary is not presented as a current legal planning boundary.</li>
+<li>WorldPop values are modelled population estimates. They are not census counts or individual-level records, and coverage differs across planning areas.</li>
+<li>Sentinel-2 NDVI measures spectral vegetation greenness. NDVI does not directly measure tree canopy, shade, air temperature or personal heat exposure.</li>
+<li>September and October 2025 Sentinel-2 observations are separate reference-period snapshots. They are not presented as a validated seasonal trend.</li>
+<li>WorldCover provides a consistent land-cover product, but local classification accuracy has not been independently validated for Blantyre.</li>
+<li>OpenStreetMap completeness and positional accuracy vary. An unmapped building, road or facility must not be interpreted as proof of absence.</li>
+<li>Landsat and ASTER GED checks did not provide sufficient citywide thermal coverage for a defensible citywide land-surface-temperature assessment in this release.</li>
+<li>All 15 registered indicators require review. No approved composite vulnerability score, heat-risk ranking or ward-priority list is published.</li>
+</ol>
+<h3><span class="uhi-subno">7.2</span> Decision-use boundaries</h3>
+<ol class="uhi-roman" type="i">
+<li>Land-surface temperature is not equivalent to air temperature, indoor temperature, personal heat exposure or clinical heat risk.</li>
+<li>Area-level association does not establish causation or predict the cooling effect of a proposed intervention.</li>
+<li>Feasibility screening does not replace site inspection, engineering design, community engagement, statutory approvals or lifecycle appraisal.</li>
+<li>The platform supports structured review. It does not automate policy decisions or select a preferred intervention portfolio.</li>
+</ol>
 </section>
 
-<section class="case-section">
-
-<section class="case-section" aria-labelledby="uhi-evidence-status">
-<p class="case-kicker">EVIDENCE READINESS</p>
-<h2 id="uhi-evidence-status">Separate inspected inputs from validated findings.</h2>
-<p>The project tracks evidence readiness separately from software progress. A source can be identified or inspected before the full dataset has been processed. A working workflow does not, by itself, validate an area-level result.</p>
-<div class="uhi-evidence-grid">
-  <article class="uhi-evidence-card"><span class="uhi-evidence-label">Inspected or scoped</span><h3>Source and study-area groundwork</h3><p>Initial boundary materials and candidate open-data sources have been reviewed for use in the research workflow.</p><ul><li>Provisional World Bank City Extents boundary package inspected.</li><li>WorldPop and Landsat identified as candidate population and surface-temperature sources.</li><li>Source suitability and local coverage still require review.</li></ul></article>
-  <article class="uhi-evidence-card"><span class="uhi-evidence-label">Workflow foundations</span><h3>Processing and decision logic</h3><p>Repository development includes spatial processing, quality checks and decision-support components.</p><ul><li>Geometry and raster quality checks are part of the workflow.</li><li>Indicator appraisal and intervention comparison logic are under development.</li><li>Draft pull requests still require merge, integration and end-to-end checks.</li></ul></article>
-  <article class="uhi-evidence-card"><span class="uhi-evidence-label">Not yet validated</span><h3>Blantyre planning findings</h3><p>No local analytical finding is presented as ready for planning use.</p><ul><li>No validated ward-level heat ranking.</li><li>No verified intervention priority list or complete local cost estimates.</li><li>No measured cooling, exposure or health outcome.</li></ul></article>
+<section class="uhi-section" id="next">
+<div class="uhi-section-head"><span class="uhi-section-no">8.0</span><div><p class="uhi-kicker">NEXT RESEARCH STAGE</p><h2>Move from analytical screening to locally validated adaptation evidence.</h2></div></div>
+<h3><span class="uhi-subno">8.1</span> Priority work</h3>
+<ol class="uhi-roman" type="i">
+<li>Resolve the planning-area boundary and ward crosswalk with authoritative local reference data.</li>
+<li>Review population coverage and satellite input quality with locally appropriate reference sources.</li>
+<li>Complete indicator definition, comparability and suitability reviews with domain expertise.</li>
+<li>Strengthen thermal evidence using defensible acquisition windows and documented spatial coverage.</li>
+<li>Integrate locally reviewed evidence into intervention feasibility, lifecycle cost and equity comparisons.</li>
+<li>Complete deployment, security, operational and end-to-end release checks before presenting a hosted public service.</li>
+</ol>
+<h3><span class="uhi-subno">8.2</span> Project resources</h3>
+<div class="uhi-links">
+<a class="primary" href="https://github.com/MkandawireChico/urban-heat-intelligence/tree/delivery/analytical-screening-api-ui" target="_blank" rel="noopener noreferrer">Source code and implementation ↗</a>
+<a href="https://github.com/MkandawireChico/urban-heat-intelligence/blob/delivery/analytical-screening-api-ui/README.md" target="_blank" rel="noopener noreferrer">Technical README ↗</a>
+<a href="https://github.com/MkandawireChico/urban-heat-intelligence/blob/delivery/analytical-screening-api-ui/docs/FINAL_DEMONSTRATION_AND_PORTFOLIO_READINESS.md" target="_blank" rel="noopener noreferrer">Demonstration report ↗</a>
+<a href="https://github.com/MkandawireChico/urban-heat-intelligence/blob/delivery/analytical-screening-api-ui/docs/INDICATOR_ANALYTICAL_READINESS.md" target="_blank" rel="noopener noreferrer">Indicator readiness ↗</a>
 </div>
-<div class="uhi-evidence-caution"><strong>Evidence release rule:</strong> A result should only appear as a finding after its source version, reference period, geographic coverage, processing steps, quality checks and limitations have been recorded and reviewed. Until then, describe the work as a workflow, input or provisional analysis, not a validated result.</div>
-</section>
-
-<p class="case-kicker">04 / GEOSPATIAL WORKFLOW</p>
-<h2 id="geospatial-workflow">Prepare spatial evidence before interpreting patterns.</h2>
-<div class="case-steps">
-<article class="case-step"><span>01</span><div><h3>Check the study boundary</h3><p>Validate geometry, stable area identifiers, coordinate reference systems and polygon relationships. The initial boundary inspection found no positive-area overlaps among the supplied ward polygons, but this does not establish legal status, completeness or positional accuracy.</p></div></article>
-<article class="case-step"><span>02</span><div><h3>Create a reproducible analysis grid</h3><p>Generate a projected grid from an explicitly selected boundary. Check that source rasters and derived layers share compatible grid definitions before combining or summarising values.</p></div></article>
-<article class="case-step"><span>03</span><div><h3>Screen raster inputs</h3><p>Assess raster coverage, nodata, resolution, alignment and quality flags. Landsat ST_QA information is used to screen surface-temperature observations rather than treating every pixel as equally reliable.</p></div></article>
-<article class="case-step"><span>04</span><div><h3>Compile area-level summaries</h3><p>Produce summaries with stable area IDs, observation support, coverage, provenance and missingness. Population-weighted surface-temperature summaries are labelled as spatial screening indicators, not personal exposure or health risk.</p></div></article>
-<article class="case-step"><span>05</span><div><h3>Compare periods cautiously</h3><p>Season-matched comparisons and multi-year trend screening preserve observation counts and valid spatial coverage. Differences between periods remain descriptive and do not establish climate attribution or intervention effects.</p></div></article>
+<div class="uhi-footer-cta">
+<p class="uhi-kicker">PROJECT BY CHICO MKANDAWIRE · BLANTYRE, MALAWI</p>
+<h2>Evidence first. Decisions with context.</h2>
+<p>Urban Heat Intelligence demonstrates how geospatial data engineering, indicator governance and application development can work together to support more transparent urban adaptation planning.</p>
+<a class="uhi-button" href="../index.html#work">Return to selected projects ↗</a>
 </div>
-</section>
-
-<section class="case-section">
-<p class="case-kicker">05 / EQUITY &amp; DECISION FRAMEWORK</p>
-<h2 id="decision-framework">Keep the reasoning visible, not buried inside one ranking.</h2>
-<p>The decision framework is designed to make the trade-offs behind adaptation planning reviewable. It separates the evidence used to describe an area from the judgements used to compare possible actions.</p>
-<div class="case-grid">
-<article class="case-step"><div><h3>Indicator appraisal</h3><p>Review indicators against source authority, construct validity, geographic allocation, temporal relevance, denominator integrity, privacy, uncertainty, representativeness, transferability and decision relevance. Approval is a screening judgement, not proof of scientific validity or policy endorsement.</p></div></article>
-<article class="case-step"><div><h3>Intervention feasibility</h3><p>Assess land access, water availability, maintenance capacity, delivery responsibility, infrastructure safety, environmental suitability and community acceptance. Each verdict requires evidence and a stated rationale.</p></div></article>
-<article class="case-step"><div><h3>Lifecycle cost completeness</h3><p>Account for installation, annual maintenance, water and operations, staffing, replacement, land or access and monitoring. Unknown cost components remain blank. A subtotal of known costs is not described as a complete budget.</p></div></article>
-<article class="case-step"><div><h3>Constrained portfolios</h3><p>Compare eligible options under declared budget, geographic coverage and area-share constraints. The engine reports feasible alternatives and cost-benefit trade-offs. Analyst-entered benefit scores are assumptions, not measured cooling or health outcomes.</p></div></article>
-<article class="case-step"><div><h3>Uncertainty and scenario testing</h3><p>Test how alternatives change when budget, lifecycle costs, benefit assumptions or feasibility conditions change. Scenario recurrence is a count across declared scenarios, not a probability or confidence estimate.</p></div></article>
-<article class="case-step"><div><h3>Decision traceability</h3><p>Preserve the evidence, reviewer, date, rationale, constraints and assumptions behind an assessment. The intention is to make decisions easier to inspect, challenge and update when better information becomes available.</p></div></article>
-</div>
-</section>
-
-<section class="case-section">
-<p class="case-kicker">06 / APPLICATION &amp; ENGINEERING</p>
-<h2>A data workflow supported by an accessible application.</h2>
-<div class="case-steps">
-<article class="case-step"><span>01</span><div><h3>Python analysis package</h3><p>The repository contains the core Python package for spatial processing, quality assessment and decision-support workflows, alongside command-line interfaces, schemas, methodology documentation and automated tests.</p></div></article>
-<article class="case-step"><span>02</span><div><h3>FastAPI backend</h3><p>The service layer exposes analysis and decision-support capabilities to the application. Request validation and explicit schemas help keep the interface separate from analytical rules.</p></div></article>
-<article class="case-step"><span>03</span><div><h3>React and TypeScript frontend</h3><p>The web application foundation includes a responsive interface, evidence register and data-quality workbench. The intended user experience centres on maps, source information, indicator review and transparent scenario comparisons.</p></div></article>
-<article class="case-step"><span>04</span><div><h3>Testing and development controls</h3><p>Automated tests, Python linting and typing checks, frontend type checks and production-build checks are part of the development workflow. The relevant pull requests remain draft and unmerged, so their changes are not described as a released product.</p></div></article>
-</div>
-<p class="case-tools"><b>TECHNOLOGY:</b> Python · React · TypeScript · FastAPI · Geospatial raster and vector processing · JSON/CSV analytical outputs · Automated testing</p>
-</section>
-
-<section class="case-section">
-<p class="case-kicker">07 / PROJECT COMPLETION</p>
-<h2 id="project-progress">45% built. The foundations are in place; local evidence and release work remain.</h2>
-<div class="uhi-progress-panel" aria-label="Estimated overall project completion: 45 percent">
-  <div class="uhi-progress-top">
-    <div><span class="uhi-progress-tag">Overall project progress</span><p class="uhi-progress-number">45%</p></div>
-    <p class="uhi-progress-note">A delivery estimate across research design, engineering, data readiness, validation and release. This is not a measure of scientific accuracy or operational readiness. The percentage will increase only when work is implemented and verified.</p>
-  </div>
-  <div class="uhi-progress-track" role="meter" aria-label="Project completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><div class="uhi-progress-fill"></div></div>
-  <div class="uhi-progress-grid">
-    <article class="uhi-progress-card"><span class="uhi-progress-tag">Built</span><h3>Core foundations</h3><p>Research scope, Python package, geospatial processing foundations, API and web application foundations, decision-framework components and automated engineering checks.</p></article>
-    <article class="uhi-progress-card"><span class="uhi-progress-tag">In progress</span><h3>Integration and persistence</h3><p>Authentication and database work are underway. Remaining local-file and SQLite workflows still need migration to durable storage, followed by integration and end-to-end verification.</p></article>
-    <article class="uhi-progress-card"><span class="uhi-progress-tag">Pending</span><h3>Blantyre evidence and release</h3><p>Acquire and quality-review the selected population and Landsat inputs, validate the study boundary, review analytical outputs locally, and complete deployment and operational checks.</p></article>
-  </div>
-</div>
-<div class="case-grid">
-<article class="case-step"><div><h3>What the 45% includes</h3><p>Working software foundations and substantial research and decision-support logic exist across development branches. Five related pull requests are open as drafts, so the work is not yet consolidated into the default branch or presented as a released product.</p></div></article>
-<article class="case-step"><div><h3>What the 45% does not claim</h3><p>No validated Blantyre ward heat ranking, intervention recommendation, measured cooling outcome or production-ready planning service has been published. The remaining work includes local data acquisition, validation, durable storage, integration and release testing.</p></div></article>
-</div>
-<div class="case-finding"><b>HOW TO READ THIS STATUS</b><p>45% describes estimated project delivery progress, not the percentage of Blantyre mapped or the reliability of a heat-risk assessment. The project will not claim policy-ready results until source data, methods and outputs pass documented review.</p></div>
-</section>
-
-<section class="case-section case-limit">
-<p class="case-kicker">08 / SCIENTIFIC LIMITS &amp; RESPONSIBLE USE</p>
-<h2 id="scientific-limits">What the platform does not claim.</h2>
-<ul class="case-list">
-<li>Satellite land-surface temperature is not air temperature, indoor temperature, personal heat exposure or clinical heat risk.</li>
-<li>Population-weighted surface temperature is a spatial screening measure, not an estimate of individual exposure or health outcomes.</li>
-<li>Modelled population grids are not census counts and do not reveal individual characteristics.</li>
-<li>A spatial association between vegetation and surface temperature does not prove the cooling effect of a proposed intervention.</li>
-<li>Season matching reduces one source of mismatch but does not remove weather variability, atmospheric effects, sensor differences, land-cover change or uneven cloud masking.</li>
-<li>Descriptive trend slopes do not establish climate attribution. A minimum number of annual observations is not, by itself, a defensible climate-trend standard.</li>
-<li>Area-level coverage does not equal population coverage, and spatial summaries do not remove the effects of spatial autocorrelation.</li>
-<li>Feasibility screening and portfolio comparison do not replace engineering design, community engagement, statutory approvals or project appraisal.</li>
-</ul>
-</section>
-
-<section class="case-end">
-<p class="case-kicker">NEXT DEVELOPMENT STAGE</p>
-<h2>Move from tested foundations to reviewed Blantyre evidence.</h2>
-<p>The next stage is to acquire the selected open datasets, run the full workflow for a documented study period, review the outputs and limitations, and only then build map views and planning comparisons around verified results.</p>
-<div class="case-links"><a class="case-button" href="https://github.com/MkandawireChico/urban-heat-intelligence" target="_blank" rel="noopener noreferrer">View project repository ↗</a><a class="case-outline" href="../index.html#work">Back to selected work ↗</a></div>
 </section>
 </main>
 <footer class="case-footer">CHICO MKANDAWIRE · URBAN HEAT INTELLIGENCE · <a href="../index.html">PORTFOLIO</a></footer>
