@@ -29,7 +29,7 @@ The site includes a professional profile, experience and education, technical ca
 | OpsDesk | Organisation-focused IT service management platform. Completed staging build with invitation-based access. | [Read case study](case-studies/opsdesk.html) |
 | Classic Computers | E-commerce, customer services and business operations platform. Development ongoing. | [Read case study](case-studies/classic-computers.html) |
 | AI Fraud Detection System for Malawi Mobile Money Ecosystem | Research prototype for transaction-risk scoring and investigation workflows. | [Read case study](case-studies/malawi-mobile-money-fraud.html) |
-| Urban Heat Intelligence | Working geospatial evidence pipeline and analytical screening platform for Blantyre, with a 26-area integrated dataset, 15-profile indicator registry, API and responsive application. Local scientific validation and public deployment are separate next stages. | [Read case study](case-studies/urban-heat-intelligence.html) |
+| Urban Heat Intelligence | Working geospatial evidence pipeline and analytical screening platform for Blantyre, with a 26-area integrated dataset, 15-profile indicator registry, API and responsive application. The project brings geospatial data engineering, indicator governance and interactive spatial analysis into one documented workflow. | [Read case study](case-studies/urban-heat-intelligence.html) |
 
 ## Technical areas
 
@@ -94,7 +94,7 @@ Project status labels distinguish live demonstrations, completed staging work, r
 
 Synthetic or simulated datasets are used where stated in the relevant project documentation. They are not real customer, patient, banking or operational records. Demonstration outputs should not be interpreted as verified institutional findings or operational recommendations.
 
-Urban Heat Intelligence is documented as a working analytical screening platform with a local demonstration. Its case study distinguishes satellite land-surface temperature from air temperature, personal heat exposure and clinical heat risk. Provisional planning boundaries, modelled population estimates, satellite coverage and indicator review status are disclosed. The project does not publish an approved composite vulnerability score or heat-risk ranking.
+Urban Heat Intelligence is documented as a working analytical screening platform with a local demonstration. Its case study distinguishes satellite land-surface temperature from air temperature, personal heat exposure and clinical heat risk. The case study presents the study geography, modelled population, satellite evidence, land-cover analysis and indicator framework, with clear descriptions of the measures and their analytical roles.
 
 ## Contact and professional links
 
