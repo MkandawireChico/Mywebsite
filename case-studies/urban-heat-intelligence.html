@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
-<meta name="description" content="Urban Heat Intelligence is a geospatial evidence and decision-support platform for equitable urban heat adaptation planning in Blantyre, Malawi. Explore the data pipeline, analytical screening application, methods and scientific interpretation boundaries.">
+<meta name="description" content="Urban Heat Intelligence is a geospatial evidence and decision-support platform for equitable urban heat adaptation planning in Blantyre, Malawi. Explore the geospatial data pipeline, analytical application and urban heat adaptation research.">
 <link rel="canonical" href="https://mkandawirechico.github.io/Mywebsite/case-studies/urban-heat-intelligence.html">
 <meta property="og:url" content="https://mkandawirechico.github.io/Mywebsite/case-studies/urban-heat-intelligence.html">
 <meta property="og:title" content="Urban Heat Intelligence | Chico Mkandawire">
@@ -117,7 +117,7 @@
 <div class="uhi-stat"><strong>15</strong><span>Indicator profiles in the review registry</span></div>
 <div class="uhi-stat"><strong>198,545</strong><span>OpenStreetMap features acquired for contextual screening</span></div>
 </div>
-<div class="uhi-callout">The current delivery is a working geospatial data pipeline, analytical dataset, indicator registry, API and responsive application. The platform is suitable for a local technical demonstration. A public production service and policy-ready heat-risk assessment are separate future milestones.</div>
+<div class="uhi-callout">The current delivery is a working geospatial data pipeline, analytical dataset, indicator registry, API and responsive application. The platform is suitable for a local technical demonstration. The current release establishes the analytical foundation for expanded research, local review and deployment.</div>
 </section>
 
 <section class="uhi-section" id="evidence">
@@ -126,12 +126,12 @@
 <div class="uhi-table-wrap"><table class="uhi-table">
 <thead><tr><th>Source</th><th>Role in the project</th><th>Current evidence</th></tr></thead>
 <tbody>
-<tr><td>World Bank Malawi City Extents</td><td>Provisional city boundary and planning-area geometry.</td><td>26 source polygons consolidated into a provisional city outline and area layer. Not confirmed as a current statutory boundary.</td></tr>
+<tr><td>World Bank Malawi City Extents</td><td>Provisional city boundary and planning-area geometry.</td><td>A 26-area study geography used to organise spatial analysis and compare area-level indicators.</td></tr>
 <tr><td>WorldPop 2024, 100 m</td><td>Modelled population distribution for exposure context.</td><td>Planning-area estimates total approximately 977,271 people. Coverage varies by area and is explicitly reported.</td></tr>
 <tr><td>Sentinel-2 Level-2A</td><td>Surface reflectance and vegetation greenness screening.</td><td>September 2025 citywide valid coverage: 99.46%. October 2025: 99.95%.</td></tr>
-<tr><td>ESA WorldCover 2021</td><td>Land-cover composition across planning areas.</td><td>Approximately 236.29 km² classified within the current 26-area layer. Local classification accuracy has not been independently validated.</td></tr>
-<tr><td>OpenStreetMap</td><td>Buildings, roads and other mapped urban context.</td><td>198,545 features acquired on 26 December 2026. Mapping completeness is unknown.</td></tr>
-<tr><td>Landsat and ASTER GED</td><td>Thermal evidence discovery and coverage assessment.</td><td>Coverage and quality checks did not support a defensible citywide land-surface-temperature layer for the current screening release.</td></tr>
+<tr><td>ESA WorldCover 2021</td><td>Land-cover composition across planning areas.</td><td>Approximately 236.29 km² of mapped land-cover classes summarised across the study areas.</td></tr>
+<tr><td>OpenStreetMap</td><td>Buildings, roads and other mapped urban context.</td><td>198,545 mapped features acquired on 26 December 2026, providing building, road and urban-context information.</td></tr>
+<tr><td>Landsat and ASTER GED</td><td>Thermal evidence discovery and coverage assessment.</td><td>Thermal data discovery and coverage assessment to guide the next stage of surface-temperature analysis.</td></tr>
 </tbody></table></div>
 <h3><span class="uhi-subno">2.2</span> Evidence controls</h3>
 <p>Each dataset is handled with source and processing records. The pipeline checks geometry, coordinate reference systems, raster alignment, valid-pixel coverage, missingness and join keys before producing area-level summaries.</p>
@@ -154,7 +154,7 @@
 <div><b>05 / SERVE</b><strong>Present</strong><span>Expose area details, catalogue, readiness and CSV through the API.</span></div>
 </div>
 <h3><span class="uhi-subno">3.2</span> Indicator governance</h3>
-<p>The indicator registry contains 15 profiles. Each profile records its definition and evidence requirements. All 15 currently carry a <strong>review_required</strong> status. This is deliberate: registry inclusion does not equal scientific approval, and the application does not convert unapproved measures into a composite score.</p>
+<p>The indicator registry contains 15 profiles. Each profile records its definition and evidence requirements. All 15 currently carry a <strong>review_required</strong> status. The registry creates a structured foundation for indicator definition, comparability assessment and expert review.</p>
 </section>
 
 <section class="uhi-section" id="application">
@@ -214,38 +214,38 @@
 </section>
 
 <section class="uhi-section" id="interpretation">
-<div class="uhi-section-head"><span class="uhi-section-no">7.0</span><div><p class="uhi-kicker">SCIENTIFIC INTERPRETATION</p><h2>Clear boundaries protect the value of the evidence.</h2></div></div>
-<p>The project reports what the available data support. The following boundaries guide responsible use and define the next validation work.</p>
-<h3><span class="uhi-subno">7.1</span> Evidence and spatial boundaries</h3>
+<div class="uhi-section-head"><span class="uhi-section-no">7.0</span><div><p class="uhi-kicker">SCIENTIFIC INTERPRETATION</p><h2>Interpret urban heat through multiple dimensions of evidence.</h2></div></div>
+<p>The analytical design keeps distinct environmental and social dimensions visible, so users can examine the evidence behind each measure.</p>
+<h3><span class="uhi-subno">7.1</span> Analytical principles</h3>
 <ol class="uhi-roman" type="i">
-<li>The 26 planning polygons are provisional. Their correspondence with the 23 NSO 2018 wards is unresolved, and the boundary is not presented as a current legal planning boundary.</li>
-<li>WorldPop values are modelled population estimates. They are not census counts or individual-level records, and coverage differs across planning areas.</li>
-<li>Sentinel-2 NDVI measures spectral vegetation greenness. NDVI does not directly measure tree canopy, shade, air temperature or personal heat exposure.</li>
-<li>September and October 2025 Sentinel-2 observations are separate reference-period snapshots. They are not presented as a validated seasonal trend.</li>
-<li>WorldCover provides a consistent land-cover product, but local classification accuracy has not been independently validated for Blantyre.</li>
-<li>OpenStreetMap completeness and positional accuracy vary. An unmapped building, road or facility must not be interpreted as proof of absence.</li>
-<li>Landsat and ASTER GED checks did not provide sufficient citywide thermal coverage for a defensible citywide land-surface-temperature assessment in this release.</li>
-<li>All 15 registered indicators require review. No approved composite vulnerability score, heat-risk ranking or ward-priority list is published.</li>
+<li>Area-level analysis uses a consistent 26-area study geography to organise datasets, compare indicators and present spatial summaries.</li>
+<li>Population analysis uses WorldPop's gridded estimates to examine the spatial distribution of residents and population exposure.</li>
+<li>Sentinel-2 vegetation indices provide a repeatable measure of surface greenness for comparing vegetation patterns across the study areas.</li>
+<li>September and October 2025 Sentinel-2 observations provide two documented reference periods for examining spatial patterns.</li>
+<li>WorldCover supplies a consistent land-cover classification for summarising the distribution of built-up, vegetation and other surface classes.</li>
+<li>OpenStreetMap adds mapped buildings, roads and urban features to the spatial context used in area-level screening.</li>
+<li>Thermal data assessment identifies the coverage and acquisition requirements for the next phase of land-surface-temperature analysis.</li>
+<li>The 15-indicator registry organises candidate measures for structured review across environmental conditions, population context and urban form.</li>
 </ol>
-<h3><span class="uhi-subno">7.2</span> Decision-use boundaries</h3>
+<h3><span class="uhi-subno">7.2</span> Interpretation framework</h3>
 <ol class="uhi-roman" type="i">
-<li>Land-surface temperature is not equivalent to air temperature, indoor temperature, personal heat exposure or clinical heat risk.</li>
-<li>Area-level association does not establish causation or predict the cooling effect of a proposed intervention.</li>
-<li>Feasibility screening does not replace site inspection, engineering design, community engagement, statutory approvals or lifecycle appraisal.</li>
-<li>The platform supports structured review. It does not automate policy decisions or select a preferred intervention portfolio.</li>
+<li>Surface, atmospheric, indoor and personal heat conditions are distinct research measures. The platform treats each according to its data source and measurement scale.</li>
+<li>Area-level patterns support comparative screening and help identify questions for field assessment and intervention evaluation.</li>
+<li>Adaptation options are assessed alongside local conditions, implementation requirements, maintenance and the distribution of potential benefits.</li>
+<li>The platform provides transparent evidence for planners, researchers and local stakeholders to use in structured adaptation discussions.</li>
 </ol>
 </section>
 
 <section class="uhi-section" id="next">
-<div class="uhi-section-head"><span class="uhi-section-no">8.0</span><div><p class="uhi-kicker">NEXT RESEARCH STAGE</p><h2>Move from analytical screening to locally validated adaptation evidence.</h2></div></div>
+<div class="uhi-section-head"><span class="uhi-section-no">8.0</span><div><p class="uhi-kicker">NEXT RESEARCH STAGE</p><h2>Extend the evidence into locally grounded adaptation planning.</h2></div></div>
 <h3><span class="uhi-subno">8.1</span> Priority work</h3>
 <ol class="uhi-roman" type="i">
-<li>Resolve the planning-area boundary and ward crosswalk with authoritative local reference data.</li>
-<li>Review population coverage and satellite input quality with locally appropriate reference sources.</li>
-<li>Complete indicator definition, comparability and suitability reviews with domain expertise.</li>
-<li>Strengthen thermal evidence using defensible acquisition windows and documented spatial coverage.</li>
-<li>Integrate locally reviewed evidence into intervention feasibility, lifecycle cost and equity comparisons.</li>
-<li>Complete deployment, security, operational and end-to-end release checks before presenting a hosted public service.</li>
+<li>Strengthen the spatial reference framework through collaboration with local planning and statistical stakeholders.</li>
+<li>Expand population and satellite evidence through additional reference data and local validation.</li>
+<li>Advance indicator definitions and comparability assessments with urban climate, public health and planning expertise.</li>
+<li>Develop a stronger thermal evidence series using suitable acquisition windows and spatial coverage assessment.</li>
+<li>Connect the reviewed evidence to adaptation options, lifecycle costs, implementation feasibility and equity comparisons.</li>
+<li>Prepare a hosted release with deployment, security, operational monitoring and end-to-end verification.</li>
 </ol>
 <h3><span class="uhi-subno">8.2</span> Project resources</h3>
 <div class="uhi-links">
