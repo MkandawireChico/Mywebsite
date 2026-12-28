@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
-<meta name="description" content="Urban Heat Intelligence is a geospatial evidence and decision-support platform for equitable urban heat adaptation planning in Blantyre, Malawi. Explore the geospatial data pipeline, analytical application and urban heat adaptation research in Blantyre.">
+<meta name="description" content="An in-development geospatial research platform for Blantyre, Malawi. Combines population, satellite, land-cover and urban-context datasets for area-level urban heat adaptation review.">
 <link rel="canonical" href="https://mkandawirechico.github.io/Mywebsite/case-studies/urban-heat-intelligence.html">
 <meta property="og:url" content="https://mkandawirechico.github.io/Mywebsite/case-studies/urban-heat-intelligence.html">
 <meta property="og:title" content="Urban Heat Intelligence | Chico Mkandawire">
-<meta property="og:description" content="An equity-aware geospatial evidence platform for urban heat adaptation planning in Blantyre, Malawi.">
+<meta property="og:description" content="An in-development geospatial research platform organising population, satellite and urban-context evidence for Blantyre.">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <title>Urban Heat Intelligence | Chico Mkandawire</title>
@@ -83,6 +83,7 @@
 @media(max-width:620px){.uhi-wrap{width:calc(100% - 32px)}.uhi-nav{position:relative;top:auto;flex-wrap:nowrap;overflow-x:auto}.uhi-section-head{grid-template-columns:1fr;gap:.35rem}.uhi-gallery{grid-template-columns:1fr}.uhi-cards{grid-template-columns:1fr}.uhi-flow{grid-template-columns:1fr}.uhi-stat-grid{grid-template-columns:1fr 1fr}.uhi-hero{padding-top:3.5rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
+  <link rel="stylesheet" href="../portfolio-refinement.css?v=20261228">
 </head>
 <body class="case-page">
 <nav class="case-nav"><a href="../index.html">← Chico Mkandawire</a><span>PROJECT CASE STUDY</span><a href="https://github.com/MkandawireChico/urban-heat-intelligence" target="_blank" rel="noopener noreferrer">Source repository ↗</a></nav>
@@ -90,10 +91,10 @@
 <div class="uhi-wrap">
 <p class="uhi-kicker">CLIMATE ADAPTATION · GEOSPATIAL DATA · DECISION SUPPORT</p>
 <h1>Urban Heat Intelligence</h1>
-<p class="uhi-hero-lede">An equity-aware geospatial evidence and decision-support platform for urban heat adaptation planning in Blantyre, Malawi.</p>
-<span class="uhi-status">Working analytical screening platform · Local demonstration verified</span>
+<p class="uhi-hero-lede">A geospatial research project bringing population, vegetation, land-cover and urban-context data into a reviewable evidence platform for Blantyre's urban heat adaptation planning.</p>
+<span class="uhi-status">In development · Hosted report integration under review</span>
 <div class="uhi-hero-actions">
-<a class="uhi-button" href="https://urban-heat-intelligence-b7xiqns2a-chico-mkandawires-projects.vercel.app" target="_blank" rel="noopener noreferrer">Open live preview ↗</a>
+<a class="uhi-button" href="https://urban-heat-intelligence-b7xiqns2a-chico-mkandawires-projects.vercel.app" target="_blank" rel="noopener noreferrer">Open workspace preview ↗</a>
 <a class="uhi-button" href="https://github.com/MkandawireChico/urban-heat-intelligence/tree/delivery/analytical-screening-api-ui" target="_blank" rel="noopener noreferrer">Explore implementation ↗</a>
 <a class="uhi-button secondary" href="#application">View application evidence ↓</a>
 </div>
@@ -106,23 +107,23 @@
 </nav>
 
 <section class="uhi-section" id="overview">
-<div class="uhi-section-head"><span class="uhi-section-no">1.0</span><div><p class="uhi-kicker">PROJECT OVERVIEW</p><h2>Move from fragmented spatial data to reviewable planning evidence.</h2></div></div>
+<div class="uhi-section-head"><span class="uhi-section-no">1.0</span><div><p class="uhi-kicker">PROJECT OVERVIEW</p><h2>A 26-area geography for comparing environmental and population data.</h2></div></div>
 <h3><span class="uhi-subno">1.1</span> The planning challenge</h3>
-<p>Urban heat adaptation requires more than a temperature map. Planning teams need to understand where environmental conditions differ, how many people live in each area, which local services and physical features shape adaptation options, and where evidence is too weak to support a decision.</p>
-<p>Urban Heat Intelligence brings these questions into a traceable workflow. The platform prepares geospatial evidence, screens indicators, exposes data-quality warnings and supports area-level review. Its purpose is to make planning assumptions visible, not to generate an unexplained heat-risk ranking.</p>
+<p>Urban heat adaptation planning needs several kinds of evidence. A surface-temperature layer alone does not describe population distribution, vegetation, land cover, mapped buildings or roads, and the availability of local services. The project organises these sources around a shared 26-area geography and records data coverage and processing decisions so users can inspect the evidence behind each measure.</p>
+<p>The application presents area-level records, candidate indicator definitions and data-quality notes for review. The project does not currently calculate a validated heat-risk score or rank neighbourhoods. Indicator definitions and supporting evidence still require technical and local review.</p>
 <h3><span class="uhi-subno">1.2</span> Project objective</h3>
-<p>Develop an equity-aware and locally feasible decision-support system for comparing urban heat adaptation needs and options across Blantyre. The analytical design keeps heat, population exposure, vulnerability, adaptive capacity and intervention feasibility distinct until evidence supports comparison.</p>
+<p>The objective is to develop a decision-support workflow for comparing urban heat adaptation evidence across Blantyre. The analytical design keeps environmental conditions, population context, vulnerability, adaptive capacity and intervention feasibility separate until definitions and supporting evidence have been reviewed.</p>
 <div class="uhi-stat-grid">
 <div class="uhi-stat"><strong>26</strong><span>Study areas in the integrated analytical dataset</span></div>
 <div class="uhi-stat"><strong>113</strong><span>Fields in the integrated area-level CSV output</span></div>
 <div class="uhi-stat"><strong>15</strong><span>Indicator profiles in the review registry</span></div>
 <div class="uhi-stat"><strong>198,545</strong><span>OpenStreetMap features acquired for contextual screening</span></div>
 </div>
-<div class="uhi-callout">The current delivery is a working geospatial data pipeline, analytical dataset, indicator registry, API and responsive application. The platform is suitable for a local technical demonstration. The current release establishes the analytical foundation for expanded research, local review and deployment.</div>
+<div class="uhi-callout">The project is in active development. Completed work includes a geospatial data pipeline, an integrated area-level dataset, an indicator registry, API endpoints and a responsive application. The hosted workspace is deployed, but the analytical report is not currently loading reliably. Data integration, spatial coverage, indicator review and further platform development remain in progress.</div>
 </section>
 
 <section class="uhi-section" id="evidence">
-<div class="uhi-section-head"><span class="uhi-section-no">2.0</span><div><p class="uhi-kicker">DATA &amp; PROVENANCE</p><h2>Build an evidence base from documented open sources.</h2></div></div>
+<div class="uhi-section-head"><span class="uhi-section-no">2.0</span><div><p class="uhi-kicker">DATA &amp; PROVENANCE</p><h2>Population, satellite and urban datasets used in the analysis.</h2></div></div>
 <h3><span class="uhi-subno">2.1</span> Data inputs and their analytical roles</h3>
 <div class="uhi-table-wrap"><table class="uhi-table">
 <thead><tr><th>Source</th><th>Role in the project</th><th>Current evidence</th></tr></thead>
@@ -145,7 +146,7 @@
 </section>
 
 <section class="uhi-section" id="pipeline">
-<div class="uhi-section-head"><span class="uhi-section-no">3.0</span><div><p class="uhi-kicker">ANALYTICAL WORKFLOW</p><h2>A reproducible path from source data to area-level indicators.</h2></div></div>
+<div class="uhi-section-head"><span class="uhi-section-no">3.0</span><div><p class="uhi-kicker">ANALYTICAL WORKFLOW</p><h2>How source data become checked planning-area measures.</h2></div></div>
 <h3><span class="uhi-subno">3.1</span> Processing sequence</h3>
 <div class="uhi-flow">
 <div><b>01 / SOURCE</b><strong>Acquire</strong><span>Document boundaries, population, satellite and contextual datasets.</span></div>
@@ -159,7 +160,7 @@
 </section>
 
 <section class="uhi-section" id="application">
-<div class="uhi-section-head"><span class="uhi-section-no">4.0</span><div><p class="uhi-kicker">DECISION-SUPPORT APPLICATION</p><h2>Explore the evidence through an interactive area-level workspace.</h2></div></div>
+<div class="uhi-section-head"><span class="uhi-section-no">4.0</span><div><p class="uhi-kicker">DECISION-SUPPORT APPLICATION</p><h2>What the current application lets users inspect.</h2></div></div>
 <h3><span class="uhi-subno">4.1</span> Application capabilities</h3>
 <div class="uhi-cards">
 <article class="uhi-card"><span class="tag">01 / Spatial review</span><h3>Planning-area exploration</h3><p>Inspect the 26-area study layer and select an area to view its available evidence and coverage warnings.</p></article>
@@ -167,7 +168,7 @@
 <article class="uhi-card"><span class="tag">03 / Data access</span><h3>Area detail and CSV export</h3><p>Retrieve area-level records through the API and export the integrated dataset for further analysis.</p></article>
 </div>
 <h3><span class="uhi-subno">4.2</span> Verified application views</h3>
-<p>The screenshots below are from the implemented application. The interface was checked at desktop, laptop, tablet and mobile viewport sizes. The local demonstration confirmed area selection, indicator switching, API responses and CSV endpoint behaviour.</p>
+<p>The screenshots below show implemented application views. Earlier local checks covered area selection, indicator switching, API responses and CSV export. The hosted report integration is still under development, so the screenshots document the implemented interface rather than a claim of current end-to-end availability.</p>
 <div class="uhi-gallery">
 <figure class="uhi-shot"><img src="https://raw.githubusercontent.com/MkandawireChico/urban-heat-intelligence/delivery/analytical-screening-api-ui/docs/screenshots/integrated-indicators-desktop.png" alt="Urban Heat Intelligence integrated indicators workspace displayed on a desktop screen" loading="lazy"><figcaption>Desktop application view · Integrated indicators workspace</figcaption></figure>
 <figure class="uhi-shot"><img src="https://raw.githubusercontent.com/MkandawireChico/urban-heat-intelligence/delivery/analytical-screening-api-ui/docs/screenshots/integrated-indicators-laptop.png" alt="Urban Heat Intelligence application displayed at laptop width" loading="lazy"><figcaption>Laptop layout · Area and indicator review</figcaption></figure>
@@ -177,7 +178,7 @@
 </section>
 
 <section class="uhi-section" id="engineering">
-<div class="uhi-section-head"><span class="uhi-section-no">5.0</span><div><p class="uhi-kicker">SOFTWARE &amp; ENGINEERING</p><h2>Engineering the analytical workflow as a maintainable system.</h2></div></div>
+<div class="uhi-section-head"><span class="uhi-section-no">5.0</span><div><p class="uhi-kicker">SOFTWARE &amp; ENGINEERING</p><h2>The React workspace and FastAPI data services.</h2></div></div>
 <h3><span class="uhi-subno">5.1</span> Technology stack</h3>
 <div class="uhi-cards">
 <article class="uhi-card"><span class="tag">Data engineering</span><h3>Python geospatial stack</h3><p>Raster and vector processing, spatial joins, zonal summaries, data validation and reproducible analytical outputs.</p></article>
@@ -198,7 +199,7 @@
 </section>
 
 <section class="uhi-section" id="outputs">
-<div class="uhi-section-head"><span class="uhi-section-no">6.0</span><div><p class="uhi-kicker">DELIVERABLES &amp; RESULTS</p><h2>A complete geospatial evidence and decision-support workflow.</h2></div></div>
+<div class="uhi-section-head"><span class="uhi-section-no">6.0</span><div><p class="uhi-kicker">DELIVERABLES &amp; RESULTS</p><h2>Datasets, indicator records and application components delivered so far.</h2></div></div>
 <h3><span class="uhi-subno">6.1</span> Current deliverables</h3>
 <ol class="uhi-roman" type="i">
 <li>Documented Blantyre study geography and planning-area datasets with provenance sidecars.</li>
@@ -215,7 +216,7 @@
 </section>
 
 <section class="uhi-section" id="interpretation">
-<div class="uhi-section-head"><span class="uhi-section-no">7.0</span><div><p class="uhi-kicker">SCIENTIFIC INTERPRETATION</p><h2>Interpret urban heat through multiple dimensions of evidence.</h2></div></div>
+<div class="uhi-section-head"><span class="uhi-section-no">7.0</span><div><p class="uhi-kicker">SCIENTIFIC INTERPRETATION</p><h2>What the current measures show, and what they do not show.</h2></div></div>
 <p>The analytical design keeps distinct environmental and social dimensions visible, so users can examine the evidence behind each measure.</p>
 <h3><span class="uhi-subno">7.1</span> Analytical principles</h3>
 <ol class="uhi-roman" type="i">
@@ -238,7 +239,7 @@
 </section>
 
 <section class="uhi-section" id="next">
-<div class="uhi-section-head"><span class="uhi-section-no">8.0</span><div><p class="uhi-kicker">NEXT RESEARCH STAGE</p><h2>Extend the evidence into locally grounded adaptation planning.</h2></div></div>
+<div class="uhi-section-head"><span class="uhi-section-no">8.0</span><div><p class="uhi-kicker">NEXT RESEARCH STAGE</p><h2>The research and validation work still required.</h2></div></div>
 <h3><span class="uhi-subno">8.1</span> Priority work</h3>
 <ol class="uhi-roman" type="i">
 <li>Strengthen the spatial reference framework through collaboration with local planning and statistical stakeholders.</li>
@@ -258,8 +259,8 @@
 </div>
 <div class="uhi-footer-cta">
 <p class="uhi-kicker">PROJECT BY CHICO MKANDAWIRE · BLANTYRE, MALAWI</p>
-<h2>Evidence first. Decisions with context.</h2>
-<p>Urban Heat Intelligence demonstrates how geospatial data engineering, indicator governance and application development can work together to support more transparent urban adaptation planning.</p>
+<h2>Review the current Blantyre evidence platform.</h2>
+<p>The work so far connects geospatial processing, source-quality checks, indicator documentation and an application for area-level review. The next stage is to strengthen coverage, validate measures and assess adaptation options with local expertise.</p>
 <a class="uhi-button" href="../index.html#work">Return to selected projects ↗</a>
 </div>
 </section>
