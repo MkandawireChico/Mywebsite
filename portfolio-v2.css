@@ -145,3 +145,15 @@ button,a{touch-action:manipulation}
 .footer-bottom{display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.16);padding:17px 0 19px;color:#9eafc1;font:11px/1.5 var(--mono);letter-spacing:.025em}
 @media(max-width:700px){.footer-main{grid-template-columns:1fr 1fr;gap:30px 22px}.footer-intro{grid-column:1/-1}.footer-shell{padding-top:36px}}
 @media(max-width:420px){.footer-main{gap:26px 16px}.footer-bottom{flex-direction:column;gap:5px}}
+
+/* Focused destination window for portfolio actions */
+.destination-dialog{width:min(1180px,calc(100vw - 36px));height:min(900px,calc(100dvh - 36px));max-width:none;max-height:none;margin:auto;padding:0;border:1px solid #d7e0e8;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 28px 100px rgba(0,0,0,.38)}
+.destination-dialog::backdrop{background:rgba(3,12,24,.97)}
+.destination-dialog-bar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#0b1f3a;color:#dce7f2}
+.destination-dialog-label{font:500 10px/1 var(--mono);letter-spacing:.09em}
+.destination-dialog-close{width:32px;height:32px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:transparent;color:#fff;font-size:23px;line-height:1;cursor:pointer}
+.destination-dialog-close:hover{background:#0b9b91;color:#07182c}
+.destination-dialog-frame{display:block;width:100%;height:calc(100% - 48px);border:0;background:#fff}
+body:has(.destination-dialog[open]){overflow:hidden}
+@media(max-width:600px){.destination-dialog{width:100vw;height:100dvh;border:0;border-radius:0}.destination-dialog-bar{height:44px}.destination-dialog-frame{height:calc(100% - 44px)}}
+@media(prefers-reduced-motion:reduce){.destination-dialog{scroll-behavior:auto}}
