@@ -264,3 +264,35 @@ body:not(.case-page){background:#fff;color:var(--ink);font-size:15px;line-height
  body:not(:has(.menu-toggle)) .site-header nav>a{flex:0 0 auto;padding:8px 0;font-size:10px}
  body:not(:has(.menu-toggle)) .site-header nav .nav-contact{margin:0;padding:8px 12px}
 }
+
+
+/* Editorial layout pass: stronger desktop composition and consistent project hierarchy. */
+@media(min-width:1001px){
+  .progress-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
+  .progress-card-featured,.progress-card-heat{grid-column:1/-1}
+  .progress-card{padding:30px}
+  .progress-card-heat{padding:34px}
+  .progress-card-heat .uhi-capabilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}
+  .progress-card-heat .uhi-capability{min-width:0}
+  .progress-card-heat .uhi-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .progress-card-featured .opsdesk-capabilities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px}
+}
+.progress-card-heat .progress-status{background:#edf5fc;color:#245e91;border-color:#cbddec}
+.progress-card-heat .progress-note{border-top:1px solid #e2eaf2;padding-top:13px}
+.progress-card-heat .uhi-heading-mark{background:#edf5fc;color:#2468a8;border:1px solid #d5e4f1}
+.progress-card-heat .uhi-heading-mark span{color:#7890a7}
+.case-page .uhi-hero{background:linear-gradient(125deg,#f2f8fe 0%,#e8f2fb 100%)}
+.case-page .uhi-status{background:#fff;border-color:#cbddec;color:#315f87}
+.case-page .uhi-status:before{background:#397db8}
+.case-page .uhi-footer-cta{background:#eaf3fc;color:#183a58;border:1px solid #d7e5f2}
+.case-page .uhi-footer-cta h2{color:#183a58}
+.case-page .uhi-footer-cta p{color:#526b83}
+.case-page .uhi-footer-cta .uhi-button{background:#1d65ad;color:#fff}
+@media(max-width:1000px){
+  .progress-card-heat .uhi-capabilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+@media(max-width:760px){
+  .progress-card-featured,.progress-card-heat{grid-column:auto}
+  .progress-card-heat .uhi-capabilities{grid-template-columns:1fr}
+  .progress-card-featured .opsdesk-capabilities{grid-template-columns:1fr}
+}
