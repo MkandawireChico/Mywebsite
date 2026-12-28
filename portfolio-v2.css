@@ -157,3 +157,61 @@ button,a{touch-action:manipulation}
 body:has(.destination-dialog[open]){overflow:hidden}
 @media(max-width:600px){.destination-dialog{width:100vw;height:100dvh;border:0;border-radius:0}.destination-dialog-bar{height:44px}.destination-dialog-frame{height:calc(100% - 44px)}}
 @media(prefers-reduced-motion:reduce){.destination-dialog{scroll-behavior:auto}}
+
+/* Final interaction and action styling */
+.destination-dialog{
+  width:min(1120px,92vw);
+  height:min(820px,88vh);
+  margin:auto;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:14px;
+  background:#fff;
+  overflow:hidden;
+  box-shadow:0 32px 110px rgba(0,0,0,.48);
+  animation:destination-enter .18s ease-out;
+}
+.destination-dialog::backdrop{
+  background:rgba(3,12,24,.985);
+  backdrop-filter:blur(8px);
+}
+.destination-dialog-bar{
+  height:52px;
+  padding:0 20px;
+  background:linear-gradient(100deg,#07182c,#123453);
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.destination-dialog-label{font-size:10px;letter-spacing:.13em;color:#d9e6f1}
+.destination-dialog-close{
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:50%;
+  background:rgba(255,255,255,.06);
+  color:#fff;font:400 24px/1 var(--sans);
+  transition:background .18s ease,transform .18s ease;
+}
+.destination-dialog-close:hover{background:var(--teal);color:#07182c;transform:rotate(90deg)}
+.destination-dialog-close:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.destination-dialog-frame{height:calc(100% - 52px);background:#f7f9fc}
+.project-actions a,.more-card a,.footer-nav a,.footer-connect a{
+  text-underline-offset:4px;
+}
+.project-actions a{
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:38px;padding:7px 12px;
+  border:1px solid #cbd5df;border-radius:5px;
+  background:#fff;color:var(--teal-dark);
+  text-decoration:none;font-size:13px;font-weight:700;
+  transition:border-color .18s ease,background .18s ease,color .18s ease,transform .18s ease;
+}
+.project-actions a:hover{border-color:var(--teal);background:var(--teal-soft);color:var(--navy);transform:translateY(-1px)}
+.more-card a{font-weight:700;text-decoration:none}
+.more-card a:hover{color:var(--navy);text-decoration:underline}
+@keyframes destination-enter{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){
+ .destination-dialog{width:100vw;height:100dvh;border:0;border-radius:0}
+ .destination-dialog-bar{height:48px;padding:0 15px}
+ .destination-dialog-frame{height:calc(100% - 48px)}
+ .project-actions a{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){.destination-dialog{animation:none}}
