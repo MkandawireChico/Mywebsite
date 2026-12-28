@@ -28,7 +28,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="nav-shell">
 <a class="brand" href="#top" aria-label="Chico Mkandawire home"><span class="brand-symbol">CM<span>·</span></span><span class="brand-name">CHICO MKANDAWIRE<small>IT · INFORMATION SYSTEMS · DATA</small></span></a>
-<nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#education">Education</a><a class="nav-contact" href="#contact-dialog" data-open-contact>Contact ↗</a></nav>
+<nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#education">Education</a><a class="nav-contact" href="contact.html">Contact ↗</a></nav>
 </div></header>
 <main id="main">
 <section class="hero" id="top"><div class="hero-inner">
@@ -82,7 +82,7 @@
 
 <section class="section section-muted" id="education"><div class="container"><div class="section-head"><div><p class="section-kicker">06 / EDUCATION</p><h2>Education.</h2></div></div><div class="education-list"><article class="education-item"><span class="status-pill">In progress</span><h3>MSc Data Science</h3><p>Malawi University of Science and Technology (MUST)</p></article><article class="education-item"><span class="status-pill">Completed</span><h3>BSc Management Information Systems</h3><p>Malawi University of Business and Applied Sciences (MUBAS)</p></article></div></div></section>
 
-<section class="section" id="contact"><div class="container"><div class="contact-panel"><div><p class="section-kicker" style="color:#63d2c8">07 / CONTACT</p><h2>Discuss a role<br>or a project.</h2><p>IT management, information systems, software, data and research.</p></div><div class="contact-actions"><a class="button button-primary" href="mailto:chicomkandawire0@gmail.com" data-open-contact>Email me ↗</a><a class="button button-light" href="https://www.linkedin.com/in/chicomkandawire" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="button button-light" href="https://github.com/MkandawireChico" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="button button-light" href="cv.html">CV ↗</a></div></div></div></section>
+<section class="section" id="contact"><div class="container"><div class="contact-panel"><div><p class="section-kicker" style="color:#63d2c8">07 / CONTACT</p><h2>Discuss a role<br>or a project.</h2><p>IT management, information systems, software, data and research.</p></div><div class="contact-actions"><a class="button button-primary" href="contact.html" >Email me ↗</a><a class="button button-light" href="https://www.linkedin.com/in/chicomkandawire" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="button button-light" href="https://github.com/MkandawireChico" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="button button-light" href="cv.html">CV ↗</a></div></div></div></section>
 </main>
 <footer class="site-footer">
   <div class="container footer-shell">
@@ -100,7 +100,7 @@
       </nav>
       <div class="footer-connect">
         <h2>Connect</h2>
-        <a href="mailto:chicomkandawire0@gmail.com" data-open-contact>Email</a>
+        <a href="contact.html" >Email</a>
         <a href="https://www.linkedin.com/in/chicomkandawire" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href="https://github.com/MkandawireChico" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="contact.html" data-open-contact>Contact page</a>
@@ -112,40 +112,13 @@
 <script>
 document.querySelectorAll(".filter-chip").forEach(function(button){button.addEventListener("click",function(){var filter=button.dataset.filter;document.querySelectorAll(".filter-chip").forEach(function(item){item.setAttribute("aria-pressed",String(item===button))});document.querySelectorAll("#more-projects .more-card").forEach(function(card){card.hidden=filter!=="all"&&card.dataset.sector!==filter})})});
 </script>
-<dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
-  <div class="contact-dialog-panel">
-    <button class="contact-dialog-close" type="button" data-close-contact aria-label="Close contact form">×</button>
-    <p class="contact-dialog-kicker">GET IN TOUCH · BLANTYRE, MALAWI</p>
-    <h2 id="contact-dialog-title">Start a conversation.</h2>
-    <p class="contact-dialog-intro">Share a little about the role, project or opportunity you have in mind.</p>
-    <form id="contact-dialog-form">
-      <div class="contact-form-grid">
-        <label>Your name<input name="name" autocomplete="name" required></label>
-        <label>Your email<input name="email" type="email" autocomplete="email" required></label>
-      </div>
-      <label>Subject<input name="subject" required></label>
-      <label>Message<textarea name="message" rows="5" required></textarea></label>
-      <div class="contact-form-actions"><button class="button button-primary" type="submit">Prepare email ↗</button><span>Your email app will open with your message.</span></div>
-    </form>
-  </div>
-</dialog>
-<script>
-(function(){
-  var dialog=document.getElementById("contact-dialog");
-  if(!dialog)return;
-  document.querySelectorAll('[data-open-contact]').forEach(function(link){
-    link.addEventListener("click",function(event){event.preventDefault();if(!dialog.open)dialog.showModal();});
-  });
-  dialog.querySelector("[data-close-contact]").addEventListener("click",function(){dialog.close();});
-  dialog.addEventListener("click",function(event){if(event.target===dialog)dialog.close();});
-  dialog.querySelector("form").addEventListener("submit",function(event){
-    event.preventDefault();
-    var data=new FormData(event.currentTarget);
-    var subject=String(data.get("subject"));
-    var body="Name: "+data.get("name")+"\nEmail: "+data.get("email")+"\n\n"+data.get("message");
-    window.location.href="mailto:chicomkandawire0@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-    dialog.close();
-  });
-})();
-</script>
+
+<dialog class="destination-dialog" id="destination-dialog" aria-label="Selected portfolio content"><div class="destination-dialog-bar"><span class="destination-dialog-label">CHICO MKANDAWIRE · PORTFOLIO</span><button type="button" class="destination-dialog-close" aria-label="Close window">×</button></div><iframe class="destination-dialog-frame" title="Selected portfolio content" src="about:blank"></iframe></dialog>
+<script>(function(){var d=document.getElementById("destination-dialog");if(!d)return;var frame=d.querySelector("iframe");function openView(url){var target=new URL(url,window.location.href);if(target.origin!==window.location.origin)return false;frame.src=target.href;if(!d.open)d.showModal();return true}
+document.querySelectorAll("a.button,a.nav-contact,a[data-open-contact]").forEach(function(a){a.addEventListener("click",function(e){var href=a.getAttribute("href")||"";if(href.startsWith("mailto:")||href.startsWith("tel:")||href.startsWith("https://")||href.startsWith("http://")){if(a.hasAttribute("data-open-contact")){e.preventDefault();openView(new URL("contact.html",window.location.href).href)}return}
+if(href==="#work"){e.preventDefault();openView(new URL("projects.html",window.location.href).href);return}
+if(href==="#contact"||href==="#contact-dialog"||a.hasAttribute("data-open-contact")){e.preventDefault();openView(new URL("contact.html",window.location.href).href);return}
+if(href&& !href.startsWith("#") && !a.hasAttribute("download")){var u=new URL(href,window.location.href);if(u.origin===window.location.origin){e.preventDefault();openView(u.href)}}
+})});
+function close(){d.close();frame.src="about:blank"}d.querySelector(".destination-dialog-close").addEventListener("click",close);d.addEventListener("click",function(e){if(e.target===d)close()});d.addEventListener("close",function(){frame.src="about:blank"});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open)close()});})();</script>
 </body></html>
