@@ -119,8 +119,8 @@ button,a{touch-action:manipulation}
 }
 @media(max-width:560px){
  body{font-size:17px}.nav-shell{min-height:64px}.brand-name{font-size:10px}.brand-name small{font-size:8px}
- .site-header nav{gap:8px}.site-header nav a:not(.nav-contact){display:none}.site-header nav a.nav-contact{padding:8px 11px}
- .hero-inner{padding:56px 0 52px;gap:28px}.hero h1{font-size:43px}.hero-lede{font-size:17px}
+ .site-header nav{gap:8px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:58vw;white-space:nowrap;scrollbar-width:none}.site-header nav::-webkit-scrollbar{display:none}.site-header nav a{display:inline-flex;flex:0 0 auto;font-size:10px}.site-header nav a.nav-contact{padding:8px 11px}
+ .hero-inner{padding:56px 0 52px;gap:28px}.hero-photo{display:flex;min-height:112px;aspect-ratio:16/5;max-width:100%;padding:14px;margin-top:-18px}.hero-photo:before{inset:8px}.photo-placeholder{font-size:9px}.hero h1{font-size:43px}.hero-lede{font-size:17px}
  .section{padding:58px 0}.section-head{margin-bottom:26px}.section h2{font-size:36px}
  .project-media{min-height:205px;padding:10px}.screenshot-placeholder{min-height:160px}
  .more-grid,.skill-groups,.education-list{grid-template-columns:1fr}.more-card{padding:18px}
