@@ -296,3 +296,61 @@ body:not(.case-page){background:#fff;color:var(--ink);font-size:15px;line-height
   .progress-card-heat .uhi-capabilities{grid-template-columns:1fr}
   .progress-card-featured .opsdesk-capabilities{grid-template-columns:1fr}
 }
+
+
+/* Case studies: bring every project detail page into the same blue editorial system. */
+.case-page{background:#fff;color:#24445f}
+.case-page .case-nav{min-height:64px;padding:0 max(24px,calc((100vw - 1120px)/2));border-bottom:1px solid #dce8f3;background:rgba(255,255,255,.97)}
+.case-page .case-nav a{color:#245e91}
+.case-page .case-nav span{color:#7a8fa4}
+.case-page .case-hero{padding:clamp(58px,8vw,92px) 0 68px;background:linear-gradient(125deg,#f2f8fe 0%,#e7f1fb 65%,#eaf3fb 100%);border-bottom:1px solid #dce8f3;color:#183a58}
+.case-page .case-wrap{width:min(100% - 48px,1040px);margin-inline:auto}
+.case-page .case-kicker{color:#3977ad;letter-spacing:.12em}
+.case-page .case-hero h1{max-width:880px;color:#173b5b;font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-.06em}
+.case-page .case-subtitle{max-width:720px;color:#526c84;font-size:clamp(15px,1.6vw,18px);line-height:1.8}
+.case-page .case-links{gap:10px}
+.case-page .case-button{background:#1d65ad;border:1px solid #1d65ad;color:#fff;border-radius:5px}
+.case-page .case-outline{background:#fff;border:1px solid #c9dbea;color:#315f87;border-radius:5px}
+.case-page .case-button:hover{background:#174f8d}
+.case-page .case-outline:hover{border-color:#8fb5d8;background:#f8fbff}
+.case-page .case-main{padding-top:54px;padding-bottom:64px}
+.case-page .case-intro{border-color:#dce8f2}
+.case-page .case-intro h2{color:#183a58}
+.case-page .case-intro>p:last-child,.case-page .case-section>p:not(.case-kicker){color:#5b7187}
+.case-page .case-section{border-color:#e0eaf3}
+.case-page .case-section h2,.case-page .case-end h2{color:#183a58}
+.case-page .case-steps,.case-page .case-step{border-color:#e0eaf3}
+.case-page .case-step>span{color:#3977ad}
+.case-page .case-step h3{color:#254b6b}
+.case-page .case-step p,.case-page .case-finding p{color:#5b7187}
+.case-page .case-metric{border-color:#dce8f2;border-radius:6px;background:#f8fbfe}
+.case-page .case-metric strong{color:#1d65ad}
+.case-page .case-metric span{color:#6b8095}
+.case-page .case-finding{background:#edf5fc;border:1px solid #dce8f2;border-radius:6px}
+.case-page .case-finding b{color:#28679e}
+.case-page .case-gallery figure{border-color:#dce8f2;border-radius:6px}
+.case-page .case-gallery figcaption{color:#617990}
+.case-page .case-tools{color:#355f83}
+.case-page .case-limit{background:#f1f6fb;border:1px solid #dce8f2;border-radius:6px}
+.case-page .case-end{border-top:1px solid #e0eaf3}
+.case-page .case-end>p{color:#617990}
+.case-page .case-end .case-outline{color:#315f87;border-color:#c9dbea}
+.case-page .case-footer{background:#f7faff;border-color:#dce8f2;color:#71869a}
+.case-page .case-footer a{color:#245e91}
+@media(max-width:760px){
+ .case-page .case-nav{min-height:58px;padding:0 18px}
+ .case-page .case-wrap{width:calc(100% - 36px)}
+ .case-page .case-hero{padding:54px 0 48px}
+ .case-page .case-hero h1{font-size:clamp(36px,10vw,48px)}
+ .case-page .case-links{align-items:stretch}
+ .case-page .case-button,.case-page .case-outline{justify-content:center;min-height:42px}
+ .case-page .case-main{padding-top:34px;padding-bottom:42px}
+ .case-page .case-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .case-page .case-gallery{grid-template-columns:1fr}
+ .case-page .case-section{padding:32px 0}
+}
+@media(max-width:420px){
+ .case-page .case-links>*{width:100%}
+ .case-page .case-metrics{gap:8px}
+ .case-page .case-metric{padding:15px;min-height:96px}
+}
