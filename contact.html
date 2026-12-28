@@ -38,7 +38,7 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="about.html">About</a><a href="cv.html">CV</a>
-        <a class="nav-contact" href="contact.html" aria-current="page">Let's talk <span>↗</span></a>
+        <a class="nav-contact" href="#contact-dialog" data-open-contact aria-current="page">Let's talk <span>↗</span></a>
       </nav>
     </div>
   </header>
@@ -49,12 +49,12 @@
         <h1>Discuss a role<br><em>or a project.</em></h1>
         <p>For roles or project discussions involving IT management, information systems, software development, data analysis or research support, contact me through the details below.</p>
         <div class="contact-page-actions">
-          <a class="button button-accent" href="mailto:chicomkandawire0@gmail.com">Email me ↗</a>
+          <a class="button button-accent" href="mailto:chicomkandawire0@gmail.com" data-open-contact>Email me ↗</a>
           <a class="button button-outline" href="https://www.linkedin.com/in/chicomkandawire" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a class="button button-outline" href="https://github.com/MkandawireChico" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
         <div class="contact-page-details">
-          <a href="mailto:chicomkandawire0@gmail.com"><small>EMAIL</small><strong>chicomkandawire0@gmail.com</strong></a>
+          <a href="mailto:chicomkandawire0@gmail.com" data-open-contact><small>EMAIL</small><strong>chicomkandawire0@gmail.com</strong></a>
           
           <a href="https://www.linkedin.com/in/chicomkandawire" target="_blank" rel="noopener noreferrer"><small>LINKEDIN</small><strong>Connect professionally ↗</strong></a>
         </div>
@@ -77,15 +77,51 @@
       </nav>
       <div class="footer-connect">
         <h2>Connect</h2>
-        <a href="mailto:chicomkandawire0@gmail.com">Email</a>
+        <a href="mailto:chicomkandawire0@gmail.com" data-open-contact>Email</a>
         <a href="https://www.linkedin.com/in/chicomkandawire" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href="https://github.com/MkandawireChico" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="contact.html">Contact page</a>
+        <a href="contact.html" data-open-contact>Contact page</a>
       </div>
     </div>
     <div class="footer-bottom"><span>© 2026 Chico Mkandawire</span><span>Blantyre, Malawi</span></div>
   </div>
 </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
+  <div class="contact-dialog-panel">
+    <button class="contact-dialog-close" type="button" data-close-contact aria-label="Close contact form">×</button>
+    <p class="contact-dialog-kicker">GET IN TOUCH · BLANTYRE, MALAWI</p>
+    <h2 id="contact-dialog-title">Start a conversation.</h2>
+    <p class="contact-dialog-intro">Share a little about the role, project or opportunity you have in mind.</p>
+    <form id="contact-dialog-form">
+      <div class="contact-form-grid">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label>Subject<input name="subject" required></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <div class="contact-form-actions"><button class="button button-primary" type="submit">Prepare email ↗</button><span>Your email app will open with your message.</span></div>
+    </form>
+  </div>
+</dialog>
+<script>
+(function(){
+  var dialog=document.getElementById("contact-dialog");
+  if(!dialog)return;
+  document.querySelectorAll('[data-open-contact]').forEach(function(link){
+    link.addEventListener("click",function(event){event.preventDefault();if(!dialog.open)dialog.showModal();});
+  });
+  dialog.querySelector("[data-close-contact]").addEventListener("click",function(){dialog.close();});
+  dialog.addEventListener("click",function(event){if(event.target===dialog)dialog.close();});
+  dialog.querySelector("form").addEventListener("submit",function(event){
+    event.preventDefault();
+    var data=new FormData(event.currentTarget);
+    var subject=String(data.get("subject"));
+    var body="Name: "+data.get("name")+"\nEmail: "+data.get("email")+"\n\n"+data.get("message");
+    window.location.href="mailto:chicomkandawire0@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    dialog.close();
+  });
+})();
+</script>
 </body>
 </html>
