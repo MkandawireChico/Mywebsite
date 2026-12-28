@@ -96,5 +96,6 @@ if(href==="#contact"||href==="#contact-dialog"||a.hasAttribute("data-open-contac
 if(href&& !href.startsWith("#") && !a.hasAttribute("download")){var u=new URL(href,window.location.href);if(u.origin===window.location.origin){e.preventDefault();openView(u.href)}}
 })});
 function close(){d.close();frame.src="about:blank"}d.querySelector(".destination-dialog-close").addEventListener("click",close);d.addEventListener("click",function(e){if(e.target===d)close()});d.addEventListener("close",function(){frame.src="about:blank"});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open)close()});})();</script>
+<script src="portfolio-interactions.js?v=20261228"></script>
 </body>
 </html>
