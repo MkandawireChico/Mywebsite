@@ -388,3 +388,18 @@ html{scroll-behavior:smooth}
 @media (max-width:390px){
   .cv-toolbar-actions{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Mobile section navigation: keep the header in document flow. */
+@media (max-width:700px){
+  .site-header{
+    position:relative;
+    top:auto;
+    z-index:1;
+    height:auto;
+    min-height:64px;
+  }
+  .nav-shell{min-height:64px;height:auto}
+  html{scroll-padding-top:16px}
+  main section[id],main .profile-section[id],main .work-section[id]{scroll-margin-top:16px}
+}
