@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261226-blue">
   <link rel="stylesheet" href="portfolio-refinement.css?v=20261228">
+<link rel="stylesheet" href="portfolio-v2.css?v=20261228">
   <style>
     .contact-page-main{min-height:calc(100vh - 150px);display:flex;align-items:center;padding:72px 0;background:linear-gradient(135deg,#eff6ff 0%,#fff 58%,#dbeafe 100%)}
     .contact-page-card{max-width:760px;margin:0 auto;padding:clamp(28px,6vw,64px);background:#fff;border:1px solid #dbeafe;border-radius:24px;box-shadow:0 24px 70px rgba(37,99,235,.10)}
@@ -25,6 +26,7 @@
     .contact-page-details strong{font-size:.95rem;overflow-wrap:anywhere}
     @media(max-width:600px){.contact-page-main{padding:36px 0}.contact-page-card{border-radius:18px}}
   </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,13 +55,47 @@
         </div>
         <div class="contact-page-details">
           <a href="mailto:chicomkandawire0@gmail.com"><small>EMAIL</small><strong>chicomkandawire0@gmail.com</strong></a>
-          <a href="tel:+265995837735"><small>PHONE</small><strong>+265 995 837 735</strong></a>
+          
           <a href="https://www.linkedin.com/in/chicomkandawire" target="_blank" rel="noopener noreferrer"><small>LINKEDIN</small><strong>Connect professionally ↗</strong></a>
         </div>
       </section>
     </div>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="index.html#top">CM<span>·</span></a><span>© <span id="year">2026</span> Chico Mkandawire</span><span>Blantyre, Malawi</span><a href="cv.html">VIEW CV ↗</a><a href="index.html">HOME ↑</a></div></footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <footer class="site-footer">
+  <div class="container footer-shell">
+    <div class="footer-main">
+      <div class="footer-intro">
+        <a class="footer-name" href="index.html" aria-label="Chico Mkandawire home">CHICO MKANDAWIRE<span>.</span></a>
+        <p>IT operations, information systems and applied data.<br>Based in Blantyre, Malawi.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <h2>Explore</h2>
+        <a href="index.html#work">Selected work</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#about">About</a>
+        <a href="cv.html">Curriculum vitae</a>
+      </nav>
+      <div class="footer-connect">
+        <h2>Connect</h2>
+        <a href="contact.html" >Email</a>
+        <a href="https://www.linkedin.com/in/chicomkandawire" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/MkandawireChico" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="contact.html" data-open-contact>Contact page</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Chico Mkandawire</span><span>Blantyre, Malawi</span></div>
+  </div>
+</footer>
+  
+
+<dialog class="destination-dialog" id="destination-dialog" aria-label="Selected portfolio content"><div class="destination-dialog-bar"><span class="destination-dialog-label">CHICO MKANDAWIRE · PORTFOLIO</span><button type="button" class="destination-dialog-close" aria-label="Close window">×</button></div><iframe class="destination-dialog-frame" title="Selected portfolio content" src="about:blank"></iframe></dialog>
+<script>(function(){var d=document.getElementById("destination-dialog");if(!d)return;var frame=d.querySelector("iframe");function openView(url){var target=new URL(url,window.location.href);if(target.origin!==window.location.origin)return false;frame.src=target.href;if(!d.open)d.showModal();return true}
+document.querySelectorAll("a.button,a.nav-contact,a[data-open-contact],.project-actions a,.more-card a,.footer-nav a,.footer-connect a").forEach(function(a){a.addEventListener("click",function(e){var href=a.getAttribute("href")||"";if(href.startsWith("mailto:")||href.startsWith("tel:")||href.startsWith("https://")||href.startsWith("http://")){if(a.hasAttribute("data-open-contact")){e.preventDefault();openView(new URL("contact.html",window.location.href).href)}return}
+if(href==="#work"){e.preventDefault();openView(new URL("projects.html",window.location.href).href);return}
+if(href==="#contact"||href==="#contact-dialog"||a.hasAttribute("data-open-contact")){e.preventDefault();openView(new URL("contact.html",window.location.href).href);return}
+if(href&& !href.startsWith("#") && !a.hasAttribute("download")){var u=new URL(href,window.location.href);if(u.origin===window.location.origin){e.preventDefault();openView(u.href)}}
+})});
+function close(){d.close();frame.src="about:blank"}d.querySelector(".destination-dialog-close").addEventListener("click",close);d.addEventListener("click",function(e){if(e.target===d)close()});d.addEventListener("close",function(){frame.src="about:blank"});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open)close()});})();</script>
+<script src="portfolio-interactions.js?v=20261228"></script>
 </body>
 </html>

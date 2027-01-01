@@ -12,6 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261226-blue">
   <link rel="stylesheet" href="portfolio-refinement.css?v=20261228">
+<link rel="stylesheet" href="portfolio-v2.css?v=20261228">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -24,12 +26,46 @@
 <main id="main"><section class="about-section" id="about">
       <div class="container about-grid">
         <div><p class="section-kicker">05 / A LITTLE ABOUT ME</p><h2>Information systems,<br><em>operations & applied data.</em></h2></div>
-        <div class="about-copy"><p>I'm Chico Mkandawire, based in Blantyre, Malawi. I studied Management Information Systems at MUBAS and am pursuing an MSc in Data Science at MUST. I work as IT Manager at Classic Computers LLC, with responsibilities across technology support, business operations and after-sales service.</p><p>My earlier work with the MUBAS Research Support Unit involved organising publication records and metadata, testing institutional repository functions and documenting final-year theses. This work gave me practical experience in organising institutional information, checking system behaviour and maintaining records others depend on.</p><p>The projects here cover IT service management, a retail platform redesign, a mobile-money fraud research prototype and analytical work in health, finance and urban planning. I aim to make the problem, method, current status and limitations clear in each case study.</p><div class="about-tags"><span>MALAWI</span><span>SOFTWARE DEVELOPMENT</span><span>INFORMATION SYSTEMS</span><span>IT & ANALYTICS</span></div></div>
+        <div class="about-copy"><p>I'm Chico Mkandawire, based in Blantyre, Malawi. I studied Management Information Systems at MUBAS and am pursuing an MSc in Data Science at MUST. I work as IT Manager at Classic Computers LLC, with responsibilities across technology support, business operations and after-sales service.</p><p>My earlier work with the MUBAS Research Support Unit involved organising publication records and metadata, testing institutional repository functions and documenting final-year theses. This work gave me practical experience in organising institutional information, checking system behaviour and maintaining records others depend on.</p><p>The projects here cover IT service management, a retail platform redesign, a mobile-money fraud research prototype and analytical work in health, finance and urban planning. I aim to make the problem, approach, implementation and evidence clear in each case study.</p><div class="about-tags"><span>MALAWI</span><span>SOFTWARE DEVELOPMENT</span><span>INFORMATION SYSTEMS</span><span>IT & ANALYTICS</span></div></div>
       </div>
     </section>
 
     </main>
-<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="index.html">CM<span>·</span></a><span>© <span id="year">2026</span> Chico Mkandawire</span><span>Blantyre, Malawi</span><a href="cv.html">VIEW CV ↗</a><a href="contact.html">LET'S TALK ↗</a></div></footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<footer class="site-footer">
+  <div class="container footer-shell">
+    <div class="footer-main">
+      <div class="footer-intro">
+        <a class="footer-name" href="index.html" aria-label="Chico Mkandawire home">CHICO MKANDAWIRE<span>.</span></a>
+        <p>IT operations, information systems and applied data.<br>Based in Blantyre, Malawi.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <h2>Explore</h2>
+        <a href="index.html#work">Selected work</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#about">About</a>
+        <a href="cv.html">Curriculum vitae</a>
+      </nav>
+      <div class="footer-connect">
+        <h2>Connect</h2>
+        <a href="contact.html" >Email</a>
+        <a href="https://www.linkedin.com/in/chicomkandawire" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/MkandawireChico" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="contact.html" data-open-contact>Contact page</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Chico Mkandawire</span><span>Blantyre, Malawi</span></div>
+  </div>
+</footer>
+
+
+<dialog class="destination-dialog" id="destination-dialog" aria-label="Selected portfolio content"><div class="destination-dialog-bar"><span class="destination-dialog-label">CHICO MKANDAWIRE · PORTFOLIO</span><button type="button" class="destination-dialog-close" aria-label="Close window">×</button></div><iframe class="destination-dialog-frame" title="Selected portfolio content" src="about:blank"></iframe></dialog>
+<script>(function(){var d=document.getElementById("destination-dialog");if(!d)return;var frame=d.querySelector("iframe");function openView(url){var target=new URL(url,window.location.href);if(target.origin!==window.location.origin)return false;frame.src=target.href;if(!d.open)d.showModal();return true}
+document.querySelectorAll("a.button,a.nav-contact,a[data-open-contact],.project-actions a,.more-card a,.footer-nav a,.footer-connect a").forEach(function(a){a.addEventListener("click",function(e){var href=a.getAttribute("href")||"";if(href.startsWith("mailto:")||href.startsWith("tel:")||href.startsWith("https://")||href.startsWith("http://")){if(a.hasAttribute("data-open-contact")){e.preventDefault();openView(new URL("contact.html",window.location.href).href)}return}
+if(href==="#work"){e.preventDefault();openView(new URL("projects.html",window.location.href).href);return}
+if(href==="#contact"||href==="#contact-dialog"||a.hasAttribute("data-open-contact")){e.preventDefault();openView(new URL("contact.html",window.location.href).href);return}
+if(href&& !href.startsWith("#") && !a.hasAttribute("download")){var u=new URL(href,window.location.href);if(u.origin===window.location.origin){e.preventDefault();openView(u.href)}}
+})});
+function close(){d.close();frame.src="about:blank"}d.querySelector(".destination-dialog-close").addEventListener("click",close);d.addEventListener("click",function(e){if(e.target===d)close()});d.addEventListener("close",function(){frame.src="about:blank"});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open)close()});})();</script>
+<script src="portfolio-interactions.js?v=20261228"></script>
 </body>
 </html>
