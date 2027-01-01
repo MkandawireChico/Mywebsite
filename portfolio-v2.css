@@ -502,3 +502,7 @@ html{scroll-behavior:smooth}
  #primary-navigation.mobile-open a{display:flex!important;width:100%!important;min-height:54px!important;align-items:center!important;padding:13px 4px!important;border-bottom:1px solid #e1eaf3!important;color:#243e56!important;font-size:15px!important}
  #primary-navigation.mobile-open a.nav-contact{justify-content:center!important;margin:16px 0 0!important;padding:14px 16px!important;border:0!important;background:#102b49!important;color:#fff!important}
 }
+
+/* Custom monogram brand mark */
+.brand-mark{display:block;width:44px;height:44px;flex:0 0 44px;border-radius:10px;object-fit:cover}
+@media(max-width:700px){.brand-mark{width:42px;height:42px;flex-basis:42px}}
