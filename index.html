@@ -28,7 +28,8 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="nav-shell">
 <a class="brand" href="#top" aria-label="Chico Mkandawire home"><span class="brand-symbol">CM<span>·</span></span><span class="brand-name">CHICO MKANDAWIRE<small>IT · INFORMATION SYSTEMS · DATA</small></span></a>
-<nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#education">Education</a><a class="nav-contact" href="contact.html">Contact ↗</a></nav>
+<button class="mobile-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">Menu</span></button>
+<nav id="primary-navigation" aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#education">Education</a><a class="nav-contact" href="contact.html">Contact ↗</a></nav>
 </div></header>
 <main id="main">
 <section class="hero" id="top"><div class="hero-inner">
@@ -121,5 +122,8 @@ if(href==="#contact"||href==="#contact-dialog"||a.hasAttribute("data-open-contac
 if(href&& !href.startsWith("#") && !a.hasAttribute("download")){var u=new URL(href,window.location.href);if(u.origin===window.location.origin){e.preventDefault();openView(u.href)}}
 })});
 function close(){d.close();frame.src="about:blank"}d.querySelector(".destination-dialog-close").addEventListener("click",close);d.addEventListener("click",function(e){if(e.target===d)close()});d.addEventListener("close",function(){frame.src="about:blank"});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open)close()});})();</script>
+<script>
+(function(){var toggle=document.querySelector(".mobile-menu-toggle");var nav=document.getElementById("primary-navigation");if(!toggle||!nav)return;function closeMenu(){toggle.setAttribute("aria-expanded","false");nav.classList.remove("mobile-open");toggle.querySelector(".menu-label").textContent="Menu"}toggle.addEventListener("click",function(){var open=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!open));nav.classList.toggle("mobile-open",!open);toggle.querySelector(".menu-label").textContent=open?"Menu":"Close"});nav.querySelectorAll("a").forEach(function(link){link.addEventListener("click",closeMenu)});document.addEventListener("keydown",function(event){if(event.key==="Escape")closeMenu()});window.addEventListener("resize",function(){if(window.innerWidth>700)closeMenu()})})();
+</script>
 <script src="portfolio-interactions.js?v=20261228"></script>
 </body></html>
