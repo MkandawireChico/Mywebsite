@@ -403,3 +403,25 @@ html{scroll-behavior:smooth}
   html{scroll-padding-top:16px}
   main section[id],main .profile-section[id],main .work-section[id]{scroll-margin-top:16px}
 }
+
+/* Keep the expanded mobile navigation opaque through the bottom of the viewport. */
+@media (max-width:700px){
+  .site-header nav.nav-open{
+    display:flex;
+    position:fixed;
+    top:70px;
+    right:0;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:auto;
+    max-height:none;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    z-index:10000;
+    background:#fff;
+    border-bottom:0;
+    box-shadow:0 18px 30px rgba(18,42,66,.12);
+    padding:18px 20px calc(24px + env(safe-area-inset-bottom));
+  }
+}
