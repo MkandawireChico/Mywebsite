@@ -288,3 +288,103 @@ html{scroll-behavior:smooth}
  .screenshot-placeholder{min-height:165px}
  .destination-dialog{width:100vw;height:100dvh;border:0;border-radius:0}
 }
+
+/* Mobile-only layout corrections. Desktop rules above remain unchanged. */
+@media (max-width:700px){
+  /* The legacy stylesheet positions the mobile navigation as a full-width panel.
+     Override the later horizontal-nav constraint so the panel covers the viewport. */
+  .site-header nav{
+    width:100%;
+    max-width:none;
+    left:0;
+    right:0;
+    flex-direction:column;
+    align-items:stretch;
+    overflow:visible;
+    white-space:normal;
+    padding:18px 20px 22px;
+  }
+  .site-header nav a{
+    display:flex;
+    align-items:center;
+    width:100%;
+    min-height:44px;
+    white-space:normal;
+  }
+  .site-header nav a.nav-contact{
+    width:100%;
+    justify-content:center;
+    margin-top:12px;
+    padding:12px 15px;
+  }
+
+  /* Stack primary actions to prevent narrow or clipped button rows. */
+  .hero-actions,
+  .contact-actions{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+    width:100%;
+  }
+  .hero-actions .button,
+  .contact-actions .button{
+    width:100%;
+    min-height:48px;
+    justify-content:center;
+    text-align:center;
+    white-space:normal;
+  }
+
+  .project-actions{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:9px;
+    width:100%;
+  }
+  .project-actions a{
+    width:100%;
+    min-height:44px;
+    justify-content:center;
+    text-align:center;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+
+  /* Case-study and specialist project actions share the same mobile rhythm. */
+  .case-links,
+  .uhi-hero-actions{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+    width:100%;
+  }
+  .case-links>a,
+  .uhi-hero-actions>a,
+  .uhi-button{
+    width:100%;
+    min-height:46px;
+    justify-content:center;
+    text-align:center;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+
+  .cv-toolbar{
+    align-items:stretch;
+    flex-direction:column;
+    gap:12px;
+  }
+  .cv-toolbar-actions{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;
+  }
+  .cv-toolbar-actions button{
+    min-height:44px;
+    width:100%;
+  }
+  .filter-chip{min-height:40px}
+}
+@media (max-width:390px){
+  .cv-toolbar-actions{grid-template-columns:minmax(0,1fr)}
+}
